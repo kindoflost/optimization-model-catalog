@@ -1,7 +1,8 @@
 """Shared HiGHS helper for catalog templates.
 
 Every template exposes solve(data: dict) -> dict with the same contract:
-  status       "optimal" | "infeasible" | "unbounded" | "time_limit" | "error"
+  status       "optimal" | "feasible" | "infeasible" | "unbounded" | "time_limit" | "error"
+               ("feasible" = good answer, not proven best, e.g. cutting-stock heuristic)
   objective    float or None
   solution     dict of non-zero decision values, in the model's own terms
   binding      list of constraint names that are tight at the optimum
@@ -73,15 +74,18 @@ class Model:
         sol = self.h.getSolution()
         lp = self.h.getLp()
         binding, duals = [], {}
+        # copy arrays once: indexing the pybind arrays per row is quadratic
+        rv, rlo, rup = list(sol.row_value), list(lp.row_lower_), list(lp.row_upper_)
+        rd = list(sol.row_dual) if (not self.is_mip and sol.dual_valid) else None
         for name, c in self.cons.items():
             i = c.index
-            act = sol.row_value[i]
-            lo, up = lp.row_lower_[i], lp.row_upper_[i]
+            act = rv[i]
+            lo, up = rlo[i], rup[i]
             if (lo > -INF and abs(act - lo) <= tol * max(1, abs(lo))) or \
                (up < INF and abs(act - up) <= tol * max(1, abs(up))):
                 binding.append(name)
-            if not self.is_mip and sol.dual_valid:
-                duals[name] = sol.row_dual[i]
+            if rd is not None:
+                duals[name] = rd[i]
         return binding, duals
 
 

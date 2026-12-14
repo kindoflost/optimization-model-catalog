@@ -1,0 +1,35 @@
+{
+ "model": "cutting-stock",
+ "source": "Chvatal, Linear Programming (1983), ch. 13 cutting-stock example (rolls 100, pieces 45/36/31/14, demand 97/610/395/211; edition/page not checked). Re-checked here: all 37 feasible patterns enumerated in plain Python, scipy linprog LP bound 452.2500, scipy milp integer optimum 453 = ceil(LP bound).",
+ "data": {
+  "stock_length": 100,
+  "kerf": 0,
+  "pieces": [
+   {
+    "name": "45 cm",
+    "length": 45,
+    "demand": 97
+   },
+   {
+    "name": "36 cm",
+    "length": 36,
+    "demand": 610
+   },
+   {
+    "name": "31 cm",
+    "length": 31,
+    "demand": 395
+   },
+   {
+    "name": "14 cm",
+    "length": 14,
+    "demand": 211
+   }
+  ]
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 453,
+  "tol": 1e-09
+ }
+}

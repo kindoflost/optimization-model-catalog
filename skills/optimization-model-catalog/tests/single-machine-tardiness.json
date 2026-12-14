@@ -1,0 +1,69 @@
+{
+ "model": "single-machine-tardiness",
+ "source": "hand-checked by brute force: all 8! = 40,320 job orders, each scheduled as early as release times allow (optimal for a fixed order with a regular objective), min total weighted tardiness 110. Random illustrative numbers (seed 31).",
+ "data": {
+  "jobs": [
+   {
+    "name": "J1",
+    "duration": 2,
+    "due": 14,
+    "weight": 2,
+    "release": 0
+   },
+   {
+    "name": "J2",
+    "duration": 2,
+    "due": 19,
+    "weight": 2,
+    "release": 0
+   },
+   {
+    "name": "J3",
+    "duration": 4,
+    "due": 5,
+    "weight": 2,
+    "release": 0
+   },
+   {
+    "name": "J4",
+    "duration": 5,
+    "due": 30,
+    "weight": 4,
+    "release": 9
+   },
+   {
+    "name": "J5",
+    "duration": 5,
+    "due": 8,
+    "weight": 1,
+    "release": 0
+   },
+   {
+    "name": "J6",
+    "duration": 8,
+    "due": 14,
+    "weight": 3,
+    "release": 0
+   },
+   {
+    "name": "J7",
+    "duration": 8,
+    "due": 14,
+    "weight": 2,
+    "release": 0
+   },
+   {
+    "name": "J8",
+    "duration": 8,
+    "due": 9,
+    "weight": 2,
+    "release": 0
+   }
+  ],
+  "objective": "weighted_tardiness"
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 110
+ }
+}

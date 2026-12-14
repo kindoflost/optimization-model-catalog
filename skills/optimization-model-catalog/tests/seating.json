@@ -1,0 +1,114 @@
+{
+ "model": "seating",
+ "source": "hand-checked by brute force: all 3^9 = 19,683 ways to put 9 guests at 3 tables enumerated in plain Python, capacities and the together/apart rules checked, max total affinity 16. Random illustrative scores (seed 30).",
+ "data": {
+  "guests": [
+   "Ana",
+   "Bea",
+   "Carl",
+   "Dan",
+   "Eva",
+   "Fede",
+   "Gus",
+   "Hugo",
+   "Ines"
+  ],
+  "tables": [
+   {
+    "name": "T1",
+    "capacity": 3
+   },
+   {
+    "name": "T2",
+    "capacity": 3
+   },
+   {
+    "name": "T3",
+    "capacity": 4
+   }
+  ],
+  "affinity": [
+   [
+    "Ana",
+    "Carl",
+    1
+   ],
+   [
+    "Ana",
+    "Gus",
+    5
+   ],
+   [
+    "Bea",
+    "Fede",
+    1
+   ],
+   [
+    "Carl",
+    "Eva",
+    -8
+   ],
+   [
+    "Carl",
+    "Fede",
+    1
+   ],
+   [
+    "Carl",
+    "Gus",
+    -2
+   ],
+   [
+    "Eva",
+    "Fede",
+    5
+   ],
+   [
+    "Eva",
+    "Hugo",
+    3
+   ],
+   [
+    "Fede",
+    "Gus",
+    1
+   ],
+   [
+    "Fede",
+    "Hugo",
+    3
+   ],
+   [
+    "Fede",
+    "Ines",
+    1
+   ],
+   [
+    "Gus",
+    "Hugo",
+    -8
+   ],
+   [
+    "Hugo",
+    "Ines",
+    2
+   ]
+  ],
+  "together": [
+   [
+    "Ana",
+    "Bea"
+   ]
+  ],
+  "apart": [
+   [
+    "Carl",
+    "Dan"
+   ]
+  ]
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 16
+ }
+}

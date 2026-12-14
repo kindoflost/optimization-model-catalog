@@ -1,0 +1,94 @@
+{
+ "model": "capacitated-facility-location",
+ "source": "hand-checked: all 15 non-empty open-site subsets enumerated, for each the min-cost transportation LP solved with scipy.optimize.linprog (built separately), cheapest feasible total: 679.0 open ['A', 'C']. Multi-sourcing. Random illustrative numbers (seed 11).",
+ "data": {
+  "facilities": [
+   {
+    "name": "A",
+    "fixed_cost": 200,
+    "capacity": 60
+   },
+   {
+    "name": "B",
+    "fixed_cost": 180,
+    "capacity": 50
+   },
+   {
+    "name": "C",
+    "fixed_cost": 220,
+    "capacity": 80
+   },
+   {
+    "name": "D",
+    "fixed_cost": 150,
+    "capacity": 40
+   }
+  ],
+  "customers": [
+   {
+    "name": "K1",
+    "demand": 24
+   },
+   {
+    "name": "K2",
+    "demand": 24
+   },
+   {
+    "name": "K3",
+    "demand": 24
+   },
+   {
+    "name": "K4",
+    "demand": 16
+   },
+   {
+    "name": "K5",
+    "demand": 15
+   },
+   {
+    "name": "K6",
+    "demand": 25
+   }
+  ],
+  "cost": {
+   "A": {
+    "K1": 3,
+    "K2": 2,
+    "K3": 8,
+    "K4": 5,
+    "K5": 3,
+    "K6": 2
+   },
+   "B": {
+    "K1": 9,
+    "K2": 1,
+    "K3": 7,
+    "K4": 8,
+    "K5": 3,
+    "K6": 1
+   },
+   "C": {
+    "K1": 9,
+    "K2": 2,
+    "K3": 1,
+    "K4": 1,
+    "K5": 4,
+    "K6": 4
+   },
+   "D": {
+    "K1": 1,
+    "K2": 8,
+    "K3": 6,
+    "K4": 8,
+    "K5": 4,
+    "K6": 9
+   }
+  },
+  "single_sourcing": false
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 679.0,
+  "tol": 1e-06
+ }
+}

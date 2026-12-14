@@ -1,0 +1,89 @@
+{
+ "model": "parallel-machines",
+ "source": "hand-checked by brute force: all 3^9 = 19,683 machine assignments (J4 not allowed on M3), makespan = largest machine load (order on a machine does not change it without release times), min 20. Random illustrative numbers (seed 12).",
+ "data": {
+  "machines": [
+   "M1",
+   "M2",
+   "M3"
+  ],
+  "jobs": [
+   {
+    "name": "J1",
+    "duration": {
+     "M1": 10,
+     "M2": 7,
+     "M3": 13
+    }
+   },
+   {
+    "name": "J2",
+    "duration": {
+     "M1": 11,
+     "M2": 13,
+     "M3": 8
+    }
+   },
+   {
+    "name": "J3",
+    "duration": {
+     "M1": 5,
+     "M2": 9,
+     "M3": 3
+    }
+   },
+   {
+    "name": "J4",
+    "duration": {
+     "M1": 8,
+     "M2": 10
+    }
+   },
+   {
+    "name": "J5",
+    "duration": {
+     "M1": 13,
+     "M2": 15,
+     "M3": 10
+    }
+   },
+   {
+    "name": "J6",
+    "duration": {
+     "M1": 14,
+     "M2": 12,
+     "M3": 6
+    }
+   },
+   {
+    "name": "J7",
+    "duration": {
+     "M1": 11,
+     "M2": 3,
+     "M3": 13
+    }
+   },
+   {
+    "name": "J8",
+    "duration": {
+     "M1": 12,
+     "M2": 5,
+     "M3": 10
+    }
+   },
+   {
+    "name": "J9",
+    "duration": {
+     "M1": 8,
+     "M2": 5,
+     "M3": 8
+    }
+   }
+  ],
+  "objective": "makespan"
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 20
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "model": "rectangle-packing",
+ "source": "hand-checked by brute force: every subset of the 6 items tested with an exact grid search (fill the first empty cell with any unused item in either orientation, or leave it empty), plain Python; best packable value in 5x4 with rotation = 14 (A, B, E). Illustrative numbers.",
+ "data": {
+  "mode": "container",
+  "width": 5,
+  "height": 4,
+  "allow_rotation": true,
+  "items": [
+   {
+    "name": "A",
+    "width": 4,
+    "height": 2,
+    "value": 6
+   },
+   {
+    "name": "B",
+    "width": 2,
+    "height": 3,
+    "value": 5
+   },
+   {
+    "name": "C",
+    "width": 3,
+    "height": 3,
+    "value": 7
+   },
+   {
+    "name": "D",
+    "width": 1,
+    "height": 4,
+    "value": 2
+   },
+   {
+    "name": "E",
+    "width": 2,
+    "height": 2,
+    "value": 3
+   },
+   {
+    "name": "F",
+    "width": 5,
+    "height": 1,
+    "value": 2
+   }
+  ]
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 14,
+  "tol": 1e-09
+ }
+}

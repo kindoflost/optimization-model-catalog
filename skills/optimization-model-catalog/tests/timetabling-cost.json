@@ -1,0 +1,96 @@
+{
+ "model": "timetabling",
+ "source": "hand-checked by brute force: all 4^7 = 16384 slot choices (4 slots) (4 slots) for the 7 exams enumerated in plain Python; a slot is valid if no class/teacher appears twice, at most 2 exams, and sizes fit rooms 40/25 largest-to-largest, and MrC is not in Mon-AM. Least total slot cost (Mon-AM 0, Mon-PM 1, Tue-AM 2, Tue-PM 3) = 9. Illustrative.",
+ "data": {
+  "slots": [
+   "Mon-AM",
+   "Mon-PM",
+   "Tue-AM",
+   "Tue-PM"
+  ],
+  "rooms": [
+   {
+    "name": "Hall",
+    "capacity": 40
+   },
+   {
+    "name": "Room2",
+    "capacity": 25
+   }
+  ],
+  "events": [
+   {
+    "name": "Math",
+    "groups": [
+     "Y10",
+     "MrA"
+    ],
+    "size": 38
+   },
+   {
+    "name": "Physics",
+    "groups": [
+     "Y10",
+     "MrB"
+    ],
+    "size": 20
+   },
+   {
+    "name": "History",
+    "groups": [
+     "Y11",
+     "MrA"
+    ],
+    "size": 22
+   },
+   {
+    "name": "Biology",
+    "groups": [
+     "Y11",
+     "MrC"
+    ],
+    "size": 30
+   },
+   {
+    "name": "Art",
+    "groups": [
+     "Y12",
+     "MrB"
+    ],
+    "size": 15
+   },
+   {
+    "name": "English",
+    "groups": [
+     "Y12",
+     "MrC"
+    ],
+    "size": 35
+   },
+   {
+    "name": "Music",
+    "groups": [
+     "Y10",
+     "Y12"
+    ],
+    "size": 12
+   }
+  ],
+  "unavailable": {
+   "MrC": [
+    "Mon-AM"
+   ]
+  },
+  "slot_cost": {
+   "Mon-AM": 0,
+   "Mon-PM": 1,
+   "Tue-AM": 2,
+   "Tue-PM": 3
+  }
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 9,
+  "tol": 1e-06
+ }
+}

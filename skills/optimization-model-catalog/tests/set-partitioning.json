@@ -1,0 +1,107 @@
+{
+ "model": "set-partitioning",
+ "source": "hand-checked by brute force: all 2^10 subsets enumerated in plain Python, keeping those whose elements are exactly 1..8 once each; cheapest = 16 (r1, r2, r4, r6). Illustrative numbers.",
+ "data": {
+  "elements": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "objective": "min",
+  "sets": [
+   {
+    "name": "r1",
+    "cost": 5,
+    "covers": [
+     "1",
+     "2"
+    ]
+   },
+   {
+    "name": "r2",
+    "cost": 4,
+    "covers": [
+     "3",
+     "4"
+    ]
+   },
+   {
+    "name": "r3",
+    "cost": 7,
+    "covers": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   {
+    "name": "r4",
+    "cost": 3,
+    "covers": [
+     "5",
+     "6"
+    ]
+   },
+   {
+    "name": "r5",
+    "cost": 6,
+    "covers": [
+     "4",
+     "5",
+     "6"
+    ]
+   },
+   {
+    "name": "r6",
+    "cost": 4,
+    "covers": [
+     "7",
+     "8"
+    ]
+   },
+   {
+    "name": "r7",
+    "cost": 8,
+    "covers": [
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   {
+    "name": "r8",
+    "cost": 2,
+    "covers": [
+     "4"
+    ]
+   },
+   {
+    "name": "r9",
+    "cost": 9,
+    "covers": [
+     "1",
+     "5",
+     "8"
+    ]
+   },
+   {
+    "name": "r10",
+    "cost": 3,
+    "covers": [
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 16,
+  "tol": 1e-06
+ }
+}

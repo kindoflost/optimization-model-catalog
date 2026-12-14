@@ -1,0 +1,78 @@
+{
+ "model": "multiple-knapsack",
+ "source": "hand-checked by brute force: all 4^9 placements (3 trucks or left out) enumerated in plain Python with capacities and the I1 truck restriction; best value 211. Illustrative numbers, not a textbook case.",
+ "data": {
+  "items": [
+   {
+    "name": "I1",
+    "value": 48,
+    "weight": 30
+   },
+   {
+    "name": "I2",
+    "value": 30,
+    "weight": 15
+   },
+   {
+    "name": "I3",
+    "value": 42,
+    "weight": 25
+   },
+   {
+    "name": "I4",
+    "value": 36,
+    "weight": 22
+   },
+   {
+    "name": "I5",
+    "value": 22,
+    "weight": 12
+   },
+   {
+    "name": "I6",
+    "value": 43,
+    "weight": 28
+   },
+   {
+    "name": "I7",
+    "value": 16,
+    "weight": 10
+   },
+   {
+    "name": "I8",
+    "value": 33,
+    "weight": 20
+   },
+   {
+    "name": "I9",
+    "value": 25,
+    "weight": 14
+   }
+  ],
+  "knapsacks": [
+   {
+    "name": "Truck 1",
+    "capacity": 50
+   },
+   {
+    "name": "Truck 2",
+    "capacity": 45
+   },
+   {
+    "name": "Truck 3",
+    "capacity": 30
+   }
+  ],
+  "allowed": {
+   "I1": [
+    "Truck 1",
+    "Truck 2"
+   ]
+  }
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 211,
+  "tol": 1e-06
+ }
+}

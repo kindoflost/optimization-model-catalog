@@ -1,0 +1,73 @@
+{
+ "model": "generalized-assignment",
+ "source": "hand-checked by brute force: all 4^7 = 16384 ways (each card to one of 3 brokers or skipped) enumerated, capacities checked, max total payout 958. Random illustrative numbers (seed 9), tradeline-style framing.",
+ "data": {
+  "agents": [
+   {
+    "name": "BrokerA",
+    "capacity": 4
+   },
+   {
+    "name": "BrokerB",
+    "capacity": 3
+   },
+   {
+    "name": "BrokerC",
+    "capacity": 3
+   }
+  ],
+  "jobs": [
+   "Card1",
+   "Card2",
+   "Card3",
+   "Card4",
+   "Card5",
+   "Card6",
+   "Card7"
+  ],
+  "profit": {
+   "BrokerA": {
+    "Card1": 178,
+    "Card2": 168,
+    "Card3": 70,
+    "Card4": 135,
+    "Card5": 191,
+    "Card6": 60,
+    "Card7": 147
+   },
+   "BrokerB": {
+    "Card1": 93,
+    "Card2": 165,
+    "Card3": 158,
+    "Card4": 90,
+    "Card5": 93,
+    "Card6": 110,
+    "Card7": 63
+   },
+   "BrokerC": {
+    "Card1": 78,
+    "Card3": 179,
+    "Card4": 66,
+    "Card5": 148,
+    "Card6": 76,
+    "Card7": 124
+   }
+  },
+  "size": {
+   "Card1": 2,
+   "Card2": 2,
+   "Card3": 2,
+   "Card4": 1,
+   "Card5": 1,
+   "Card6": 1,
+   "Card7": 2
+  },
+  "sense": "max",
+  "assign_all": false
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 958.0,
+  "tol": 1e-06
+ }
+}

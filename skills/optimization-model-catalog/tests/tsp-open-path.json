@@ -1,0 +1,105 @@
+{
+ "model": "tsp",
+ "source": "hand-checked by brute force: all 6! = 720 one-way orders from Shop ending at G enumerated, shortest path 154. Same matrix as tsp.json.",
+ "data": {
+  "nodes": [
+   "Shop",
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G"
+  ],
+  "distance": [
+   [
+    0,
+    48,
+    43,
+    10,
+    44,
+    47,
+    58,
+    52
+   ],
+   [
+    58,
+    0,
+    45,
+    37,
+    7,
+    45,
+    28,
+    33
+   ],
+   [
+    38,
+    55,
+    0,
+    11,
+    48,
+    34,
+    43,
+    55
+   ],
+   [
+    23,
+    29,
+    52,
+    0,
+    32,
+    33,
+    14,
+    56
+   ],
+   [
+    58,
+    8,
+    10,
+    31,
+    0,
+    9,
+    39,
+    23
+   ],
+   [
+    28,
+    46,
+    50,
+    32,
+    57,
+    0,
+    42,
+    41
+   ],
+   [
+    28,
+    45,
+    50,
+    41,
+    7,
+    56,
+    0,
+    38
+   ],
+   [
+    44,
+    18,
+    37,
+    31,
+    9,
+    5,
+    5,
+    0
+   ]
+  ],
+  "start": "Shop",
+  "return_to_start": false,
+  "end": "G"
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 154
+ }
+}

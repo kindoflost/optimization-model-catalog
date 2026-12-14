@@ -1,0 +1,59 @@
+{
+ "model": "parallel-machines",
+ "source": "hand-checked by brute force: all 2^7 splits of 7 jobs over 2 identical machines, each machine's best order by trying all orders, min total weighted tardiness 3. Random illustrative numbers (seed 4).",
+ "data": {
+  "machines": [
+   "A",
+   "B"
+  ],
+  "jobs": [
+   {
+    "name": "T1",
+    "duration": 5,
+    "due": 14,
+    "weight": 1
+   },
+   {
+    "name": "T2",
+    "duration": 8,
+    "due": 20,
+    "weight": 1
+   },
+   {
+    "name": "T3",
+    "duration": 3,
+    "due": 7,
+    "weight": 1
+   },
+   {
+    "name": "T4",
+    "duration": 8,
+    "due": 14,
+    "weight": 1
+   },
+   {
+    "name": "T5",
+    "duration": 5,
+    "due": 16,
+    "weight": 2
+   },
+   {
+    "name": "T6",
+    "duration": 4,
+    "due": 8,
+    "weight": 2
+   },
+   {
+    "name": "T7",
+    "duration": 5,
+    "due": 5,
+    "weight": 3
+   }
+  ],
+  "objective": "weighted_tardiness"
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 3
+ }
+}

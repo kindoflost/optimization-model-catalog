@@ -1,0 +1,113 @@
+{
+ "model": "single-machine-tardiness",
+ "source": "hand-checked by brute force: all 7! = 5,040 orders with sequence-dependent setup times (no setup before the first job), min total weighted tardiness 38. Random illustrative numbers (seed 5).",
+ "data": {
+  "jobs": [
+   {
+    "name": "P1",
+    "duration": 6,
+    "due": 24,
+    "weight": 3
+   },
+   {
+    "name": "P2",
+    "duration": 4,
+    "due": 9,
+    "weight": 2
+   },
+   {
+    "name": "P3",
+    "duration": 8,
+    "due": 23,
+    "weight": 3
+   },
+   {
+    "name": "P4",
+    "duration": 2,
+    "due": 18,
+    "weight": 1
+   },
+   {
+    "name": "P5",
+    "duration": 4,
+    "due": 38,
+    "weight": 1
+   },
+   {
+    "name": "P6",
+    "duration": 5,
+    "due": 14,
+    "weight": 3
+   },
+   {
+    "name": "P7",
+    "duration": 3,
+    "due": 8,
+    "weight": 3
+   }
+  ],
+  "setup": {
+   "P1": {
+    "P2": 1,
+    "P3": 3,
+    "P4": 2,
+    "P5": 1,
+    "P6": 3,
+    "P7": 1
+   },
+   "P2": {
+    "P1": 0,
+    "P3": 1,
+    "P4": 4,
+    "P5": 4,
+    "P6": 3,
+    "P7": 1
+   },
+   "P3": {
+    "P1": 1,
+    "P2": 0,
+    "P4": 0,
+    "P5": 1,
+    "P6": 1,
+    "P7": 1
+   },
+   "P4": {
+    "P1": 1,
+    "P2": 2,
+    "P3": 2,
+    "P5": 1,
+    "P6": 4,
+    "P7": 5
+   },
+   "P5": {
+    "P1": 5,
+    "P2": 1,
+    "P3": 1,
+    "P4": 5,
+    "P6": 1,
+    "P7": 3
+   },
+   "P6": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 2,
+    "P4": 3,
+    "P5": 1,
+    "P7": 1
+   },
+   "P7": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 2,
+    "P4": 2,
+    "P5": 4,
+    "P6": 4
+   }
+  },
+  "objective": "weighted_tardiness"
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 38
+ }
+}

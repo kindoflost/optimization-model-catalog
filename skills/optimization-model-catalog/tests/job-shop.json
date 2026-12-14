@@ -1,0 +1,81 @@
+{
+ "model": "job-shop",
+ "source": "hand-checked by brute force: every combination of job orders on the 3 machines (6^3 = 216), cyclic ones dropped, earliest-start schedule by longest path, min makespan 27. Random illustrative numbers (seed 8).",
+ "data": {
+  "jobs": [
+   {
+    "name": "J1",
+    "operations": [
+     {
+      "machine": "C",
+      "duration": 7
+     },
+     {
+      "machine": "B",
+      "duration": 3
+     },
+     {
+      "machine": "A",
+      "duration": 4
+     }
+    ]
+   },
+   {
+    "name": "J2",
+    "operations": [
+     {
+      "machine": "B",
+      "duration": 2
+     },
+     {
+      "machine": "A",
+      "duration": 3
+     },
+     {
+      "machine": "C",
+      "duration": 4
+     }
+    ]
+   },
+   {
+    "name": "J3",
+    "operations": [
+     {
+      "machine": "B",
+      "duration": 7
+     },
+     {
+      "machine": "A",
+      "duration": 1
+     },
+     {
+      "machine": "C",
+      "duration": 8
+     }
+    ]
+   },
+   {
+    "name": "J4",
+    "operations": [
+     {
+      "machine": "A",
+      "duration": 7
+     },
+     {
+      "machine": "C",
+      "duration": 8
+     },
+     {
+      "machine": "B",
+      "duration": 4
+     }
+    ]
+   }
+  ],
+  "objective": "makespan"
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 27
+ }
+}

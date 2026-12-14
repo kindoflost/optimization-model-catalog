@@ -1,0 +1,187 @@
+{
+ "model": "job-shop",
+ "source": "textbook: Fisher & Thompson ft06 (Muth & Thompson 1963, 6 jobs x 6 machines, machines 0-5 renamed M0-M5), published optimum makespan 55. Instance data typed from memory of the OR-Library file (download blocked here); CP-SAT proves 55, matching the published optimum.",
+ "data": {
+  "jobs": [
+   {
+    "name": "J1",
+    "operations": [
+     {
+      "machine": "M2",
+      "duration": 1
+     },
+     {
+      "machine": "M0",
+      "duration": 3
+     },
+     {
+      "machine": "M1",
+      "duration": 6
+     },
+     {
+      "machine": "M3",
+      "duration": 7
+     },
+     {
+      "machine": "M5",
+      "duration": 3
+     },
+     {
+      "machine": "M4",
+      "duration": 6
+     }
+    ]
+   },
+   {
+    "name": "J2",
+    "operations": [
+     {
+      "machine": "M1",
+      "duration": 8
+     },
+     {
+      "machine": "M2",
+      "duration": 5
+     },
+     {
+      "machine": "M4",
+      "duration": 10
+     },
+     {
+      "machine": "M5",
+      "duration": 10
+     },
+     {
+      "machine": "M0",
+      "duration": 10
+     },
+     {
+      "machine": "M3",
+      "duration": 4
+     }
+    ]
+   },
+   {
+    "name": "J3",
+    "operations": [
+     {
+      "machine": "M2",
+      "duration": 5
+     },
+     {
+      "machine": "M3",
+      "duration": 4
+     },
+     {
+      "machine": "M5",
+      "duration": 8
+     },
+     {
+      "machine": "M0",
+      "duration": 9
+     },
+     {
+      "machine": "M1",
+      "duration": 1
+     },
+     {
+      "machine": "M4",
+      "duration": 7
+     }
+    ]
+   },
+   {
+    "name": "J4",
+    "operations": [
+     {
+      "machine": "M1",
+      "duration": 5
+     },
+     {
+      "machine": "M0",
+      "duration": 5
+     },
+     {
+      "machine": "M2",
+      "duration": 5
+     },
+     {
+      "machine": "M3",
+      "duration": 3
+     },
+     {
+      "machine": "M4",
+      "duration": 8
+     },
+     {
+      "machine": "M5",
+      "duration": 9
+     }
+    ]
+   },
+   {
+    "name": "J5",
+    "operations": [
+     {
+      "machine": "M2",
+      "duration": 9
+     },
+     {
+      "machine": "M1",
+      "duration": 3
+     },
+     {
+      "machine": "M4",
+      "duration": 5
+     },
+     {
+      "machine": "M5",
+      "duration": 4
+     },
+     {
+      "machine": "M0",
+      "duration": 3
+     },
+     {
+      "machine": "M3",
+      "duration": 1
+     }
+    ]
+   },
+   {
+    "name": "J6",
+    "operations": [
+     {
+      "machine": "M1",
+      "duration": 3
+     },
+     {
+      "machine": "M3",
+      "duration": 3
+     },
+     {
+      "machine": "M5",
+      "duration": 9
+     },
+     {
+      "machine": "M0",
+      "duration": 10
+     },
+     {
+      "machine": "M4",
+      "duration": 4
+     },
+     {
+      "machine": "M2",
+      "duration": 1
+     }
+    ]
+   }
+  ],
+  "objective": "makespan"
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 55
+ }
+}

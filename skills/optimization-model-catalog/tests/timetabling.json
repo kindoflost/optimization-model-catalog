@@ -1,0 +1,93 @@
+{
+ "model": "timetabling",
+ "source": "hand-checked: lower bound ceil(7 exams / 2 rooms) = 4 slots; a 4-slot timetable exists (brute force over all 4^7 = 16384 choices on 4 slots in plain Python: no class/teacher twice per slot, at most 2 exams, sizes fit rooms 40/25 largest-to-largest, MrC not in Mon-AM). So the fewest of the 6 slots = 4. Illustrative school exam data.",
+ "data": {
+  "slots": [
+   "Mon-AM",
+   "Mon-PM",
+   "Tue-AM",
+   "Tue-PM",
+   "Wed-AM",
+   "Wed-PM"
+  ],
+  "rooms": [
+   {
+    "name": "Hall",
+    "capacity": 40
+   },
+   {
+    "name": "Room2",
+    "capacity": 25
+   }
+  ],
+  "events": [
+   {
+    "name": "Math",
+    "groups": [
+     "Y10",
+     "MrA"
+    ],
+    "size": 38
+   },
+   {
+    "name": "Physics",
+    "groups": [
+     "Y10",
+     "MrB"
+    ],
+    "size": 20
+   },
+   {
+    "name": "History",
+    "groups": [
+     "Y11",
+     "MrA"
+    ],
+    "size": 22
+   },
+   {
+    "name": "Biology",
+    "groups": [
+     "Y11",
+     "MrC"
+    ],
+    "size": 30
+   },
+   {
+    "name": "Art",
+    "groups": [
+     "Y12",
+     "MrB"
+    ],
+    "size": 15
+   },
+   {
+    "name": "English",
+    "groups": [
+     "Y12",
+     "MrC"
+    ],
+    "size": 35
+   },
+   {
+    "name": "Music",
+    "groups": [
+     "Y10",
+     "Y12"
+    ],
+    "size": 12
+   }
+  ],
+  "unavailable": {
+   "MrC": [
+    "Mon-AM"
+   ]
+  },
+  "objective": "min_slots"
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 4,
+  "tol": 1e-06
+ }
+}

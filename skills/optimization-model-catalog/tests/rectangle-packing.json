@@ -1,0 +1,41 @@
+{
+ "model": "rectangle-packing",
+ "source": "hand-checked: area bound ceil(35/5)=7 and an explicit height-7 layout (5x2 at y0; 2x3 and 3x3 at y2; 2x2 and 3x2 at y5), so 7 is optimal. Illustrative numbers.",
+ "data": {
+  "mode": "strip",
+  "width": 5,
+  "allow_rotation": false,
+  "items": [
+   {
+    "name": "a",
+    "width": 2,
+    "height": 3
+   },
+   {
+    "name": "b",
+    "width": 3,
+    "height": 3
+   },
+   {
+    "name": "c",
+    "width": 5,
+    "height": 2
+   },
+   {
+    "name": "d",
+    "width": 2,
+    "height": 2
+   },
+   {
+    "name": "e",
+    "width": 3,
+    "height": 2
+   }
+  ]
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 7,
+  "tol": 1e-09
+ }
+}

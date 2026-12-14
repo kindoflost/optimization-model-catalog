@@ -1,0 +1,88 @@
+{
+ "model": "flow-shop",
+ "source": "hand-checked with Johnson's rule (Johnson 1954, provably optimal for 2-machine makespan): sequence built and simulated in plain Python, makespan 90. Random illustrative numbers (seed 2).",
+ "data": {
+  "machines": [
+   "Saw",
+   "Drill"
+  ],
+  "jobs": [
+   {
+    "name": "K1",
+    "durations": [
+     14,
+     14
+    ]
+   },
+   {
+    "name": "K2",
+    "durations": [
+     1,
+     2
+    ]
+   },
+   {
+    "name": "K3",
+    "durations": [
+     2,
+     6
+    ]
+   },
+   {
+    "name": "K4",
+    "durations": [
+     14,
+     3
+    ]
+   },
+   {
+    "name": "K5",
+    "durations": [
+     12,
+     13
+    ]
+   },
+   {
+    "name": "K6",
+    "durations": [
+     11,
+     14
+    ]
+   },
+   {
+    "name": "K7",
+    "durations": [
+     5,
+     5
+    ]
+   },
+   {
+    "name": "K8",
+    "durations": [
+     10,
+     4
+    ]
+   },
+   {
+    "name": "K9",
+    "durations": [
+     10,
+     1
+    ]
+   },
+   {
+    "name": "K10",
+    "durations": [
+     10,
+     11
+    ]
+   }
+  ],
+  "objective": "makespan",
+  "permutation": true
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 90
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "model": "flow-shop",
+ "source": "hand-checked by brute force: all 7! = 5,040 job orders on 3 machines, completion recursion f[k] = max(f[k], f[k-1]) + p, min makespan 55 (for 3 machines a permutation schedule is optimal for makespan, so this is also the best overall; template with permutation false also returns 55). Random illustrative numbers (seed 21).",
+ "data": {
+  "machines": [
+   "Cut",
+   "Weld",
+   "Paint"
+  ],
+  "jobs": [
+   {
+    "name": "J1",
+    "durations": [
+     3,
+     7,
+     12
+    ]
+   },
+   {
+    "name": "J2",
+    "durations": [
+     7,
+     11,
+     5
+    ]
+   },
+   {
+    "name": "J3",
+    "durations": [
+     8,
+     4,
+     8
+    ]
+   },
+   {
+    "name": "J4",
+    "durations": [
+     9,
+     3,
+     9
+    ]
+   },
+   {
+    "name": "J5",
+    "durations": [
+     9,
+     4,
+     1
+    ]
+   },
+   {
+    "name": "J6",
+    "durations": [
+     1,
+     6,
+     10
+    ]
+   },
+   {
+    "name": "J7",
+    "durations": [
+     7,
+     2,
+     3
+    ]
+   }
+  ],
+  "objective": "makespan",
+  "permutation": true
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 55
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "model": "round-robin",
+ "source": "hand-checked: team A is out in rounds 1-4 and must play 5 games in different rounds, so at least 9 rounds (8 impossible). An independent depth-first search in plain Python (separate from the template) proved 8 rounds infeasible and found a valid 9-round schedule with 2 courts. Illustrative p\u00e1del/rec-league framing.",
+ "data": {
+  "teams": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "courts": 2,
+  "unavailable": {
+   "A": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "rounds": 12
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 9,
+  "tol": 1e-06
+ }
+}

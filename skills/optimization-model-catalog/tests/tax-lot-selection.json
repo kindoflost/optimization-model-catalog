@@ -1,0 +1,55 @@
+{
+ "model": "tax-lot-selection",
+ "source": "hand-checked by brute force: every whole-share sale of 5 lots (9x7x8x6x9 = 27,216 combinations) enumerated in plain Python, kept those raising 2,000 to 2,100, tax computed with short/long netting (net loss of one term offsets net gain of the other). Least extra tax -59.20 (sale cuts tax: long-term losses offset the 600 short-term gain already realized). Illustrative numbers and rates, not advice.",
+ "data": {
+  "price": 100,
+  "cash_needed": 2000,
+  "rates": {
+   "short": 0.32,
+   "long": 0.15
+  },
+  "realized_ytd": {
+   "short": 600,
+   "long": 0
+  },
+  "whole_shares": true,
+  "harvest": false,
+  "lots": [
+   {
+    "name": "A-2019",
+    "shares": 8,
+    "basis_per_share": 40,
+    "term": "long"
+   },
+   {
+    "name": "B-2022",
+    "shares": 6,
+    "basis_per_share": 130,
+    "term": "long"
+   },
+   {
+    "name": "C-2025",
+    "shares": 7,
+    "basis_per_share": 70,
+    "term": "short"
+   },
+   {
+    "name": "D-2026",
+    "shares": 5,
+    "basis_per_share": 115,
+    "term": "short"
+   },
+   {
+    "name": "E-2021",
+    "shares": 8,
+    "basis_per_share": 95,
+    "term": "long"
+   }
+  ]
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": -59.2,
+  "tol": 1e-06
+ }
+}

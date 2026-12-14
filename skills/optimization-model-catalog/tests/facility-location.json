@@ -1,0 +1,117 @@
+{
+ "model": "facility-location",
+ "source": "hand-checked by brute force: all 31 non-empty subsets of the 5 sites enumerated, each customer sent to its cheapest open allowed site, cheapest total taken: 407 open ['North', 'West']. Random illustrative numbers (seed 7), not a textbook case.",
+ "data": {
+  "facilities": [
+   {
+    "name": "North",
+    "fixed_cost": 120
+   },
+   {
+    "name": "South",
+    "fixed_cost": 100
+   },
+   {
+    "name": "East",
+    "fixed_cost": 140
+   },
+   {
+    "name": "West",
+    "fixed_cost": 90
+   },
+   {
+    "name": "Center",
+    "fixed_cost": 160
+   }
+  ],
+  "customers": [
+   {
+    "name": "C1",
+    "demand": 15
+   },
+   {
+    "name": "C2",
+    "demand": 9
+   },
+   {
+    "name": "C3",
+    "demand": 17
+   },
+   {
+    "name": "C4",
+    "demand": 6
+   },
+   {
+    "name": "C5",
+    "demand": 7
+   },
+   {
+    "name": "C6",
+    "demand": 8
+   },
+   {
+    "name": "C7",
+    "demand": 16
+   },
+   {
+    "name": "C8",
+    "demand": 6
+   }
+  ],
+  "cost": {
+   "North": {
+    "C1": 9,
+    "C2": 4,
+    "C3": 1,
+    "C4": 2,
+    "C5": 7,
+    "C6": 7,
+    "C7": 2,
+    "C8": 4
+   },
+   "South": {
+    "C1": 2,
+    "C2": 9,
+    "C3": 7,
+    "C4": 1,
+    "C5": 10,
+    "C6": 2,
+    "C7": 4,
+    "C8": 11
+   },
+   "East": {
+    "C1": 11,
+    "C2": 10,
+    "C3": 1,
+    "C4": 10,
+    "C5": 10,
+    "C6": 7,
+    "C7": 1
+   },
+   "West": {
+    "C1": 1,
+    "C2": 9,
+    "C4": 5,
+    "C5": 7,
+    "C6": 3,
+    "C7": 9,
+    "C8": 2
+   },
+   "Center": {
+    "C1": 10,
+    "C2": 5,
+    "C3": 9,
+    "C4": 11,
+    "C5": 3,
+    "C6": 2,
+    "C7": 10,
+    "C8": 10
+   }
+  }
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 407,
+  "tol": 1e-06
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "model": "knapsack",
+ "source": "hand-checked by brute force: all 2^10 selections enumerated in plain Python, rules and both yearly budgets checked, best value 95 with A, C, G, I, J. Illustrative numbers, not a textbook case.",
+ "data": {
+  "budgets": [
+   {
+    "name": "Year 1",
+    "limit": 45
+   },
+   {
+    "name": "Year 2",
+    "limit": 35
+   }
+  ],
+  "items": [
+   {
+    "name": "A",
+    "value": 24,
+    "use": {
+     "Year 1": 12,
+     "Year 2": 4
+    }
+   },
+   {
+    "name": "B",
+    "value": 18,
+    "use": {
+     "Year 1": 8,
+     "Year 2": 9
+    }
+   },
+   {
+    "name": "C",
+    "value": 30,
+    "use": {
+     "Year 1": 15,
+     "Year 2": 10
+    }
+   },
+   {
+    "name": "D",
+    "value": 14,
+    "use": {
+     "Year 1": 5,
+     "Year 2": 8
+    }
+   },
+   {
+    "name": "E",
+    "value": 16,
+    "use": {
+     "Year 1": 7,
+     "Year 2": 6
+    }
+   },
+   {
+    "name": "F",
+    "value": 22,
+    "use": {
+     "Year 1": 10,
+     "Year 2": 12
+    }
+   },
+   {
+    "name": "G",
+    "value": 9,
+    "use": {
+     "Year 1": 3,
+     "Year 2": 5
+    }
+   },
+   {
+    "name": "H",
+    "value": 27,
+    "use": {
+     "Year 1": 14,
+     "Year 2": 6
+    }
+   },
+   {
+    "name": "I",
+    "value": 12,
+    "use": {
+     "Year 1": 6,
+     "Year 2": 3
+    }
+   },
+   {
+    "name": "J",
+    "value": 20,
+    "use": {
+     "Year 1": 9,
+     "Year 2": 11
+    }
+   }
+  ],
+  "requires": [
+   [
+    "C",
+    "A"
+   ]
+  ],
+  "mutually_exclusive": [
+   [
+    "D",
+    "E",
+    "G"
+   ]
+  ]
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 95,
+  "tol": 1e-06
+ }
+}
