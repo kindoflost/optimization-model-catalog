@@ -47,8 +47,8 @@ def solve(data: dict) -> dict:
     big = sum(a[3] for a in arcs) + 1.0
     penalty = _num(opts.get("penalty")) or 10.0 * big
     m = H.Model(time_limit=_num(opts.get("time_limit")) or 30, mip_rel_gap=_num(opts.get("mip_rel_gap")) or 1e-4)
-    x = [m.var(f"x{i}") for i in range(len(arcs))]
-    skip = m.var("skip") if elastic else None
+    x = [m.var(f"x{i}", label="arc " + arcs[i][0]) for i in range(len(arcs))]
+    skip = m.var("skip", slack=True) if elastic else None
     OUT, IN = {}, {}
     for i, a in enumerate(arcs):
         OUT.setdefault(a[1], []).append(i)
@@ -70,7 +70,7 @@ def solve(data: dict) -> dict:
         w = list(warnings)
         if status == "infeasible":
             w.append(f"Infeasible: there is no route from '{s}' to '{t}' using the arcs given (check direction and spelling of names).")
-        return H.result(status, warnings=w, assumptions=assumptions)
+        return H.result(status, warnings=w, assumptions=assumptions, options=opts)
     xv = [m.value(v) for v in x]
     used = {a[0]: round(xv[i], 9) for i, a in enumerate(arcs) if xv[i] > 0.5}
     nxt = {}
@@ -87,4 +87,4 @@ def solve(data: dict) -> dict:
         warnings.append("No real path exists; objective includes the penalty for the virtual link.")
         sol["path"] = []
     binding, duals = m.binding_and_duals()
-    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions)
+    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions, model=m, options=opts, objective_label="length")

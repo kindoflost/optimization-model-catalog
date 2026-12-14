@@ -134,7 +134,7 @@ def solve(data):
         m.h.setSolution(len(idx), np.array(idx, dtype=np.int32), np.array([1.0 if j in ws else 0.0 for j in J]))
     status = m.solve(H.qsum(dem * zg for dem, zg in z) if z else H.qsum(x.values()) * 0, "max")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     opened = [j for j in J if m.value(x[j]) > 0.5]
     covered = [i for i in D if any(i in cov[j] for j in opened)]
     tot = sum(D.values())
@@ -146,7 +146,7 @@ def solve(data):
     if status == "time_limit":
         warnings.append("Time limit reached: best sites found, not proven optimal.")
     binding = [b for b in m.binding_and_duals()[0] if b in ("open_sites", "budget")]
-    return H.result(status, obj, sol, binding, {}, warnings, assumptions)
+    return H.result(status, obj, sol, binding, {}, warnings, assumptions, model=m, options=opts)
 
 
 def _greedy(J, groups, must, p, cost, budget, exact):

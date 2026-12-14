@@ -229,7 +229,7 @@ def solve(data):
         sol["lower_bound"] = lb
         return H.result("time_limit", float(B), sol, [], {}, warnings + ["Time limit reached; showing the best packing found (%d bins, at least %d needed)." % (B, lb)], assumptions)
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     bins = []
     for b in range(B):
         if m.value(y[b]) > 0.5:

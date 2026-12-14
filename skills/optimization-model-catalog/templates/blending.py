@@ -91,14 +91,14 @@ def solve(data):
         if lo is not None:
             e = tot
             if elastic:
-                slack[k, "min"] = m.var("short[%s]" % k)
+                slack[k, "min"] = m.var("short[%s]" % k, slack=True)
                 e = tot + batch * slack[k, "min"]
                 obj = obj + pen * batch * slack[k, "min"]
             m.con("min %s" % k, e >= lo * batch)
         if hi is not None:
             e = tot
             if elastic:
-                slack[k, "max"] = m.var("excess[%s]" % k)
+                slack[k, "max"] = m.var("excess[%s]" % k, slack=True)
                 e = tot - batch * slack[k, "max"]
                 obj = obj + pen * batch * slack[k, "max"]
             m.con("max %s" % k, e <= hi * batch)
@@ -106,7 +106,7 @@ def solve(data):
     if status not in ("optimal", "time_limit"):
         if status == "infeasible":
             warnings.append("No blend satisfies all specs, inclusion limits and the batch size together; use elastic:true to see which specs fail by how much.")
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     sol = {"use": {n: m.value(x[n]) for n in I if H.nz(m.value(x[n]))}}
     sol["percent_of_batch"] = {n: 100.0 * v / batch for n, v in sol["use"].items()}
     sol["blend_analysis"] = {k: sum(I[n]["nut"].get(k, 0.0) * m.value(x[n]) for n in I) / batch for k in specs}
@@ -116,4 +116,4 @@ def solve(data):
         sol["spec_violation"] = miss
         warnings.append("No blend meets every spec; the answer violates: " + ", ".join("%s by %.4g" % kv for kv in miss.items()))
     binding, duals = m.binding_and_duals()
-    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions)
+    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions, model=m, options=opts, objective_label="cost")

@@ -45,7 +45,7 @@ def solve(data: dict) -> dict:
         warnings.append(f"No arc enters the sink '{t}'; max flow is 0.")
     assumptions.append({"text": "Arcs are directed: capacity applies only from -> to. For two-way links list both directions.", "affects_answer": True})
     m = H.Model(time_limit=_num(opts.get("time_limit")) or 30, mip_rel_gap=_num(opts.get("mip_rel_gap")) or 1e-4)
-    f = [m.var(f"f{i}") for i in range(len(arcs))]
+    f = [m.var(f"f{i}", label="flow " + arcs[i][0]) for i in range(len(arcs))]
     for i, a in enumerate(arcs):
         m.con(f"capacity[{a[0]}]", f[i] <= a[3])
     OUT, IN = {}, {}
@@ -59,7 +59,7 @@ def solve(data: dict) -> dict:
     obj = H.qsum(f[i] for i in IN.get(t, [])) - H.qsum(f[i] for i in OUT.get(t, []))
     status = m.solve(obj, "max")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings + ["Solver did not return a flow."], assumptions=assumptions)
+        return H.result(status, warnings=warnings + ["Solver did not return a flow."], assumptions=assumptions, options=opts)
     fv = [m.value(x) for x in f]
     flow = {a[0]: round(fv[i], 9) for i, a in enumerate(arcs) if H.nz(fv[i])}
     # min cut: nodes reachable from source in the residual graph
@@ -79,4 +79,4 @@ def solve(data: dict) -> dict:
     cut = {a[0]: a[3] for a in arcs if a[1] in reach and a[2] not in reach}
     sol = {"flow": flow, "min_cut": cut, "source_side": sorted(reach)}
     binding, duals = m.binding_and_duals()
-    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions)
+    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions, model=m, options=opts, objective_label="total flow")

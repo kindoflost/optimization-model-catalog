@@ -108,7 +108,7 @@ def solve(data):
     if status not in ("optimal", "time_limit"):
         if status == "infeasible":
             warnings.append("Infeasible: the fixed items and rules cannot all hold within the budgets. Set elastic: true to see which budget must stretch.")
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     pick = [n for n in V if m.value(x[n]) > 0.5]
     used = {r: sum(U[n][r] for n in pick) for r in R}
     sol = {"selected": pick, "not_selected": [n for n in V if n not in pick],
@@ -122,4 +122,4 @@ def solve(data):
     if status == "time_limit":
         warnings.append("Time limit reached: this is the best selection found, not proven optimal; the best possible is at most %g." % m.h.getInfo().mip_dual_bound)
     binding = [b for b in m.binding_and_duals()[0] if b.startswith("budget")]
-    return H.result(status, sol["total_value"], sol, binding, {}, warnings, assumptions)
+    return H.result(status, sol["total_value"], sol, binding, {}, warnings, assumptions, model=m, options=opts)

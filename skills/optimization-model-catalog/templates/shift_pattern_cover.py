@@ -93,7 +93,7 @@ def solve(data):
     for p in periods:
         e = H.qsum(y[n] for n, w, _ in pats if p in w) if any(p in w for _, w, _ in pats) else None
         if elastic:
-            short[p] = m.var("short[%s]" % p)
+            short[p] = m.var("short[%s]" % p, slack=True)
             obj = obj + pen * short[p]
             e = short[p] if e is None else e + short[p]
         if e is None:
@@ -105,7 +105,7 @@ def solve(data):
     if status not in ("optimal", "time_limit"):
         if status == "infeasible" and mx is not None:
             warnings.append("max_people (%g) is too low to cover the busiest periods; try elastic: true." % mx)
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     cnt = {n: m.value(y[n]) for n, _, _ in pats}
     if integer:
         cnt = {n: round(v) for n, v in cnt.items()}
@@ -123,4 +123,4 @@ def solve(data):
     if status == "time_limit":
         warnings.append("Time limit reached: best plan found, not proven optimal.")
     binding, duals = m.binding_and_duals()
-    return H.result(status, objv, sol, [b for b in binding if b.startswith("cover") or b == "max_people"], duals, warnings, assumptions)
+    return H.result(status, objv, sol, [b for b in binding if b.startswith("cover") or b == "max_people"], duals, warnings, assumptions, model=m, options=opts, objective_label="cost")

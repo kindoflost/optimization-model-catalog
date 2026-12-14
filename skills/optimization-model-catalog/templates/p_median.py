@@ -118,7 +118,7 @@ def solve(data):
     st = h.modelStatusToString(h.getModelStatus())
     status = H._STATUS.get(st, "error")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     if status == "time_limit" and h.getInfo().primal_solution_status != 2:
         return H.result("time_limit", warnings=warnings + ["Time limit reached before any plan was found."], assumptions=assumptions)
     colv = np.array(h.getSolution().col_value)

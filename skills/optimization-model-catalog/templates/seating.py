@@ -156,7 +156,7 @@ def solve(data):
     if status not in ("optimal", "time_limit"):
         if status == "infeasible":
             warnings.append("Rules conflict (together/apart/fixed/table sizes). Rerun with elastic: true to see which rule has to give.")
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     at = {g: t for (g, t) in x if m.value(x[g, t]) > 0.5}
     seat = {t: [g for g in guests if at[g] == t] for t in T}
     score = sum(s for (a, b), s in aff.items() if at[a] == at[b])
@@ -174,4 +174,4 @@ def solve(data):
     if status == "time_limit":
         warnings.append("Time limit reached: best seating found, not proven optimal.")
     binding = [t for t in m.binding_and_duals()[0] if t.startswith("capacity")]
-    return H.result(status, score, sol, binding, {}, warnings, assumptions)
+    return H.result(status, score, sol, binding, {}, warnings, assumptions, model=m, options=opts)

@@ -119,13 +119,13 @@ def solve(data):
         if t:
             lhs = lhs + inv[t - 1] - back[t - 1]
         if elastic:
-            unmet[t] = m.var("unmet[%s]" % periods[t])
+            unmet[t] = m.var("unmet[%s]" % periods[t], slack=True)
             lhs = lhs + unmet[t]
             obj = obj + pen * unmet[t]
         m.con("balance[%s]" % periods[t], lhs == d[t] - (0.0 if t else i0))
     fin = inv[T - 1]
     if elastic:
-        sf = m.var("final_short")
+        sf = m.var("final_short", slack=True)
         fin = fin + sf
         obj = obj + pen * sf
     m.con("final inventory", fin >= ifin)
@@ -133,7 +133,7 @@ def solve(data):
         m.con("no backorder at end", back[T - 1] <= 0)
     status = m.solve(obj, "min")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     P = periods
     sol = {"regular": {P[t]: m.value(x[t]) for t in range(T) if H.nz(m.value(x[t]))},
            "overtime": {P[t]: m.value(y[t]) for t in range(T) if H.nz(m.value(y[t]))},
@@ -150,4 +150,4 @@ def solve(data):
             warnings.append("Final inventory target missed by %.4g." % m.value(sf))
     sol = {k: v for k, v in sol.items() if v}
     binding, duals = m.binding_and_duals()
-    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions)
+    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions, model=m, options=opts, objective_label="cost")

@@ -44,7 +44,7 @@ def solve(data):
     if status == "infeasible":
         warnings.append("No combination of sets covers every element exactly once; rerun with elastic: true to see which elements clash.")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     picked = [n for n in S if m.value(x[n]) > 0.5]
     sol = {"picked": picked, "total": sum(S[n][0] for n in picked)}
     if elastic:

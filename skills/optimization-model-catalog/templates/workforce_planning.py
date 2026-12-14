@@ -138,13 +138,13 @@ def solve(data):
             if t:
                 lhs = lhs + Iv[t - 1]
             if elastic:
-                unmet[t] = m.var("unmet[%s]" % periods[t])
+                unmet[t] = m.var("unmet[%s]" % periods[t], slack=True)
                 lhs = lhs + unmet[t]
                 obj = obj + pen * unmet[t]
             m.con("demand[%s]" % periods[t], lhs == D[t] - (0.0 if t else i0))
         else:
             if elastic:
-                unmet[t] = m.var("unmet[%s]" % periods[t])
+                unmet[t] = m.var("unmet[%s]" % periods[t], slack=True)
                 avail = avail + unmet[t]
                 obj = obj + pen * unmet[t]
             m.con("demand[%s]" % periods[t], avail >= D[t])
@@ -156,7 +156,7 @@ def solve(data):
     if status not in ("optimal", "time_limit"):
         if status == "infeasible":
             warnings.append("No staffing plan meets demand within the worker, hiring/firing and overtime limits; try elastic:true to see the shortfall.")
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     P = periods
     r = lambda v: round(v) if integer else v
     sol = {"workers": {P[t]: r(m.value(W[t])) for t in range(T) if H.nz(m.value(W[t]))},
@@ -174,4 +174,4 @@ def solve(data):
         warnings.append("Time limit reached: best plan found, not proven optimal.")
     binding, duals = m.binding_and_duals()
     binding = [b for b in binding if not b.startswith("headcount")]
-    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions)
+    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions, model=m, options=opts, objective_label="cost")

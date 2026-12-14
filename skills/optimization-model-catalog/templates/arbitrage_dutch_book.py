@@ -129,7 +129,7 @@ def _solve(data):
         m.con("budget", cost <= _num(data["budget"], "budget"))
     status = m.solve(1 * g, "max")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     profit = m.value(g)
     binding, duals = m.binding_and_duals()
     sol = {}
@@ -149,7 +149,7 @@ def _solve(data):
         if sol["at_size_cap"]:
             warnings.append("Some positions are at their size cap; profit is limited by liquidity/size, not by the prices.")
         binding = [x for x in binding if x.startswith("state[") or x == "budget"]
-        return H.result(status, profit, sol, binding, duals, warnings, assumptions)
+        return H.result(status, profit, sol, binding, duals, warnings, assumptions, model=m, options=opts, objective_label="guaranteed profit")
     # no arbitrage: certificate = state probabilities q consistent with every quote
     q = H.Model(time_limit=10)
     qv = {s: q.var(f"q[{s}]") for s in states}

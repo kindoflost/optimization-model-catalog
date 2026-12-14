@@ -262,7 +262,7 @@ def solve(data):
     m.h.run()
     status = H._STATUS.get(m.h.modelStatusToString(m.h.getModelStatus()), "error")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     if abs(m.objective()) == float("inf"):
         return H.result("time_limit", warnings=warnings + ["Time limit reached before any plan was found; raise time_limit or shrink the problem."], assumptions=assumptions)
     opened = [f for f in F if m.value(y[f]) > 0.5]
@@ -280,4 +280,4 @@ def solve(data):
         warnings.append("Time limit reached: best plan found, not proven optimal.")
     # computed here, not with m.binding_and_duals(): that walks every link row
     binding = ["capacity[%s]" % f for f in opened if used[f] >= CAP[f] - 1e-6 * max(1.0, CAP[f])]
-    return H.result(status, m.objective(), sol, binding, {}, warnings, assumptions)
+    return H.result(status, m.objective(), sol, binding, {}, warnings, assumptions, model=m, options=opts)

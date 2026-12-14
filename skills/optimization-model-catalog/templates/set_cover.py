@@ -47,7 +47,7 @@ def solve(data):
         return H.result("infeasible", warnings=warnings, assumptions=assumptions)
     status = m.solve(obj, "min")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     picked = [n for n in S if m.value(x[n]) > 0.5]
     times = {e: sum(1 for n in picked if e in S[n][1]) for e in els}
     sol = {"picked": picked, "cost": sum(S[n][0] for n in picked),
@@ -61,4 +61,4 @@ def solve(data):
     if status == "time_limit":
         warnings.append("Time limit reached: best selection found, not proven cheapest.")
     binding = [b for b in m.binding_and_duals()[0] if b.startswith("cover")]
-    return H.result(status, m.objective(), sol, binding, {}, warnings, assumptions)
+    return H.result(status, m.objective(), sol, binding, {}, warnings, assumptions, model=m, options=opts)

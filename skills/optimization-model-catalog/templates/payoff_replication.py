@@ -157,7 +157,7 @@ def _solve(data):
         port = H.qsum(i["pay"][k] * (lo[i["name"]] - sh[i["name"]]) for i in ins)
         nm = f"payoff[S={s:g}]"
         if elastic:
-            e1, e2 = m.var(f"over[{s:g}]"), m.var(f"under[{s:g}]")
+            e1, e2 = m.var(f"over[{s:g}]", slack=True), m.var(f"under[{s:g}]", slack=True)
             gaps.append((s, e1, e2))
             obj = obj + sgn * pen * (e1 + e2)
             port = port + e2 - e1
@@ -169,7 +169,7 @@ def _solve(data):
             m.con(nm, port <= target[k])
     pslope = H.qsum(i["slope"] * (lo[i["name"]] - sh[i["name"]]) for i in ins)
     if elastic:
-        t1, t2 = m.var("tail_over"), m.var("tail_under")
+        t1, t2 = m.var("tail_over", slack=True), m.var("tail_under", slack=True)
         obj = obj + sgn * pen * (t1 + t2)
         pslope = pslope + t2 - t1
     if mode == "match":
@@ -181,7 +181,7 @@ def _solve(data):
 
     status = m.solve(obj, "max" if mode == "sub" else "min")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     pos = {}
     for i in ins:
         net = m.value(lo[i["name"]]) - m.value(sh[i["name"]])
@@ -203,4 +203,4 @@ def _solve(data):
     portfolio_cost = sum(i["ask"] * m.value(lo[i["name"]]) - i["bid"] * m.value(sh[i["name"]]) for i in ins)
     sol["portfolio_cost"] = round(portfolio_cost, 9)
     binding, duals = m.binding_and_duals()
-    return H.result(status, m.objective() if not elastic else portfolio_cost, sol, binding, duals, warnings, assumptions)
+    return H.result(status, m.objective() if not elastic else portfolio_cost, sol, binding, duals, warnings, assumptions, model=m, options=opts, objective_label="portfolio cost")

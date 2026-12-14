@@ -130,7 +130,7 @@ def solve(data):
     if status not in ("optimal", "time_limit"):
         if status == "infeasible":
             warnings.append("No timetable meets every rule. Rerun with elastic: true to see which events don't fit.")
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     place = {}
     for (cn, s, r), v in x.items():
         if m.value(v) > 0.5:
@@ -150,4 +150,4 @@ def solve(data):
     if status == "time_limit":
         warnings.append("Time limit reached: valid timetable, not proven best.")
     binding = [b for b in m.binding_and_duals()[0] if b.startswith(("room", "clash"))]
-    return H.result(status, objv, sol, binding, {}, warnings, assumptions)
+    return H.result(status, objv, sol, binding, {}, warnings, assumptions, model=m, options=opts)

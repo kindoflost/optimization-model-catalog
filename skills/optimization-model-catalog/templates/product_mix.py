@@ -75,7 +75,7 @@ def solve(data):
             assumptions.append({"text": "Elastic penalty set to %g per unit of resource overrun (1000 x largest profit), so overruns are used only if no plan fits." % pen,
                                 "affects_answer": True})
         for rn in R:
-            slack[rn] = m.var("over[%s]" % rn, lb=0.0)
+            slack[rn] = m.var("over[%s]" % rn, lb=0.0, slack=True)
             obj = obj - pen * slack[rn]
     for rn in R:
         lhs = H.qsum(A[rn, pn] * x[pn] for pn in P)
@@ -84,7 +84,7 @@ def solve(data):
         m.con("capacity[%s]" % rn, lhs <= R[rn])
     status = m.solve(obj, "max")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     sol = {"make": {pn: m.value(x[pn]) for pn in P if H.nz(m.value(x[pn]))}}
     if elastic:
         over = {rn: m.value(slack[rn]) for rn in R if H.nz(m.value(slack[rn]), 1e-7)}
@@ -93,4 +93,4 @@ def solve(data):
             warnings.append("No plan fits the stated limits; the answer exceeds: " +
                             ", ".join("%s by %.4g" % kv for kv in over.items()))
     binding, duals = m.binding_and_duals()
-    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions)
+    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions, model=m, options=opts, objective_label="profit")

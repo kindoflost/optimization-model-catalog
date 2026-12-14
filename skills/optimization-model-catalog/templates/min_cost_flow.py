@@ -61,9 +61,9 @@ def solve(data: dict) -> dict:
     if elastic:
         assumptions.append({"text": f"Elastic mode: supply or demand left unmet at any node costs {penalty:g} per unit.", "affects_answer": True})
     m = H.Model(time_limit=_num(opts.get("time_limit")) or 30, mip_rel_gap=_num(opts.get("mip_rel_gap")) or 1e-4)
-    f = [m.var(f"f{i}", ub=a[4]) for i, a in enumerate(arcs)]
-    sp = {n: m.var(f"sp{j}") for j, n in enumerate(nodes)} if elastic else {}
-    sm = {n: m.var(f"sm{j}") for j, n in enumerate(nodes)} if elastic else {}
+    f = [m.var(f"f{i}", ub=a[4], label="flow " + a[0]) for i, a in enumerate(arcs)]
+    sp = {n: m.var(f"sp{j}", slack=True) for j, n in enumerate(nodes)} if elastic else {}
+    sm = {n: m.var(f"sm{j}", slack=True) for j, n in enumerate(nodes)} if elastic else {}
     OUT, IN = {}, {}
     for i, a in enumerate(arcs):
         OUT.setdefault(a[1], []).append(i)
@@ -89,7 +89,7 @@ def solve(data: dict) -> dict:
             w.append("Infeasible: supplies cannot reach demands through the arcs and capacities given (or supply and demand do not balance). Set elastic: true to see where it falls short.")
         elif status == "unbounded":
             w.append("Unbounded: a negative-cost loop with no capacity limit. Add capacities or fix the costs.")
-        return H.result(status, warnings=w, assumptions=assumptions)
+        return H.result(status, warnings=w, assumptions=assumptions, options=opts)
     flow = {a[0]: round(m.value(f[i]), 9) for i, a in enumerate(arcs) if H.nz(m.value(f[i]))}
     sol = {"flow": flow}
     if elastic:
@@ -102,4 +102,4 @@ def solve(data: dict) -> dict:
             sol["unbalanced"] = un
             warnings.append("Some nodes could not be balanced; solution.unbalanced shows the gap (positive = supply left unrouted, negative = demand unmet).")
     binding, duals = m.binding_and_duals()
-    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions)
+    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions, model=m, options=opts, objective_label="cost")

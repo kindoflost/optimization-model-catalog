@@ -135,7 +135,7 @@ def _solve(data):
         pen = float(opts.get("penalty", 10 * (1 + maxc)))
         assumptions.append({"text": f"Elastic mode: each unit of demand left undelivered costs {pen:g}; demand is only shortchanged if it cannot be met.", "affects_answer": True})
         for k, o, t, d in coms:
-            unmet[k] = m.var(f"unmet[{k}]", ub=d)
+            unmet[k] = m.var(f"unmet[{k}]", ub=d, slack=True)
             obj = obj + pen * unmet[k]
     for k, o, t, d in coms:
         for n in nodes:
@@ -154,7 +154,7 @@ def _solve(data):
 
     status = m.solve(obj, "min")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     flow = {}
     for (k, name), var in x.items():
         val = m.value(var)
@@ -168,4 +168,4 @@ def _solve(data):
             warnings.append("Demand could not be fully met; shortfall per commodity is in solution.unmet_demand.")
     binding, duals = m.binding_and_duals()
     binding = [b for b in binding if b.startswith("capacity[")]
-    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions)
+    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions, model=m, options=opts, objective_label="cost")

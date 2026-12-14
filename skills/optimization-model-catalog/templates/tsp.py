@@ -125,7 +125,7 @@ def solve(data):
             m.con("no2cycle[%s,%s]" % (a, b), x[a, b] + x[b, a] <= 1)
     status = m.solve(H.qsum(A[k] * x[k] for k in A), "min")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     nxt = {a: b for (a, b) in A if m.value(x[a, b]) > 0.5}
     tour = [start]
     while len(tour) < n:

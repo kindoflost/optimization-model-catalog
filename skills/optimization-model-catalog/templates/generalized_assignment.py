@@ -105,7 +105,7 @@ def solve(data):
             m.con("capacity[%s]" % a, H.qsum(terms) <= CAP[a])
     status = m.solve(obj, sense)
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     if abs(m.objective()) == float("inf"):
         return H.result("time_limit", warnings=warnings + ["Time limit reached before any plan was found; raise time_limit or shrink the problem."], assumptions=assumptions)
     give = {j: a for (a, j) in A if m.value(x[a, j]) > 0.5}
@@ -117,4 +117,4 @@ def solve(data):
     if status == "time_limit":
         warnings.append("Time limit reached: best plan found, not proven optimal.")
     binding = [b for b in m.binding_and_duals()[0] if b.startswith("capacity")]
-    return H.result(status, sum(A[a, j] for j, a in give.items()), sol, binding, {}, warnings, assumptions)
+    return H.result(status, sum(A[a, j] for j, a in give.items()), sol, binding, {}, warnings, assumptions, model=m, options=opts)

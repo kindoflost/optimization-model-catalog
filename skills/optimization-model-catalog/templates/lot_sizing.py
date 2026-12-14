@@ -119,7 +119,7 @@ def solve(data):
               H.qsum(N[n]["ut"] * x[n, t] + N[n]["st"] * y[n, t] for n in N) <= cap[t])
     status = m.solve(obj, "min")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     k = lambda n, t: "%s @ %s" % (n, periods[t])
     sol = {"make": {k(n, t): m.value(x[n, t]) for n in N for t in range(T) if H.nz(m.value(x[n, t]))},
            "setup": {k(n, t): 1 for n in N for t in range(T) if m.value(y[n, t]) > 0.5},
@@ -133,4 +133,4 @@ def solve(data):
     if status == "time_limit":
         warnings.append("Time limit reached: this is the best plan found, not proven optimal.")
     binding = [b for b in m.binding_and_duals()[0] if b.startswith("capacity")]
-    return H.result(status, m.objective(), sol, binding, {}, warnings, assumptions)
+    return H.result(status, m.objective(), sol, binding, {}, warnings, assumptions, model=m, options=opts)

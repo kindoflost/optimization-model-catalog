@@ -127,7 +127,7 @@ def solve(data):
     obj = tax + (10.0 * short if short is not None else 0)
     status = m.solve(obj, "min")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
 
     def tax_of(ns, nl):
         ts = max(0.0, ns + min(0.0, nl))
@@ -157,4 +157,4 @@ def solve(data):
     if status == "time_limit":
         warnings.append("Time limit reached: best plan found, not proven optimal.")
     binding = [b for b in m.binding_and_duals()[0] if b in ("cash", "cash_cap")]
-    return H.result(status, t_total - t_base, sol, binding, {}, warnings, assumptions)
+    return H.result(status, t_total - t_base, sol, binding, {}, warnings, assumptions, model=m, options=opts)

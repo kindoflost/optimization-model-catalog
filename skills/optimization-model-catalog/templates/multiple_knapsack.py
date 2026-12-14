@@ -87,7 +87,7 @@ def solve(data):
     if status not in ("optimal", "time_limit"):
         if status == "infeasible":
             warnings.append("Infeasible: not all items fit. Set elastic: true to see which to leave out.")
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     asg = {b: [n for n in V if (n, b) in x and m.value(x[n, b]) > 0.5] for b in C}
     placed = {n for lst in asg.values() for n in lst}
     sol = {"assignment": asg, "unassigned": [n for n in V if n not in placed],
@@ -98,4 +98,4 @@ def solve(data):
     if status == "time_limit":
         warnings.append("Time limit reached: best packing found (value %g), not proven optimal; the best possible is at most %g." % (sol["total_value"], m.h.getInfo().mip_dual_bound))
     binding = [c for c in m.binding_and_duals()[0] if c.startswith("capacity")]
-    return H.result(status, sol["total_value"], sol, binding, {}, warnings, assumptions)
+    return H.result(status, sol["total_value"], sol, binding, {}, warnings, assumptions, model=m, options=opts)

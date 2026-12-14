@@ -71,7 +71,7 @@ def solve(data):
         e = H.qsum(x[w, t] for t in Tk if (w, t) in A) if any((w, t) in A for t in Tk) else 0
         if must_w:
             if elastic:
-                slack["worker " + str(w)] = s = m.var("free[%s]" % w, ub=1.0)
+                slack["worker " + str(w)] = s = m.var("free[%s]" % w, ub=1.0, slack=True)
                 e = e + s
                 obj = obj + sgn * pen * s
             m.con("worker[%s]" % w, e == 1)
@@ -81,7 +81,7 @@ def solve(data):
         e = H.qsum(x[w, t] for w in Wk if (w, t) in A) if any((w, t) in A for w in Wk) else 0
         if must_t:
             if elastic:
-                slack["task " + str(t)] = s = m.var("open[%s]" % t, ub=1.0)
+                slack["task " + str(t)] = s = m.var("open[%s]" % t, ub=1.0, slack=True)
                 e = e + s
                 obj = obj + sgn * pen * s
             m.con("task[%s]" % t, e == 1)
@@ -89,7 +89,7 @@ def solve(data):
             m.con("task[%s]" % t, e <= 1)
     status = m.solve(obj, sense)
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     pairs = {w: t for (w, t) in A if m.value(x[w, t]) > 0.5}
     if any(0.01 < m.value(v) < 0.99 for v in x.values()):
         warnings.append("Solver returned a fractional point (tie); rounded pairs shown.")
@@ -103,4 +103,4 @@ def solve(data):
     binding, duals = m.binding_and_duals()
     binding = [b for b in binding if b.startswith(("worker", "task"))]
     duals = {k: v for k, v in duals.items() if k.startswith(("worker", "task"))}
-    return H.result(status, sum(A[w, t] for w, t in pairs.items()), sol, binding, duals, warnings, assumptions)
+    return H.result(status, sum(A[w, t] for w, t in pairs.items()), sol, binding, duals, warnings, assumptions, model=m, options=opts, objective_label=("cost" if sense == "min" else "value"))

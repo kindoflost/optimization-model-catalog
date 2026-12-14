@@ -66,8 +66,8 @@ def solve(data: dict) -> dict:
         assumptions.append({"text": f"Elastic mode: unmet demand is allowed at a penalty of {penalty:g} per unit (far above any route cost).", "affects_answer": True})
 
     m = H.Model(time_limit=_num(opts.get("time_limit")) or 30, mip_rel_gap=_num(opts.get("mip_rel_gap")) or 1e-4)
-    x = {r: m.var(f"x{i}") for i, r in enumerate(cost)}
-    short = {d: m.var(f"short{j}") for j, d in enumerate(dst)} if elastic else {}
+    x = {r: m.var(f"x{i}", label="ship %s -> %s" % (r[0], r[1])) for i, r in enumerate(cost)}
+    short = {d: m.var(f"short{j}", slack=True) for j, d in enumerate(dst)} if elastic else {}
     for s in src:
         m.con(f"supply[{s}]", H.qsum(x[r] for r in x if r[0] == s) <= src[s])
     for d in dst:
@@ -83,7 +83,7 @@ def solve(data: dict) -> dict:
         w = list(warnings)
         if status == "infeasible":
             w.append("Infeasible: total supply cannot cover demand, or forbidden routes cut a destination off from enough supply. Set elastic: true to see the shortfall.")
-        return H.result(status, warnings=w, assumptions=assumptions)
+        return H.result(status, warnings=w, assumptions=assumptions, options=opts)
     ship = {f"{s} -> {d}": round(m.value(x[(s, d)]), 9) for (s, d) in x if H.nz(m.value(x[(s, d)]))}
     sol = {"ship": ship}
     if elastic:
@@ -96,4 +96,4 @@ def solve(data: dict) -> dict:
     if unused:
         sol["unused_supply"] = unused
     binding, duals = m.binding_and_duals()
-    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions)
+    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions, model=m, options=opts, objective_label="cost")

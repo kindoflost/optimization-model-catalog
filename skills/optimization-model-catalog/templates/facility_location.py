@@ -101,7 +101,7 @@ def solve(data):
         m.con("link[%s -> %s]" % (f, c), x[f, c] - y[f] <= 0)
     status = m.solve(obj, "min")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     opened = [f for f in F if m.value(y[f]) > 0.5]
     assign, split = {}, {}
     for (f, c) in A:

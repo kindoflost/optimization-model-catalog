@@ -121,7 +121,7 @@ def _solve(data):
         pen = float(opts.get("penalty", 100.0))
         assumptions.append({"text": f"Elastic mode: each currency unit of liability left uncovered costs {pen:g}.", "affects_answer": True})
         for t in range(1, T + 1):
-            slack[t] = m.var(f"uncovered[{t}]")
+            slack[t] = m.var(f"uncovered[{t}]", slack=True)
             obj = obj + pen * slack[t]
     for t in range(1, T + 1):
         inflow = H.qsum(cf(b, t) * x[b["name"]] for b in bonds)
@@ -131,7 +131,7 @@ def _solve(data):
 
     status = m.solve(obj, "min")
     if status not in ("optimal", "time_limit"):
-        return H.result(status, warnings=warnings, assumptions=assumptions)
+        return H.result(status, warnings=warnings, assumptions=assumptions, options=opts)
     sol = {"buy_units": {n: round(m.value(v), 9) for n, v in x.items() if H.nz(m.value(v))},
            "surplus_cash_carried": {f"end of period {t}": round(m.value(v), 9) for t, v in cash.items() if H.nz(m.value(v))}}
     if elastic:
@@ -141,4 +141,4 @@ def _solve(data):
             warnings.append("Some liabilities cannot be covered by these bonds; see solution.uncovered_liability.")
     binding, duals = m.binding_and_duals()
     binding = [b for b in binding if not b.startswith("liability[")]
-    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions)
+    return H.result(status, m.objective(), sol, binding, duals, warnings, assumptions, model=m, options=opts, objective_label="cost")
