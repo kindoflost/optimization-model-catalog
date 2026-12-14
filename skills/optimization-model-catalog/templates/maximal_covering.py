@@ -1,6 +1,7 @@
 """Maximal covering location (MCLP, MILP): open p sites to maximise the demand
 that lies within a service distance/time of an open site.
 solve(data) -> contract dict (_highs.py)."""
+import numpy as np
 import _highs as H
 
 
@@ -100,14 +101,24 @@ def solve(data):
     if uncoverable:
         warnings.append("%d point(s) no site can reach (demand %.4g): %s." % (len(uncoverable), sum(D[i] for i in uncoverable), ", ".join(uncoverable[:10])))
 
+    # Exact reduction: points reached by exactly the same sites are merged into
+    # one weighted point (same optimum, fewer rows). Unreachable points drop out.
+    reach = {}
+    for j in J:
+        for i in cov[j]:
+            reach.setdefault(i, []).append(j)
+    groups = {}
+    for i in D:
+        if i in reach:
+            key = frozenset(reach[i])
+            groups[key] = groups.get(key, 0.0) + D[i]
     m = H.Model(opts.get("time_limit", 30), opts.get("mip_rel_gap", 1e-4))
     x = {j: m.var("open[%s]" % j, binary=True) for j in J}
-    z = {i: m.var("covered[%s]" % i, ub=1) for i in D}  # integrality of x forces z to 0/1 at optimum
-    for i in D:
-        if i in uncoverable:
-            m.con("reach[%s]" % i, z[i] <= 0)
-        else:
-            m.con("reach[%s]" % i, z[i] - H.qsum(x[j] for j in J if i in cov[j]) <= 0)
+    z = []
+    for g, (key, dem) in enumerate(groups.items()):
+        zg = m.var("covered[group %d]" % g, ub=1)  # integrality of x forces 0/1 at optimum
+        m.con("reach[group %d]" % g, zg - H.qsum(x[j] for j in key) <= 0)
+        z.append((dem, zg))
     if budget not in (None, ""):
         m.con("budget", H.qsum(cost[j] * x[j] for j in J) <= budget)
     elif exact:
@@ -117,7 +128,11 @@ def solve(data):
     for j in must:
         if j in x:
             m.con("keep_open[%s]" % j, x[j] >= 1)
-    status = m.solve(H.qsum(D[i] * z[i] for i in D), "max")
+    ws = _greedy(J, groups, must, None if budget not in (None, "") else int(min(p, len(J))), cost if budget not in (None, "") else None, budget, exact)
+    if ws is not None:
+        idx = [x[j].index for j in J]
+        m.h.setSolution(len(idx), np.array(idx, dtype=np.int32), np.array([1.0 if j in ws else 0.0 for j in J]))
+    status = m.solve(H.qsum(dem * zg for dem, zg in z) if z else H.qsum(x.values()) * 0, "max")
     if status not in ("optimal", "time_limit"):
         return H.result(status, warnings=warnings, assumptions=assumptions)
     opened = [j for j in J if m.value(x[j]) > 0.5]
@@ -132,3 +147,39 @@ def solve(data):
         warnings.append("Time limit reached: best sites found, not proven optimal.")
     binding = [b for b in m.binding_and_duals()[0] if b in ("open_sites", "budget")]
     return H.result(status, obj, sol, binding, {}, warnings, assumptions)
+
+
+def _greedy(J, groups, must, p, cost, budget, exact):
+    """Greedy warm start: open the site adding the most newly covered demand
+    (per unit cost under a budget) until p sites or the budget is used."""
+    if any(d < 0 for d in groups.values()):
+        return None
+    by_site = {j: [] for j in J}
+    for key, dem in groups.items():
+        for j in key:
+            by_site[j].append(key)
+    opened = list(dict.fromkeys(j for j in must if j in by_site))
+    done = set(k for j in opened for k in by_site[j])
+    spent = sum(cost[j] for j in opened) if cost else 0.0
+    if cost and spent > float(budget) + 1e-9:
+        return None
+    if p is not None and len(opened) > p:
+        return None
+    while p is None or len(opened) < p:
+        best, bv = None, 0.0
+        for j in J:
+            if j in opened:
+                continue
+            if cost and spent + cost[j] > float(budget) + 1e-9:
+                continue
+            g = sum(groups[k] for k in by_site[j] if k not in done)
+            v = g / cost[j] if cost and cost[j] > 0 else g
+            if best is None or v > bv:
+                best, bv = j, v
+        if best is None or (bv <= 0 and not (exact and p is not None)):
+            break
+        opened.append(best)
+        done.update(by_site[best])
+        if cost:
+            spent += cost[best]
+    return set(opened)

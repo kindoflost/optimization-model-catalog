@@ -8,7 +8,7 @@
 - "Machine shop: each order has its own routing (lathe → mill → grind, or mill → drill); when does each step run?"
 - "Shared equipment, each job needs it in a different sequence; finish everything soonest / fewest late orders."
 - "Repair shop / lab: samples go through different instruments in different orders."
-- Maintenance work orders that each need several crews/bays in sequence (real-life card 28).
+- Maintenance work orders that each need several crews/bays in sequence (situation card `situations/maintenance-windows.md`).
 Looks like but isn't:
 - Same route for every job: `flow-shop` (stronger, faster).
 - One machine: `single-machine-tardiness`; one stage with alternative machines: `parallel-machines`.

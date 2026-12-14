@@ -33,6 +33,7 @@ Looks like but isn't:
 - x_i + w_io <= W; y_i + h_io <= H (container) or <= Hvar (strip), enforced when p_io.
 - Strip: packed_i = 1, minimise Hvar, with Hvar >= ceil(total area / W).
 - Container: maximise sum_i v_i packed_i.
+- Container speed-ups (1.4b): packed area <= W x H (gives the solver a bound); copies of one item packed in order and kept in (y, x) order; the largest single item fixed to the lower-left quarter (mirror images). Tried in strip mode too (plus energetic reasoning, shelf-heuristic hint): no gain or slightly worse on 40 items, so not used there.
 
 ## 5. Template
 `templates/rectangle_packing.py`, `solve(data)` with CP-SAT; returns the shared contract via `_highs.result`. Solution: `placements` [{item, x, y, width, height, rotated}] (origin bottom-left), `not_packed`, `used_height` or `packed_value`, `utilisation_pct`. No binding/duals (CP). Verified in build: ortools 9.15.6755 has both `num_workers` and `num_search_workers`; template uses `num_workers` (default 8 — set `options.workers` to 1–2 on a small server) and `max_time_in_seconds` (default 30, cap 60).
@@ -49,7 +50,7 @@ Looks like but isn't:
 Illustrative numbers.
 
 ## 8. Scale
-Measured on Mario's PC (Linux VM), not on the server, random items 5–40 on width 100, rotation on, 8 workers: strip 10 items optimal in 3.7 s; strip 20 and 40 items hit 30 s with a feasible layout and a gap; container 100×100 with 20–40 items hit 30 s with a gap. Proving optimality is hard beyond ~10–15 items; expect a good layout plus the bound, and report it as "not proven best". On the 0.5 CPU server, fewer workers → weaker; keep to ~20–30 items.
+Measured on Mario's PC (Linux VM), not Render. Random 20 or 40 items in 5-10 types with copies, sizes 5-40, width 100, rotation on, 30 s limit, 3 seeds. Container 100 x 100, before -> after 1.4b: gap at the limit 87-100% (no usable bound) -> 1-3%; 20 items: 2 of 3 proven (0.04 s and 5-16 s) vs 1 of 3 (20 s) before. Strip: unchanged, 20 and 40 items hit 30 s with 2-7% gap vs the area bound (the bound is weak; layouts are often better than the gap suggests); 10 items optimal ~4 s. Workers: 1 worker did as well as or better than 2 on strip and was clearly better with the speed-ups on container, so on the 0.5 CPU server use `options.workers: 1`. Proving optimal strip layouts beyond ~10-15 items is not realistic.
 
 ## 9. Infeasibility
 Strip: only an item wider than the strip. Container mode is always feasible (pack nothing). If a person asks "do all of these fit?", use container mode with value = 1 each and check `not_packed` is empty — status optimal with items left means they do NOT all fit (proven).

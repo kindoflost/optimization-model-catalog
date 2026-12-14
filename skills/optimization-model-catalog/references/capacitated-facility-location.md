@@ -32,11 +32,13 @@ Looks like but isn't:
 - Objective: minimise sum_f F_f y_f + sum_fc d_c c_fc x_fc.
 - demand[c]: sum_f x_fc = 1.
 - capacity[f]: sum_c d_c x_fc <= Cap_f y_f.
-- link[f -> c]: x_fc <= y_f (redundant but tightens the LP bound a lot).
+- link[f -> c]: x_fc <= y_f (redundant but tightens the LP bound a lot). Added lazily (1.4b): LP rounds add only the violated links (100 x 500: ~1,200 rows instead of 50,600), then the MIP runs with those.
+- Starting plan (1.4b): best of a greedy (cheap sites until capacity covers demand, biggest customers first, close-a-site pass, then move/swap local search) and the LP solution rounded up at y >= 0.5 / 0.25 / > 0 (split: exact shipping LP on those sites; single: greedy on them). Passed to HiGHS with setSolution; the template then runs HiGHS directly (re-setting the objective would drop the start).
+- Single sourcing: pairs where the site is smaller than the customer are fixed to 0.
 - Elastic: demand[c] gets unmet_c in [0,1], penalty x d_c.
 
 ## 5. Template
-`templates/capacitated_facility_location.py`, `solve(data)`. Solution keys: `open`, `ship` ("A -> K1": units), `capacity_used`, `fixed_cost`, `shipping_cost`, `unmet_demand` (elastic). `binding` = open sites at full capacity. No duals (MILP).
+`templates/capacitated_facility_location.py`, `solve(data)`. Solution keys: `open`, `ship` ("A -> K1": units), `capacity_used`, `fixed_cost`, `shipping_cost`, `unmet_demand` (elastic). `binding` = open sites at full capacity. No duals (MILP). If the time limit hits before any plan exists, returns `time_limit` with a warning and no plan (before 1.4b it returned an empty plan with infinite cost).
 
 ## 6. Pre-solve checks
 - Error if fixed_cost, capacity or demand missing / non-numeric, names repeat, unknown or overlapping must lists.
@@ -48,7 +50,7 @@ Looks like but isn't:
 `tests/capacitated-facility-location-single.json`: same data, single sourcing. Optimum 690. SOURCE: brute force over all 4^6 single-source assignments with capacity check. Random illustrative numbers.
 
 ## 8. Scale
-Measured on Mario's PC (Linux VM), not Render (allow a few times longer); random points, capacities tight: multi 50 x 200 6.8 s, 100 x 500 56 s; single 50 x 200 11 s. Estimate for the small server: ~50 sites x 200 customers proven optimal within 60 s; bigger ones return a `time_limit` plan with a gap. Loose capacity solves much faster.
+Measured on Mario's PC (Linux VM), not Render (allow a few times longer); random points, capacity = 3x demand, 30 s limit, 3 seeds each, before -> after 1.4b: split 50 x 200 17-32 s (one hit the limit, 1.3% gap) -> 10-19 s, all proven; split 100 x 500 gap 6-13% -> 0.2-0.5% at the limit, cost 5-12% lower; single 50 x 200 gap 1-5% -> similar (cost within 0.1%, two of three slightly better); single 100 x 500 NO plan found in 30 s -> plans within ~2% of the best known. Estimate for the small server: 50 x 200 split proven within 60 s; 100 x 500 returns a near-optimal `time_limit` plan; single sourcing beyond ~50 x 200 is rarely proven.
 
 ## 9. Infeasibility
 Causes: total open-able capacity below total demand; a customer only reachable from sites too small (single sourcing); must_close removing needed sites. Elastic: unmet demand costs 1000 x largest fixed/unit cost (recorded); report the shortfall per customer and which sites are full.

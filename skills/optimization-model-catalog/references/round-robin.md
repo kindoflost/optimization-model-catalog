@@ -9,7 +9,7 @@
 - "Pádel / tennis / rec-league fixtures with field limits and teams that can't play some weeks."
 - "Double round robin, home and away."
 - "Balance home games per team."
-- Real-life card 25: rec-league / pádel schedules with court limits (idea 31).
+- Situation card `situations/league-court-schedule.md`: rec-league / pádel schedules with court limits (idea 31).
 Looks like but isn't:
 - Split players into balanced teams first: Balanced Group Maker (hosted).
 - Pairings decided round by round from results (Swiss): not a fixed schedule — see Variants.

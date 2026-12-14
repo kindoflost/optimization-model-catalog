@@ -33,7 +33,7 @@ Looks like but isn't:
 - link[c -> s]: x_sc <= y_s.
 
 ## 5. Template
-`templates/p_median.py`, `solve(data)`. Solution keys: `open`, `assign` {customer: site}, `average_distance` (weighted), `max_distance`. Objective = total weighted distance. `binding` empty; no duals (MILP).
+`templates/p_median.py`, `solve(data)`. Solution keys: `open`, `assign` {customer: site}, `average_distance` (weighted), `max_distance`. Objective = total weighted distance. `binding` empty; no duals (MILP). Speed (1.4b, Dec 14): the model is built in bulk with numpy (row-by-row Python building used to take longer than the solve) and a greedy + swap heuristic (≤10% of the time limit) gives HiGHS a starting plan, so a plan is returned even if the time limit hits. Tried and rejected: Elloumi (2010) radius formulation, ~4x slower here because real distances rarely tie.
 
 ## 6. Pre-solve checks
 - Error if p missing, not whole or out of range; non-numeric distance/weight; names repeat; must_open unknown or more than p; a customer with no distance to any site.
@@ -43,7 +43,7 @@ Looks like but isn't:
 `tests/p-median.json`: 10 towns (sites = customers), Manhattan distances, p = 3. Optimum 144 (T1, T6, T8). SOURCE: brute force over all C(10,3) = 120 site choices, each town to nearest open site. Random illustrative towns.
 
 ## 8. Scale
-Measured on Mario's PC (Linux VM), not Render (allow a few times longer): 100 x 100 p=10 0.7 s; 200 x 200 p=10 3.5 s; 300 x 300 p=15 hit the 30 s limit (plan returned, not proven). Estimate for the small server: up to ~150-200 points proven optimal within 60 s. Cut size by dropping pairs beyond a sensible max distance.
+Measured Dec 14 on Mario's PC (Linux VM, shared with other jobs, so ±50% noise), not Render (allow a few times longer), random points, p = n/20, 60 s limit: 200 points 3 s (was 5–12 s); 300 points 6–26 s (was 12–67 s, one case hit the limit); 400 points 14–16 s (was 43 s); 500 and 600 points ~40 s, proven optimal. Estimate for the small server: up to ~300 points proven within 60 s. Cut size by dropping pairs beyond a sensible max distance.
 
 ## 9. Infeasibility
 Only from data: a customer that no site can reach, or must_open larger than p. No elastic version (always feasible otherwise).

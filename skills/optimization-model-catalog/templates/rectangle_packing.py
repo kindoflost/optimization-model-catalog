@@ -79,6 +79,7 @@ def solve(data):
     orients, xs, ys, packed = [], [], [], {}
     xiv, yiv = [], []
     orig = {}
+    bases = {}
     for idx, (n, w, h, v, base) in enumerate(items):
         opts_o = [(w, h)] + ([(h, w)] if rot and w != h else [])
         fits = [(a, b) for a, b in opts_o if a <= W and (mode == "strip" or b <= Hc)]
@@ -105,7 +106,30 @@ def solve(data):
         packed[n] = pk
         orients.append((n, v, x, y, lits, pk))
         orig[n] = w
+        bases.setdefault(base, []).append(len(orients) - 1)
     m.add_no_overlap_2d(xiv, yiv)
+    if mode == "container":
+        # Speed-ups (container only; in strip mode they did not help, 1.4b):
+        # 1) packed area <= container area gives the solver a real bound
+        m.add(sum(a * b * lit for _, _, _, _, lits, _ in orients for lit, a, b in lits) <= W * Hc)
+        # 2) copies of one item are interchangeable: pack earlier copies first
+        #    and keep packed copies in (y, x) order
+        BIG = W + 1
+        for ids in bases.values():
+            for i1, i2 in zip(ids, ids[1:]):
+                _, _, x1, y1, _, p1 = orients[i1]
+                _, _, x2, y2, _, p2 = orients[i2]
+                m.add(p1 >= p2)
+                m.add(BIG * y1 + x1 <= BIG * y2 + x2).only_enforce_if(p2)
+        # 3) mirror images: the largest single (quantity 1) item sits in the
+        #    lower-left quarter of the container
+        singles = [ids[0] for ids in bases.values() if len(ids) == 1]
+        if singles:
+            i = max(singles, key=lambda i: orients[i][4][0][1] * orients[i][4][0][2])
+            _, _, x, y, lits, _ = orients[i]
+            for lit, a, b in lits:
+                m.add(2 * x + a <= W).only_enforce_if(lit)
+                m.add(2 * y + b <= Hc).only_enforce_if(lit)
     if mode == "strip":
         Hv = m.new_int_var(0, Ymax, "height")
         for n, v, x, y, lits, pk in orients:

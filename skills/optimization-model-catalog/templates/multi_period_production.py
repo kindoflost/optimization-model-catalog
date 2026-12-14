@@ -112,14 +112,17 @@ def solve(data):
             assumptions.append({"text": "Elastic penalty %g per unit of unmet demand or missing final stock (1000 x largest unit cost)." % pen, "affects_answer": True})
         pen = float(pen)
     for t in range(T):
-        pi = inv[t - 1] if t else i0
-        pb = back[t - 1] if t else 0.0
-        lhs = pi - pb + x[t] + y[t]
+        # Variables on the left, constants on the right: with a float constant
+        # inside the left side (period 1 initial stock) highspy flipped the row
+        # and its dual came back with the wrong sign.
+        lhs = x[t] + y[t] - inv[t] + back[t]
+        if t:
+            lhs = lhs + inv[t - 1] - back[t - 1]
         if elastic:
             unmet[t] = m.var("unmet[%s]" % periods[t])
             lhs = lhs + unmet[t]
             obj = obj + pen * unmet[t]
-        m.con("balance[%s]" % periods[t], lhs - d[t] == inv[t] - back[t])
+        m.con("balance[%s]" % periods[t], lhs == d[t] - (0.0 if t else i0))
     fin = inv[T - 1]
     if elastic:
         sf = m.var("final_short")

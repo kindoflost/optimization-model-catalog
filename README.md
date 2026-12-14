@@ -21,7 +21,7 @@ pytest -q
 
 ## Status
 
-Batch 1 (13 models: production planning, blending, networks, finance) is in. Packing, covering, location, assignment and scheduling models follow.
+40 engine models (production planning, blending, networks, finance, packing, covering, location, assignment, scheduling, timetabling, seating, tax lots, small TSP) plus 31 real-life situation cards (`references/situations/`) that map everyday problems and their messy extras onto the engines.
 
 Finance models compute what the numbers you give them imply. They are not investment, tax or legal advice.
 

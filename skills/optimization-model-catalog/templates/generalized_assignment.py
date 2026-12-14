@@ -106,6 +106,8 @@ def solve(data):
     status = m.solve(obj, sense)
     if status not in ("optimal", "time_limit"):
         return H.result(status, warnings=warnings, assumptions=assumptions)
+    if abs(m.objective()) == float("inf"):
+        return H.result("time_limit", warnings=warnings + ["Time limit reached before any plan was found; raise time_limit or shrink the problem."], assumptions=assumptions)
     give = {j: a for (a, j) in A if m.value(x[a, j]) > 0.5}
     sol = {"assign": give,
            "load": {a: sum(SZ[a, j] for j, b in give.items() if b == a) for a in CAP},

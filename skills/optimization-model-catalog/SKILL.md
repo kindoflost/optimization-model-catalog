@@ -9,7 +9,7 @@ Each model in the catalog has a card (redirect cards for hosted tools have no te
 
 ## Workflow
 
-1. **Recognize.** Match the person's words to a row in the index below. Open that card and check its "looks like X but isn't" list before committing. If a hosted Kind of Lost tool fits (routes, 24/7 rosters, balanced groups, Roth, DFS), use it instead: it handles messy input and returns ready output.
+1. **Recognize.** If the person describes their situation rather than a textbook model, check the real-life situations table first: its card maps their messy extras (overtime, shelf life, kerf, issuer rules...) to engine fields, data prep, or a custom extension. Then match the person's words to a row in the model index. Open that card and check its "looks like X but isn't" list before committing. If a hosted Kind of Lost tool fits (routes, 24/7 rosters, balanced groups, Roth, DFS), use it instead: it handles messy input and returns ready output.
 2. **Collect data** in the card's schema. Ask for any number that changes the answer (costs, capacities, demand). Never invent one.
 3. **Solve.** Run the template if you have a code runtime (`pip install highspy==1.16.1`; `ortools==9.15.6755` for CP-SAT cards). Same output for every template: `status` (`optimal`, `feasible` = good but not proven best, `time_limit` = best found so far, `infeasible`, `unbounded`, `error`), `objective`, `solution`, `binding`, `duals` (LP only), `warnings`, `assumptions`.
 4. **Check assumptions with the person.** Show every assumption tagged `affects_answer: true`, plus the ones you made yourself turning their words or file into data (units, what "cheapest" means, missing costs), in plain words, and get a yes before calling the result final.
@@ -36,7 +36,7 @@ If the status is `infeasible`, read the card's "Infeasibility" section, rerun wi
 | arbitrage-dutch-book | Arbitrage / Dutch book finder | guaranteed profit across odds or prediction-market prices | HiGHS LP | none |
 | knapsack | 0-1 knapsack / capital budgeting | which projects to fund; budget per year; pick items under a weight limit; requires / at most one of | HiGHS MILP | none |
 | multiple-knapsack | Multiple knapsack | several trucks/budgets/machines with limits; which item goes where; what to leave behind | HiGHS MILP | none (routes: Fleet Route Optimizer) |
-| bin-packing | Bin packing (1-D) | fewest boxes/trucks/drives/days to hold everything; size only | HiGHS MILP (+ first-fit-decreasing) | none (big lists: cutting-stock) |
+| bin-packing | Bin packing (1-D) | fewest boxes/trucks/drives/days to hold everything; size only | HiGHS column generation (+ MILP fallback) | none |
 | cutting-stock | 1-D cutting stock | cut bars/rolls/lumber into pieces with least waste; cutting patterns; how many rolls to order | HiGHS LP column generation + MILP | none |
 | rectangle-packing | 2D rectangle packing (strip / container) | panels on a roll of fixed width; least waste on a sheet; which boxes fit the floor; optional rotation | OR-Tools CP-SAT | none |
 | set-cover | Weighted set cover | cheapest options so every item is covered at least once (or k times); fewest stations/tests/suppliers | HiGHS MILP | none |
@@ -61,6 +61,46 @@ If the status is `infeasible`, read the card's "Infeasibility" section, rerun wi
 | fleet-route-optimizer | Redirect card: delivery/service routes | vans, stops, time windows, capacities, driver order | hosted | Fleet Route Optimizer |
 | shift-scheduler | Redirect card: named staff rosters | nurses/guards/crews, 24/7, rest and skill rules | hosted | Shift Scheduler |
 | balanced-group-maker | Redirect card: balanced groups/teams | same mix in every group, together/apart pairs | hosted | Balanced Group Maker |
+
+## Real-life situations
+
+Cards in `references/situations/<id>.md`: the situation in the person's words, each messy extra marked `template field`, `data prep`, `custom model` (template can't; extend it in code, the hosted solver can't yet) or `out of scope`, data to collect, a worked example that runs, check-back questions. They reuse the engine templates.
+
+| id | situation | engine(s) |
+|---|---|---|
+| weekly-production-plan | how many of each to make this week; overtime, min batches | product-mix, lot-sizing, multi-period-production |
+| cheapest-recipe-from-stock | cheapest feed / pet food / fertilizer from what's on hand | blending |
+| seasonal-build-ahead | build ahead vs overtime vs temps for a peak season | multi-period-production, workforce-planning |
+| bakery-brewery-runs | batch runs with changeovers and shelf life | lot-sizing (+ single-machine-tardiness) |
+| blend-to-spec | fuel, alloy, concrete or crude blend to spec | blending |
+| which-units-to-run | which generators/machines to run each hour, start-up cost, min output | custom model on lot-sizing pattern |
+| marketing-budget-split | budget across channels with caps (linear returns only) | product-mix |
+| fund-future-payments | fund tuition / pension / settlement payments cheapest | cash-flow-matching |
+| build-options-payoff | target options payoff at least cost | payoff-replication |
+| betting-market-arbitrage | prediction-market / sportsbook arbitrage across venues, fees | arbitrage-dutch-book |
+| ship-and-close-warehouse | ship plants to customers; close a warehouse? | transportation, capacitated-facility-location, facility-location |
+| network-bottleneck | how much can the system move; evacuation, pipes, IT | max-flow (+ min-cost-flow) |
+| traffic-over-links | telecom/IT traffic over links with limits | multi-commodity-flow |
+| where-to-open-sites | where to open warehouses, stores, depots | facility-location, capacitated-facility-location, p-median |
+| emergency-coverage | ambulance / fire / clinic within X minutes | maximal-covering, set-cover |
+| fund-projects-yearly-budgets | which projects to fund within yearly budgets | knapsack |
+| cut-with-least-waste | cut bars, lumber, rolls; kerf, offcuts | cutting-stock (+ bin-packing, rectangle-packing) |
+| load-trucks-pallets | load trucks, containers, pallets | bin-packing, multiple-knapsack, rectangle-packing |
+| people-to-tasks-territories | people to tasks or sales territories with workload limits | assignment, generalized-assignment |
+| tradeline-payouts | which card's AU slots go to which broker each cycle | generalized-assignment |
+| card-churning-spend | which sign-up bonuses to chase, where to put planned spend | knapsack, generalized-assignment |
+| shop-order-sequence | machine shop order sequence vs due dates, re-plan after breakdown | single-machine-tardiness, parallel-machines, job-shop |
+| small-team-days-off | days-off patterns for a small team | shift-pattern-cover (named 24/7 rosters: Shift Scheduler) |
+| school-timetable | small-school class or exam timetable | timetabling, graph-coloring |
+| league-court-schedule | rec league / pádel with few courts, byes (no Swiss pairing) | round-robin |
+| event-seating | wedding / event seating | seating |
+| sell-lots-least-tax | raise cash with least capital-gains tax | tax-lot-selection |
+| maintenance-windows | vehicle/aircraft maintenance in bays before due limits | parallel-machines, job-shop |
+| delivery routes, vans, stops | see engine redirect card | fleet-route-optimizer |
+| 24/7 named staff rosters | see engine redirect card | shift-scheduler |
+| safety-stock-boundary | safety stock under uncertain demand — out of scope, what to use | boundary |
+| dynamic-pricing-boundary | pricing with elasticity — out of scope, what to use | boundary |
+| queue-sizing-boundary | servers needed for a waiting-time target — out of scope, what to use | boundary |
 
 ## Hosted tools (use these instead of a template)
 

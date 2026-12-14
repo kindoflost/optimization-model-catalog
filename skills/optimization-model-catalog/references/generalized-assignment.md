@@ -7,7 +7,7 @@
 ## 2. Recognition cues
 - "Give each job to one machine / person / truck; each has limited hours or space."
 - "Assign orders to warehouses, each with a capacity, cost depends on the pair."
-- "Which card slots to sell to which broker this cycle; each broker takes at most N" (tradeline payouts, real-life card 20).
+- "Which card slots to sell to which broker this cycle; each broker takes at most N" (tradeline payouts, situation card `situations/tradeline-payouts.md`).
 - "Split clients among advisors by workload, each advisor has max hours."
 - "Assign courses to rooms / tasks to developers with capacity, pick best value."
 Looks like but isn't:
@@ -34,7 +34,7 @@ Looks like but isn't:
 - Elastic (assign_all only): job[j] gets unassigned_j binary with penalty.
 
 ## 5. Template
-`templates/generalized_assignment.py`, `solve(data)`. Solution keys: `assign` {job: agent}, `load` per agent, `unassigned`. Objective = sum of values (penalties excluded). `binding` = full agents. No duals (MILP).
+`templates/generalized_assignment.py`, `solve(data)`. Solution keys: `assign` {job: agent}, `load` per agent, `unassigned`. Objective = sum of values (penalties excluded). `binding` = full agents. No duals (MILP). If the time limit hits before any plan exists, returns `time_limit` with a warning and no plan.
 
 ## 6. Pre-solve checks
 - Error if capacity, size or values missing / non-numeric, names repeat; (assign_all, non-elastic) a job no allowed agent can fit.
@@ -45,7 +45,7 @@ Looks like but isn't:
 `tests/generalized-assignment.json`: 3 brokers (capacity 4/3/3) x 7 cards (size 1-2), one forbidden pair, maximise payout, skipping allowed. Optimum 958 (Card7 skipped). SOURCE: brute force over all 4^7 = 16,384 choices (each card to one broker or skipped), capacity checked. Random illustrative numbers, tradeline-style framing.
 
 ## 8. Scale
-Measured on Mario's PC (Linux VM), not Render (allow a few times longer): 10 agents x 100 jobs 1.3 s; 20 x 100 1.2 s; 5 x 200 3.0 s; 20 x 200 hit the 30 s limit (plan returned, not proven). Estimate for the small server: ~10-20 agents x 100 jobs proven optimal; tight capacity is the hard case.
+Measured on Mario's PC (Linux VM), not Render (allow a few times longer). Random cost 10-50, size 5-25, capacity 80% of average load (tight), 30 s limit, 3 seeds: 20 x 100 1-7 s proven; 20 x 200 2 of 3 hit 30 s with gap 0.2%; 30 x 300 2 of 3 hit 30 s with gap 0.1%. So "hit the limit" here means within ~0.2% of optimal, not a poor plan. Speed-ups tried in 1.4b and rejected: CP-SAT (1 and 4 workers) was worse than HiGHS on every size (e.g. 20 x 200: 2,457 vs 2,426); a regret-greedy + swap warm start gave identical results (HiGHS finds as good quickly). Estimate for the small server: ~20 x 100 proven; bigger ones return a plan within a fraction of a percent.
 
 ## 9. Infeasibility
 Causes (assign_all): total size above total capacity; a big job that fits no allowed agent; forbidden pairs. Elastic: each unplaced job costs 1000 x largest value (recorded); or set assign_all false (no penalty, skips whatever doesn't pay). Report which jobs didn't fit and which agents are full.

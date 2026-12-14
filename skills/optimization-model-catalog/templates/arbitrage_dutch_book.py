@@ -50,7 +50,7 @@ def _solve(data):
     if not cons_in:
         raise _Bad("Need a non-empty 'contracts' list")
     dfee = _num(data["fee"], "fee") if data.get("fee") is not None else 0.0
-    if "fee" not in data:
+    if "fee" not in data and not any(isinstance(c, dict) and c.get("fee") is not None for c in (data.get("contracts") or [])):
         assumptions.append({"text": "No fees given: trades are assumed free. Fees and spreads can erase an apparent arbitrage.", "affects_answer": True})
     dmax = None
     short_ok = bool(data.get("allow_short_at_price"))

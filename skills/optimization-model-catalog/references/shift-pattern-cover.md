@@ -9,7 +9,7 @@
 - "Minimum staff so every day/hour has enough people, given the shift patterns we allow."
 - "Which mix of 4-on-3-off and 5-on-2-off crews is cheapest?"
 - "Call centre: 8-hour shifts starting any hour, cover hourly demand with the fewest agents."
-- Real-life card 23: days-off patterns for a small team.
+- Situation card `situations/small-team-days-off.md`: days-off patterns for a small team.
 Looks like but isn't:
 - Named people, preferences, rest between shifts, skills, 24/7 rotation by person: Shift Scheduler (hosted).
 - Demand is random arrivals and you need staff for a waiting-time target: queueing (Erlang C) first — out of scope — then feed the staff numbers here.

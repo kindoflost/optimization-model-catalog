@@ -9,7 +9,7 @@
 - "Weekly timetable for a small school: each class needs 4 maths lessons, teachers can't be in two rooms."
 - "Schedule course sessions/workshops/meetings into slots and rooms; Mr C can't do Monday morning."
 - "Put training sessions into time slots respecting who attends what, prefer mornings."
-- Real-life card 24: small-school class/exam timetable (idea 32).
+- Situation card `situations/school-timetable.md`: small-school class/exam timetable (idea 32).
 Looks like but isn't:
 - Only clashes matter (no rooms, no preferences), fewest slots: `graph-coloring` (faster, simpler).
 - Staff to shifts over days with rest rules: Shift Scheduler (hosted) or `shift-pattern-cover`.

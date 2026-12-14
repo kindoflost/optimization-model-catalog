@@ -124,19 +124,24 @@ def solve(data):
         Pr = [m.var("work_done[%s]" % periods[t]) for t in range(T)]
     unmet = [None] * T
     for t in range(T):
-        prev = W[t - 1] if t else w0
-        m.con("headcount[%s]" % periods[t], prev + Hh[t] - F[t] == W[t])
+        # Variables left, constants right (a float constant on the left made
+        # highspy flip the period-1 row and its dual sign).
+        if t:
+            m.con("headcount[%s]" % periods[t], W[t - 1] + Hh[t] - F[t] - W[t] == 0)
+        else:
+            m.con("headcount[%s]" % periods[t], Hh[t] - F[t] - W[t] == -w0)
         m.con("overtime limit[%s]" % periods[t], OT[t] - otmax_v[t] * W[t] <= 0)
         avail = hrs[t] * W[t] + OT[t]
         if use_inv:
             m.con("hours available[%s]" % periods[t], Pr[t] - avail <= 0)
-            pi = Iv[t - 1] if t else i0
-            lhs = pi + Pr[t]
+            lhs = Pr[t] - Iv[t]
+            if t:
+                lhs = lhs + Iv[t - 1]
             if elastic:
                 unmet[t] = m.var("unmet[%s]" % periods[t])
                 lhs = lhs + unmet[t]
                 obj = obj + pen * unmet[t]
-            m.con("demand[%s]" % periods[t], lhs - D[t] == Iv[t])
+            m.con("demand[%s]" % periods[t], lhs == D[t] - (0.0 if t else i0))
         else:
             if elastic:
                 unmet[t] = m.var("unmet[%s]" % periods[t])
