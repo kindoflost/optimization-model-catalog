@@ -1,0 +1,71 @@
+{
+ "model": "min-cost-flow",
+ "source": "hand-checked: networkx network_simplex gives 295 (independent solver); 2 supply, 2 transshipment, 2 demand nodes, mixed capacities.",
+ "data": {
+  "nodes": {
+   "S1": 40,
+   "S2": 20,
+   "H1": 0,
+   "H2": 0,
+   "D1": -30,
+   "D2": -30
+  },
+  "arcs": [
+   {
+    "from": "S1",
+    "to": "H1",
+    "cost": 2,
+    "capacity": 30
+   },
+   {
+    "from": "S1",
+    "to": "H2",
+    "cost": 4
+   },
+   {
+    "from": "S2",
+    "to": "H1",
+    "cost": 3
+   },
+   {
+    "from": "S2",
+    "to": "H2",
+    "cost": 1,
+    "capacity": 15
+   },
+   {
+    "from": "H1",
+    "to": "D1",
+    "cost": 3,
+    "capacity": 25
+   },
+   {
+    "from": "H1",
+    "to": "D2",
+    "cost": 5
+   },
+   {
+    "from": "H2",
+    "to": "D1",
+    "cost": 2
+   },
+   {
+    "from": "H2",
+    "to": "D2",
+    "cost": 2,
+    "capacity": 40
+   },
+   {
+    "from": "S1",
+    "to": "D1",
+    "cost": 9,
+    "capacity": 10
+   }
+  ]
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 295.0,
+  "tol": 1e-06
+ }
+}

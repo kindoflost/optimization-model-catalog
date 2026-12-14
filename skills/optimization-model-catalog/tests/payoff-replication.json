@@ -1,0 +1,74 @@
+{
+ "model": "payoff-replication",
+ "source": "hand-checked and cross-checked with scipy.optimize.linprog (single free-sign variable per instrument, grid payoffs as rows). Hand calc: super-replicate a digital call paying 1 when S>=100 on grid [0,90,95,100,105,110,120,150] with a 5-wide call spread 0.2*(C95 - C100): payoff 0 at S<=95, 1 at S>=100, cost 0.2*(8.0-5.2)=0.56. Wider spreads (C90/C100: 0.63) cost more. Prices are made-up, arbitrage-free, S=100, zero rates.",
+ "data": {
+  "grid": [
+   0,
+   90,
+   95,
+   100,
+   105,
+   110,
+   120,
+   150
+  ],
+  "instruments": [
+   {
+    "name": "Bond",
+    "type": "bond",
+    "price": 1.0
+   },
+   {
+    "name": "Stock",
+    "type": "underlying",
+    "price": 100
+   },
+   {
+    "name": "C90",
+    "type": "call",
+    "strike": 90,
+    "price": 11.5
+   },
+   {
+    "name": "C95",
+    "type": "call",
+    "strike": 95,
+    "price": 8.0
+   },
+   {
+    "name": "C100",
+    "type": "call",
+    "strike": 100,
+    "price": 5.2
+   },
+   {
+    "name": "C105",
+    "type": "call",
+    "strike": 105,
+    "price": 3.2
+   },
+   {
+    "name": "C110",
+    "type": "call",
+    "strike": 110,
+    "price": 1.8
+   },
+   {
+    "name": "P100",
+    "type": "put",
+    "strike": 100,
+    "price": 5.2
+   }
+  ],
+  "target": {
+   "type": "digital_call",
+   "strike": 100
+  },
+  "mode": "super"
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 0.56,
+  "tol": 1e-06
+ }
+}

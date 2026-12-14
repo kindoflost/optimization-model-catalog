@@ -1,0 +1,8 @@
+{"model": "lot-sizing",
+ "source": "hand-checked by brute force: enumerated all 2^8 setup patterns (2 products x 4 periods); for each fixed pattern solved the remaining LP with scipy.optimize.linprog (inventory eliminated via cumulative production) and took the cheapest: 603.6666667 with setups P1:{Q1,Q2,Q4}, P2:{Q1..Q4}. Illustrative numbers, not a textbook case.",
+ "data": {"periods": ["Q1", "Q2", "Q3", "Q4"], "capacity": 80,
+  "products": [
+   {"name": "P1", "setup_cost": 100, "setup_time": 5, "unit_time": 1, "holding_cost": 1},
+   {"name": "P2", "setup_cost": 60, "setup_time": 3, "unit_time": 1.5, "holding_cost": 2}],
+  "demand": {"P1": [30, 40, 20, 50], "P2": [20, 10, 40, 30]}},
+ "expected": {"status": "optimal", "objective": 603.6666666666667, "tol": 1e-6}}

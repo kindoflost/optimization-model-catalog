@@ -1,0 +1,105 @@
+{
+ "model": "shortest-path",
+ "source": "hand-checked: networkx dijkstra gives 20 via ['A', 'C', 'F', 'E']; classic 6-node graph, both directions listed. By hand A-C-F-E = 9+2+9 = 20.",
+ "data": {
+  "source": "A",
+  "target": "E",
+  "arcs": [
+   {
+    "from": "A",
+    "to": "B",
+    "cost": 7
+   },
+   {
+    "from": "A",
+    "to": "C",
+    "cost": 9
+   },
+   {
+    "from": "A",
+    "to": "F",
+    "cost": 14
+   },
+   {
+    "from": "B",
+    "to": "C",
+    "cost": 10
+   },
+   {
+    "from": "B",
+    "to": "D",
+    "cost": 15
+   },
+   {
+    "from": "C",
+    "to": "D",
+    "cost": 11
+   },
+   {
+    "from": "C",
+    "to": "F",
+    "cost": 2
+   },
+   {
+    "from": "D",
+    "to": "E",
+    "cost": 6
+   },
+   {
+    "from": "F",
+    "to": "E",
+    "cost": 9
+   },
+   {
+    "from": "B",
+    "to": "A",
+    "cost": 7
+   },
+   {
+    "from": "C",
+    "to": "A",
+    "cost": 9
+   },
+   {
+    "from": "F",
+    "to": "A",
+    "cost": 14
+   },
+   {
+    "from": "C",
+    "to": "B",
+    "cost": 10
+   },
+   {
+    "from": "D",
+    "to": "B",
+    "cost": 15
+   },
+   {
+    "from": "D",
+    "to": "C",
+    "cost": 11
+   },
+   {
+    "from": "F",
+    "to": "C",
+    "cost": 2
+   },
+   {
+    "from": "E",
+    "to": "D",
+    "cost": 6
+   },
+   {
+    "from": "E",
+    "to": "F",
+    "cost": 9
+   }
+  ]
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 20.0,
+  "tol": 1e-06
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "model": "arbitrage-dutch-book",
+ "source": "cross-checked with scipy.optimize.linprog (matrix form, separate build; sell side only enabled for C2). Hand calc: per-contract cap 100 (C: 200), fee 0.01 per contract. Buy 100 AB (0.55+0.01) and 100 C (0.32+0.01) pays 1 in every state for 0.89 per set: profit 11. The second 100 C is paired with selling 100 C2 at bid 0.40 less fee: 0.39-0.33 = 0.06 each = 6. Total 17. Alternatives (A+B+C sets 0.05, AB+C2 -0.02) are worse.",
+ "data": {
+  "states": [
+   "A",
+   "B",
+   "C"
+  ],
+  "fee": 0.01,
+  "default_max_size": 100,
+  "contracts": [
+   {
+    "name": "AB",
+    "ask": 0.55,
+    "pays_in": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "name": "C",
+    "ask": 0.32,
+    "pays_in": [
+     "C"
+    ],
+    "max_size": 200
+   },
+   {
+    "name": "A",
+    "ask": 0.3,
+    "pays_in": [
+     "A"
+    ]
+   },
+   {
+    "name": "B",
+    "ask": 0.3,
+    "pays_in": [
+     "B"
+    ]
+   },
+   {
+    "name": "C2",
+    "ask": 0.45,
+    "bid": 0.4,
+    "pays_in": [
+     "C"
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 17.0,
+  "tol": 1e-06
+ }
+}

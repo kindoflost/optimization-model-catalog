@@ -1,0 +1,7 @@
+{"model": "multi-period-production",
+ "source": "hand-checked: independent scipy.optimize.linprog build using the cumulative form (no inventory variables, inventory = initial + cumulative production - cumulative demand, holding cost folded into production coefficients). Both give 6380. Also reasoned by hand: regular capacity fully used in all 4 periods, overtime only in the 3 tight periods, as late as possible. Illustrative numbers, not a textbook case.",
+ "data": {"periods": ["Q1", "Q2", "Q3", "Q4"], "demand": [100, 150, 200, 120],
+  "regular_capacity": 120, "regular_cost": [10, 10, 11, 11],
+  "overtime_capacity": 40, "overtime_cost": [15, 15, 16, 16],
+  "holding_cost": 1, "initial_inventory": 20, "final_inventory": 10},
+ "expected": {"status": "optimal", "objective": 6380.0, "tol": 1e-6}}

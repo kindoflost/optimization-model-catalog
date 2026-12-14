@@ -1,0 +1,60 @@
+{
+ "model": "max-flow",
+ "source": "hand-checked: networkx maximum_flow_value equals minimum_cut value 23 (cut S-side {s,v1,v2,v4}; cut arcs v1->v3 12, v4->v3 7, v4->t 4 = 23 by hand). Graph resembles the textbook six-node example but is not cited from a page.",
+ "data": {
+  "source": "s",
+  "sink": "t",
+  "arcs": [
+   {
+    "from": "s",
+    "to": "v1",
+    "capacity": 16
+   },
+   {
+    "from": "s",
+    "to": "v2",
+    "capacity": 13
+   },
+   {
+    "from": "v1",
+    "to": "v3",
+    "capacity": 12
+   },
+   {
+    "from": "v2",
+    "to": "v1",
+    "capacity": 4
+   },
+   {
+    "from": "v2",
+    "to": "v4",
+    "capacity": 14
+   },
+   {
+    "from": "v3",
+    "to": "v2",
+    "capacity": 9
+   },
+   {
+    "from": "v3",
+    "to": "t",
+    "capacity": 20
+   },
+   {
+    "from": "v4",
+    "to": "v3",
+    "capacity": 7
+   },
+   {
+    "from": "v4",
+    "to": "t",
+    "capacity": 4
+   }
+  ]
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 23.0,
+  "tol": 1e-06
+ }
+}

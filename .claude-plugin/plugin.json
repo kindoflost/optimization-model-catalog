@@ -1,0 +1,15 @@
+{
+  "name": "optimization-model-catalog",
+  "displayName": "Optimization Model Catalog",
+  "version": "0.1.0",
+  "description": "A catalog of tested linear and integer optimization models (production, blending, networks, packing, location, scheduling, finance) with recognition cues, data schemas, runnable HiGHS/CP-SAT templates and known-answer tests, so an AI can spot the model behind a real problem, solve it and explain the result.",
+  "author": {
+    "name": "Kind of Lost",
+    "email": "mario@kindoflost.com",
+    "url": "https://kindoflost.com"
+  },
+  "homepage": "https://kindoflost.com",
+  "repository": "https://github.com/kindoflost/optimization-model-catalog",
+  "license": "MIT",
+  "keywords": ["optimization", "operations-research", "linear-programming", "milp", "highs", "or-tools", "pulp", "model-catalog"]
+}

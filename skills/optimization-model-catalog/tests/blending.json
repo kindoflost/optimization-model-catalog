@@ -1,0 +1,10 @@
+{"model": "blending",
+ "source": "hand-checked: same LP built independently in scipy.optimize.linprog (HiGHS-free build with explicit A_ub/A_eq): cost 379.51384949... for a 1000 kg batch. Illustrative feed numbers, not from a textbook.",
+ "data": {"batch_size": 1000,
+  "ingredients": [
+   {"name": "Corn", "cost": 0.30, "max_pct": 70, "nutrients": {"protein": 8.5, "energy": 3350, "calcium": 0.03}},
+   {"name": "Soybean meal", "cost": 0.55, "max_pct": 30, "nutrients": {"protein": 44, "energy": 2230, "calcium": 0.3}},
+   {"name": "Limestone", "cost": 0.05, "max_pct": 5, "nutrients": {"calcium": 38}},
+   {"name": "Premix", "cost": 2.00, "min_pct": 1, "max_pct": 1, "nutrients": {}}],
+  "specs": {"protein": {"min": 18}, "energy": {"min": 2900}, "calcium": {"min": 0.9, "max": 1.1}}},
+ "expected": {"status": "optimal", "objective": 379.51384949230874, "tol": 1e-6}}

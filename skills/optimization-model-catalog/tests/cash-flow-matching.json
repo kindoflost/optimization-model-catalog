@@ -1,0 +1,36 @@
+{
+ "model": "cash-flow-matching",
+ "source": "hand-checked and cross-checked with scipy.optimize.linprog. Hand calc: liabilities 10 (t1) and 200 (t2), reinvest 2%, bond A 98 for 105 at t1, bond B 96 for 6 at t1 and 106 at t2. B's coupon (6/unit) covers t1 and surplus rolls forward, so only B is bought: 106*xB + 1.02*(6*xB-10) = 200 gives xB = 210.2/112.12 = 1.874777; cost = 96*xB = 179.97859. Bond A not bought (A costs more per unit of t2-equivalent cash).",
+ "data": {
+  "liabilities": [
+   {
+    "period": 1,
+    "amount": 10
+   },
+   {
+    "period": 2,
+    "amount": 200
+   }
+  ],
+  "bonds": [
+   {
+    "name": "A",
+    "price": 98,
+    "coupon_rate": 0.05,
+    "maturity": 1
+   },
+   {
+    "name": "B",
+    "price": 96,
+    "coupon_rate": 0.06,
+    "maturity": 2
+   }
+  ],
+  "reinvest_rate": 0.02
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 179.97859436318228,
+  "tol": 1e-06
+ }
+}
