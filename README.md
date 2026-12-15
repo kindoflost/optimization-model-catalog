@@ -10,6 +10,10 @@ Every model has:
 
 `pytest` solves every test instance and checks the known answer; the GitHub Action runs it on every push.
 
+## Hosted solver and what it sends
+
+The plugin also declares one remote MCP connector, `kol-lp-solver` (https://gantt.kindoflost.com/solver/mcp), run by Kind of Lost. Claude uses it only when it cannot run the Python templates itself. Then the model and the data you give it are sent to that server over HTTPS, solved with HiGHS or OR-Tools CP-SAT, and the result is sent back. Nothing else is sent; the templates run locally make no network calls. Free, no sign-up. Privacy policy: https://gantt.kindoflost.com/privacy. Terms: https://gantt.kindoflost.com/terms.
+
 For routes, 24/7 rosters, balanced groups, Roth planning and DFS lineups, the catalog points to the hosted Kind of Lost tools instead.
 
 ## Run the tests
