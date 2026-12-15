@@ -6,7 +6,7 @@ Every number checked here is re-derived by re-solving, not taken on trust."""
 import copy, importlib.util, json, pathlib, re, sys
 import pytest
 
-ROOT = pathlib.Path(__file__).resolve().parents[1] / "skills" / "optimization-model-catalog"
+ROOT = pathlib.Path(__file__).resolve().parents[1] / "plugin" / "skills" / "optimization-model-catalog"
 sys.path.insert(0, str(ROOT / "templates"))
 import _highs as H          # noqa: E402
 import _sensitivity as S    # noqa: E402

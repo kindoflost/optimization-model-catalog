@@ -2,7 +2,7 @@
 import pathlib, sys
 import highspy, pytest
 
-TPL = pathlib.Path(__file__).resolve().parents[1] / "skills" / "optimization-model-catalog" / "templates"
+TPL = pathlib.Path(__file__).resolve().parents[1] / "plugin" / "skills" / "optimization-model-catalog" / "templates"
 sys.path.insert(0, str(TPL))
 import _diagnose as D  # noqa: E402
 import _highs as H     # noqa: E402

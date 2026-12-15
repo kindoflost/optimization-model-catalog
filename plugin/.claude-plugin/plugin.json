@@ -26,5 +26,6 @@
       "type": "http",
       "url": "https://gantt.kindoflost.com/solver/mcp"
     }
-  }
+  },
+  "privacyPolicyUrl": "https://gantt.kindoflost.com/privacy"
 }

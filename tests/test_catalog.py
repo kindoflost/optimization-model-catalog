@@ -1,8 +1,8 @@
-"""Solve every test instance in skills/optimization-model-catalog/tests and
+"""Solve every test instance in plugin/skills/optimization-model-catalog/tests and
 check status and objective against the known answer."""
 import importlib.util, json, pathlib, pytest
 
-ROOT = pathlib.Path(__file__).resolve().parents[1] / "skills" / "optimization-model-catalog"
+ROOT = pathlib.Path(__file__).resolve().parents[1] / "plugin" / "skills" / "optimization-model-catalog"
 CASES = sorted((ROOT / "tests").glob("*.json"))
 
 

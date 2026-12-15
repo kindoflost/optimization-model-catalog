@@ -1,10 +1,10 @@
 # Optimization Model Catalog
 
-A Claude plugin with one skill, `optimization-model-catalog`: a catalog of linear and integer optimization models that an AI can recognize in a person's own words, fill with their data, solve and explain.
+A Claude plugin (folder `plugin/`) with one skill, `optimization-model-catalog`: a catalog of linear and integer optimization models that an AI can recognize in a person's own words, fill with their data, solve and explain.
 
 Every model has:
 
-- a **card** (`skills/optimization-model-catalog/references/<id>.md`): recognition cues and look-alikes, data schema, formulation, pre-solve checks, infeasibility causes, how to report the answer, variants;
+- a **card** (`plugin/skills/optimization-model-catalog/references/<id>.md`): recognition cues and look-alikes, data schema, formulation, pre-solve checks, infeasibility causes, how to report the answer, variants;
 - a **template** (`templates/<id>.py`): `solve(data) -> {status, objective, solution, binding, duals, warnings, assumptions}`, built on the open-source HiGHS solver;
 - a **test instance** (`tests/<id>.json`) whose optimum was verified independently (brute force, a second solver library or a hand calculation).
 
