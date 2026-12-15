@@ -8,7 +8,7 @@
     "email": "mario@kindoflost.com",
     "url": "https://kindoflost.com"
   },
-  "homepage": "https://kindoflost.com",
+  "homepage": "https://gantt.kindoflost.com/optimization-models",
   "repository": "https://github.com/kindoflost/optimization-model-catalog",
   "license": "MIT",
   "keywords": [
@@ -18,7 +18,6 @@
     "milp",
     "highs",
     "or-tools",
-    "pulp",
     "model-catalog"
   ],
   "mcpServers": {
@@ -27,5 +26,8 @@
       "url": "https://gantt.kindoflost.com/solver/mcp"
     }
   },
-  "privacyPolicyUrl": "https://gantt.kindoflost.com/privacy"
+  "privacyPolicyUrl": "https://gantt.kindoflost.com/privacy",
+  "documentationUrl": "https://gantt.kindoflost.com/optimization-models",
+  "supportUrl": "https://gantt.kindoflost.com/optimization-models",
+  "termsOfServiceUrl": "https://gantt.kindoflost.com/terms"
 }
