@@ -24,7 +24,7 @@ Looks like but isn't:
 | Stock on hand now, stock wanted at season end | `initial_inventory`, `final_inventory` | template field |
 | Hiring and layoff costs, current crew | workforce: `hire_cost`, `fire_cost`, `initial_workers`, `max_hire_per_period`, `max_fire_per_period` | template field |
 | Costs differ by month | Give a list instead of a scalar (one per period) | template field |
-| Temps / subcontractor as a third source | Add z_t >= 0, z_t <= temp_cap_t, cost temp_cost_t z_t, and + z_t in each balance row. Not in either template; hosted solver cannot do it yet. If no overtime exists, temps can be put in the overtime slot instead (data prep) | custom model |
+| Temps / subcontractor as a third source | Add z_t >= 0, z_t <= temp_cap_t, cost temp_cost_t z_t, and + z_t in each balance row. Not in either template; send the extended model to `solve` as algebraic text. If no overtime exists, temps can be put in the overtime slot instead (data prep) | custom model |
 | Warehouse space limit | I_t <= space_t (per period). Not in template | custom model |
 | Product perishes / goes out of fashion | I_t <= demand over the next L periods; see `bakery-brewery-runs`. Not in template | custom model |
 | Several products sharing the crew | Aggregate into one unit (labor-hours or a standard unit) before entry | data prep |

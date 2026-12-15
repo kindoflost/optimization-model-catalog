@@ -23,7 +23,7 @@ Looks like but isn't:
 | Payout differs by broker and card | `profit[broker][slot]` | template field |
 | Broker's card age / limit / issuer requirements | the person's broker rules, collect them; leave pairs that fail out of `profit` | template field (missing pair = not allowed) |
 | Slots may stay empty | `assign_all: false` | template field |
-| Broker takes at most k slots of the same card | sum over slots of card c of x_aj <= k_a | custom model (hosted solver cannot do it yet) |
+| Broker takes at most k slots of the same card | sum over slots of card c of x_aj <= k_a | custom model (send the extended model to `solve` as algebraic text) |
 | Card-level cap on total AUs (issuer/person rule) | fewer slot jobs for that card | data prep |
 | Minimum slots a broker needs to keep the account | sum_j x_aj >= Min_a | custom model |
 | Several cycles with a total cap per broker | index slots by cycle; capacity per cycle and one total row | custom model |

@@ -29,10 +29,10 @@ Looks like but isn't:
 | Harvest losses beyond the cash need | `harvest: true` | template field |
 | Not enough to sell | `elastic: true` → `shortfall` | template field |
 | Keep at least N shares of a fund | upper bound on shares sold: lower `shares` on those lots or split the lot | data prep |
-| Prefer long-term on ties | tiny penalty on short-term shares sold | custom model: + eps * sum_{l short} q_l; hosted solver cannot do it yet |
-| Ordinary-income loss deduction cap | extra variable capped at the person's limit at their ordinary rate | custom model (person's rule, collect it); hosted solver cannot do it yet |
+| Prefer long-term on ties | tiny penalty on short-term shares sold | custom model: + eps * sum_{l short} q_l; send the extended model to `solve` as algebraic text |
+| Ordinary-income loss deduction cap | extra variable capped at the person's limit at their ordinary rate | custom model (person's rule, collect it); send the extended model to `solve` as algebraic text |
 | Wash-sale rule, NIIT, state specifics | not modeled (warned) | out of scope — confirm with a tax professional |
-| Sell over several years | index sales by year | custom model (multi-period); hosted solver cannot do it yet |
+| Sell over several years | index sales by year | custom model (multi-period); send the extended model to `solve` as algebraic text |
 
 ## 4. Data to collect
 - Each lot: name, shares, cost basis, short/long (their holding-period rule and dates), current price. MUST ask; never invent.

@@ -6,8 +6,9 @@ Every number checked here is re-derived by re-solving, not taken on trust."""
 import copy, importlib.util, json, pathlib, re, sys
 import pytest
 
+TPLDIR = pathlib.Path(__file__).resolve().parents[1] / "templates"
 ROOT = pathlib.Path(__file__).resolve().parents[1] / "plugin" / "skills" / "optimization-model-catalog"
-sys.path.insert(0, str(ROOT / "templates"))
+sys.path.insert(0, str(TPLDIR))
 import _highs as H          # noqa: E402
 import _sensitivity as S    # noqa: E402
 
@@ -18,7 +19,7 @@ LP_CASES = ["arbitrage-dutch-book", "assignment", "blending", "cash-flow-matchin
 
 
 def load(model_id):
-    path = ROOT / "templates" / f"{model_id.replace('-', '_')}.py"
+    path = TPLDIR / f"{model_id.replace('-', '_')}.py"
     spec = importlib.util.spec_from_file_location(model_id, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

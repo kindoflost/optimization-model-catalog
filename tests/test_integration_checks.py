@@ -1,6 +1,6 @@
 """1.6 integration: templates attach infeasibility explanation and formulation check."""
 import os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "plugin", "skills", "optimization-model-catalog", "templates"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "templates"))
 import transportation, product_mix, knapsack
 
 TR = {"sources": {"P1": 30, "P2": 20}, "destinations": {"S1": 25, "S2": 35},

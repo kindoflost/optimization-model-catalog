@@ -28,7 +28,7 @@ Looks like but isn't:
 | Freight quoted per truckload, not per unit | divide by units per truck to get cost per unit; say it is an average | data prep |
 | Closing cost (severance, lease break) | add to the "keep" vs "close" comparison by hand: re-solve with `must_close` and add the one-off cost, or spread it over the period and subtract from that site's `fixed_cost` | data prep |
 | Handling cost per unit at the site | add it to every `cost[site][customer]` of that site | data prep |
-| Minimum volume if a site stays open | sum_c d_c x_fc >= Min_f y_f | custom model (hosted solver cannot do it yet) |
+| Minimum volume if a site stays open | sum_c d_c x_fc >= Min_f y_f | custom model (send the extended model to `solve` as algebraic text) |
 | Rate breaks for volume (cheaper per unit above N) | nonlinear; piecewise-linear approximation | out of scope |
 | Several products with different site capacities | x_fcp per product, capacity row sums all products | custom model |
 

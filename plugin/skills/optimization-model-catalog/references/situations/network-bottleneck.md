@@ -20,7 +20,7 @@ Looks like but isn't:
 | extra | how | status |
 |---|---|---|
 | Two-way road or pipe | list both directions as two arcs, each with `capacity` | template field (`arcs`) |
-| Two-way link whose capacity is shared by both directions | f_uv + f_vu <= cap | custom model (hosted solver cannot do it yet) |
+| Two-way link whose capacity is shared by both directions | f_uv + f_vu <= cap | custom model (send the extended model to `solve` as algebraic text) |
 | Several starting zones / several exits | super source / super sink node with arcs of very large capacity (e.g. 99999) | data prep |
 | Capacity of a place, not a link (shelter beds, pump station, router) | split the node: X_in -> X_out arc with that capacity; arcs into X go to X_in, out of X leave X_out | data prep |
 | Capacity per hour but evacuation lasts T hours | max-flow gives a rate per hour; time-expanded network (copy nodes per hour) if travel times matter | data prep (rate) / custom model (time-expanded) |

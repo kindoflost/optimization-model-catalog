@@ -26,7 +26,7 @@ Looks like but isn't:
 | Response standard (8 min) | `distance` + `max_distance`, or precomputed `covers` | template field |
 | Everyone must be covered | switch to `set-cover`; sets = sites, covers = points within standard | template field (set-cover) |
 | Need two units within reach | `set-cover` `required_times` | template field (set-cover) |
-| Partial credit: 8 min counts full, 12 min half | weighted levels per point | custom model (hosted solver cannot do it yet) |
+| Partial credit: 8 min counts full, 12 min half | weighted levels per point | custom model (send the extended model to `solve` as algebraic text) |
 | Backup coverage in max-covering (covered twice counts extra) | z2_i <= (sum_j a_ij x_j - 1), add weight to z2 | custom model |
 | Busy units / call volume per hour | out of scope: queueing (hypercube) or simulation | out of scope |
 | Turnout time before driving | subtract it from the standard (8 min - 1 min turnout = 7 min drive) | data prep |

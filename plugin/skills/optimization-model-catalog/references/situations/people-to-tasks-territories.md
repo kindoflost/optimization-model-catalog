@@ -26,7 +26,7 @@ Looks like but isn't:
 | Scores instead of costs | `profit` or `sense: "max"` | template field |
 | Some tasks may stay unassigned | `assign_all: false` | template field |
 | Show who would be overloaded if all must go | `elastic: true` with `assign_all: true` | template field |
-| Fairness: minimum load per person | sum_j s_aj x_aj >= Min_a | custom model (hosted solver cannot do it yet) |
+| Fairness: minimum load per person | sum_j s_aj x_aj >= Min_a | custom model (send the extended model to `solve` as algebraic text) |
 | Balance loads (minimise the max load) | z >= load_a, minimise z (or cost + weight * z) | custom model |
 | Two tasks not to the same person | x_aj + x_ak <= 1 | custom model |
 | Keep current owner unless big gain | subtract a "stay" bonus from the current pair's cost | data prep |

@@ -28,8 +28,8 @@ Looks like but isn't:
 | Coverage by hour (opening rush) | periods = hours, patterns = shift blocks | data prep |
 | Different demand each week | periods = 14 or 28 days, patterns over the whole cycle | data prep |
 | Two skills (pharmacist vs cashier) with separate staff | run once per skill | data prep |
-| Cross-trained people counting for either skill | one cover row per skill and period | custom model: y_p,k people of pattern p on skill k; sum_{p works t} y_p,k >= d_t,k; hosted solver cannot do it yet |
-| Max people on one pattern (fairness) | upper bound y_p <= U_p | custom model (not a field); hosted solver cannot do it yet |
+| Cross-trained people counting for either skill | one cover row per skill and period | custom model: y_p,k people of pattern p on skill k; sum_{p works t} y_p,k >= d_t,k; send the extended model to `solve` as algebraic text |
+| Max people on one pattern (fairness) | upper bound y_p <= U_p | custom model (not a field); send the extended model to `solve` as algebraic text |
 | Who exactly, vacations, requests | named rostering | out of scope here → Shift Scheduler |
 
 ## 4. Data to collect

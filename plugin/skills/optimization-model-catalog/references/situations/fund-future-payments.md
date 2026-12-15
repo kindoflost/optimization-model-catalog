@@ -27,7 +27,7 @@ Looks like but isn't:
 | Semester payments / uneven dates | Use equal periods (e.g. half-years) with zero liabilities in gaps; convert coupon_rate to per-period | data prep |
 | Bond pays twice a year | Use half-year periods and half the annual coupon | data prep |
 | Bonds that mature after the last payment | Allowed, but cash after the last period is ignored (template warns) | template field |
-| Selling bonds before maturity | Sale variables with a price curve; not in template, hosted solver cannot do it yet | custom model |
+| Selling bonds before maturity | Sale variables with a price curve; not in template, send the extended model to `solve` as algebraic text | custom model |
 | Borrowing to bridge a gap | debt_t with interest in each balance row; not in template | custom model |
 | Taxes on coupons, account type | The person's tax rule, collect it; net coupons before entry only if they give the rate | data prep |
 | Default risk / credit quality limits | Cap lower-quality bonds with `max_units`; pricing default risk is out of scope | out of scope |

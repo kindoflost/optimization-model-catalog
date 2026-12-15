@@ -33,7 +33,7 @@ Core custom model (u on, v start, p output; per unit g and hour t):
 | Fuel cost curve not straight | Split each unit into 2-3 linear segments with rising cost | data prep |
 | Load uncertain / renewables | Out of scope: stochastic; solve a few load scenarios | out of scope |
 | Large fleet, 15-minute steps, network | Out of scope here: dedicated unit-commitment software | out of scope |
-The hosted solver cannot run any of this yet; it needs an AI with a code runtime.
+Write this model as algebraic text and send it to the connector's `solve` tool.
 
 ## 4. Data to collect
 - Load per hour (or per period) **must ask**.

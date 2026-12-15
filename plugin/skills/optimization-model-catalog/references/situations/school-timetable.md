@@ -26,12 +26,12 @@ Looks like but isn't:
 | Mornings preferred | `slot_cost` per slot, or per event per slot; `objective` `min_cost` | template field |
 | Compact exam period | `objective` `min_slots` | template field |
 | Doesn't all fit | `elastic: true` → `unscheduled` | template field |
-| Science must be in the lab | if the lab is the only room big enough, size does it; otherwise forbid other rooms | custom model: x_esr = 0 for r not in allowed rooms of e; hosted solver cannot do it yet |
-| Not the same subject twice a day | copies per day <= 1 | custom model: sum_{copies k, s in day, r} x_ksr <= 1; hosted solver cannot do it yet |
-| Max lessons per day per class | sum over that day's slots <= k | custom model; hosted solver cannot do it yet |
-| Double periods | pair variables on slots s and s+1 | custom model; hosted solver cannot do it yet |
-| Teacher gaps | penalty on idle periods | custom model (harder MILP); hosted solver cannot do it yet |
-| Exams: no student two in a row | penalty on adjacent slots | custom model; hosted solver cannot do it yet |
+| Science must be in the lab | if the lab is the only room big enough, size does it; otherwise forbid other rooms | custom model: x_esr = 0 for r not in allowed rooms of e; send the extended model to `solve` as algebraic text |
+| Not the same subject twice a day | copies per day <= 1 | custom model: sum_{copies k, s in day, r} x_ksr <= 1; send the extended model to `solve` as algebraic text |
+| Max lessons per day per class | sum over that day's slots <= k | custom model; send the extended model to `solve` as algebraic text |
+| Double periods | pair variables on slots s and s+1 | custom model; send the extended model to `solve` as algebraic text |
+| Teacher gaps | penalty on idle periods | custom model (harder MILP); send the extended model to `solve` as algebraic text |
+| Exams: no student two in a row | penalty on adjacent slots | custom model; send the extended model to `solve` as algebraic text |
 | Students choose electives | each student's set → events sharing that student clash (group per student or per option block) | data prep |
 
 ## 4. Data to collect

@@ -21,7 +21,7 @@ Looks like but isn't:
 |---|---|---|
 | Saw kerf | `kerf`; the template charges it once per piece. For the exact rule (n pieces need n-1 cuts) send `stock_length` = bar length + kerf | template field + data prep |
 | End trim (squaring the bar ends, unusable ends) | subtract total trim from `stock_length` | data prep |
-| Several stock lengths, different prices | one pricing problem per stock length, cost in the master: min sum_s price_s * sum_p x_sp | custom model (hosted solver cannot do it yet) |
+| Several stock lengths, different prices | one pricing problem per stock length, cost in the master: min sum_s price_s * sum_p x_sp | custom model (send the extended model to `solve` as algebraic text) |
 | Quick check for several lengths | run once per length and compare bars x price (each run uses one length only; mixing lengths can be cheaper) | data prep |
 | Reuse offcuts on hand | treat each offcut length as an extra stock type with limited count and price 0 | custom model |
 | Keep offcuts above X mm (value leftovers) | credit leftover >= X in the pattern value | custom model |

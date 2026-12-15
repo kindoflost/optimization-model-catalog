@@ -20,7 +20,7 @@ Looks like but isn't:
 | extra | how | status |
 |---|---|---|
 | Full-duplex link (each direction has its own capacity) | two arcs, one per direction | template field (`arcs`) |
-| Half-duplex / shared capacity both ways | sum_k (f_uv,k + f_vu,k) <= cap | custom model (hosted solver cannot do it yet) |
+| Half-duplex / shared capacity both ways | sum_k (f_uv,k + f_vu,k) <= cap | custom model (send the extended model to `solve` as algebraic text) |
 | Cost per hop or per GB differs by traffic class | `cost` as a per-commodity dict on the arc | template field |
 | Link with no practical limit | `capacity: null` | template field |
 | Demand cannot all fit, want to see what is dropped | `elastic: true` (reports `unmet_demand`) | template field |

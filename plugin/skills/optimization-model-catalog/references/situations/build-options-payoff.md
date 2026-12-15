@@ -25,7 +25,7 @@ Looks like but isn't:
 | Cap on contracts per leg | `position_limit` (same cap for every instrument) | template field |
 | Custom payoff shape | `target` as a list, one value per `grid` point (ascending; include 0 and every strike) | template field |
 | Contract multiplier (one contract = 100 shares) | Work per share: quote prices per share and divide the result by the multiplier for contract counts | data prep |
-| Whole contracts only | Integer n_i with long_i - short_i = n_i / multiplier; not in template, hosted solver cannot do it yet | custom model |
+| Whole contracts only | Integer n_i with long_i - short_i = n_i / multiplier; not in template, send the extended model to `solve` as algebraic text | custom model |
 | Use at most k legs | Binary b_i, long_i + short_i <= M b_i, sum b_i <= k; not in template | custom model |
 | Commissions per contract | Add the commission to ask and subtract from bid before entry | data prep |
 | Digital jump between grid points | Add grid points on both sides of the jump | data prep |

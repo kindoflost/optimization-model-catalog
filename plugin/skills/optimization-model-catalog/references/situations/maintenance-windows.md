@@ -28,8 +28,8 @@ Looks like but isn't:
 | Only some bays can do the job | `jobs[].machines` | template field |
 | Bay blocked some days | dummy job, `machines` [that bay], `release` start, `deadline` end, `weight` 0 | data prep |
 | Several steps in order (inspect → repair → test) | `job-shop` `operations` | template field |
-| Crew limit across bays (2 crews, 3 bays) | cumulative resource | custom model: CP-SAT AddCumulative(intervals, crew_j, Crews), or time-indexed sum_{j active at t} crew_j <= Crews_t; hosted solver cannot do it yet |
-| Aircraft away on flights in several gaps | allowed windows per vehicle | custom model: time-indexed x_jt (start j at t) only for t with [t, t+p_j) inside a free window; hosted solver cannot do it yet |
+| Crew limit across bays (2 crews, 3 bays) | cumulative resource | custom model: CP-SAT AddCumulative(intervals, crew_j, Crews), or time-indexed sum_{j active at t} crew_j <= Crews_t; send the extended model to `solve` as algebraic text |
+| Aircraft away on flights in several gaps | allowed windows per vehicle | custom model: time-indexed x_jt (start j at t) only for t with [t, t+p_j) inside a free window; send the extended model to `solve` as algebraic text |
 | Shop closed nights/weekends | count only working shifts in the time unit, or dummy jobs on every bay | data prep |
 | Parts arrive later | later `release` | template field |
 | Combine two checks in one visit | merge into one job | data prep |

@@ -28,7 +28,7 @@ Looks like but isn't:
 | Selling / laying a side | Give a `bid`; without it only buying is allowed | template field |
 | Settlement-rule mismatch (void, postponement, different resolution source) | Add each mismatch case as its own state and give each contract its payoff there: refund = stake back, the other venue's rule as the person reads it | data prep |
 | Money locked until settlement | Add the cost of capital per contract to `fee` | data prep |
-| Cap per venue (exposure, account balance) | Row sum_{j in venue} (ask_j + fee_j) buy_j <= cap_v; not in template, hosted solver cannot do it yet | custom model |
+| Cap per venue (exposure, account balance) | Row sum_{j in venue} (ask_j + fee_j) buy_j <= cap_v; not in template, send the extended model to `solve` as algebraic text | custom model |
 | Whole contracts / minimum bet | Integer buy_j; not in template | custom model |
 | One-time withdrawal or deposit fee per venue | Binary per venue with fixed cost; not in template | custom model |
 | Price moves while placing legs, account limits, counterparty failure | Execution and counterparty risk | out of scope |

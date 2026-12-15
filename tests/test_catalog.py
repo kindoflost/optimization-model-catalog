@@ -2,16 +2,17 @@
 check status and objective against the known answer."""
 import importlib.util, json, pathlib, pytest
 
+TPLDIR = pathlib.Path(__file__).resolve().parents[1] / "templates"
 ROOT = pathlib.Path(__file__).resolve().parents[1] / "plugin" / "skills" / "optimization-model-catalog"
 CASES = sorted((ROOT / "tests").glob("*.json"))
 
 
 def load(model_id):
-    path = ROOT / "templates" / f"{model_id.replace('-', '_')}.py"
+    path = TPLDIR / f"{model_id.replace('-', '_')}.py"
     spec = importlib.util.spec_from_file_location(model_id, path)
     mod = importlib.util.module_from_spec(spec)
     import sys
-    sys.path.insert(0, str(ROOT / "templates"))
+    sys.path.insert(0, str(TPLDIR))
     spec.loader.exec_module(mod)
     return mod
 

@@ -25,8 +25,8 @@ Looks like but isn't:
 | Ratio specs (Ca:P between 1.5 and 2) | Derived nutrient `Ca_minus_1.5P` = Ca - 1.5*P per ingredient, spec min 0 (and a second for the upper ratio) | data prep |
 | Must-use leftover or fixed premix | `min_pct` (and `max_pct` equal for a fixed amount) | template field |
 | Moisture: lab values on dry matter, specs as-fed | Convert every content to the same basis before entry | data prep |
-| Several batches/rations sharing one stock pile | Variables x_{i,b} per batch b; one row per ingredient sum_b x_{i,b} <= available_i; each batch keeps its own specs. Not in the template; hosted solver cannot do it yet | custom model |
-| Must buy whole bags or a minimum order | Integer n_i bags: x_i(buy) <= bag_size * n_i, cost per bag. Hosted solver cannot do it yet | custom model |
+| Several batches/rations sharing one stock pile | Variables x_{i,b} per batch b; one row per ingredient sum_b x_{i,b} <= available_i; each batch keeps its own specs. Not in the template; send the extended model to `solve` as algebraic text | custom model |
+| Must buy whole bags or a minimum order | Integer n_i bags: x_i(buy) <= bag_size * n_i, cost per bag. Send the extended model to `solve` as algebraic text | custom model |
 | Ingredient quality varies load to load | Out of scope: stochastic; re-solve with low-end values for safety margin | out of scope |
 
 ## 4. Data to collect

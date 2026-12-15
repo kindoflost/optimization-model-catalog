@@ -26,7 +26,7 @@ Looks like but isn't:
 | Mixing by volume but specs by weight (or the reverse) | Convert every content and the batch to one basis (density) before entry | data prep |
 | Non-additive property with a linear blending index | Enter the index (the person's own index values, collect them) as the content and the spec on the index scale | data prep |
 | True non-linear blending (octane without index, pooling) | Nonlinear solver | out of scope |
-| Furnace takes whole bundles / truckloads | Integer count per ingredient. Not in template; hosted solver cannot do it yet | custom model |
+| Furnace takes whole bundles / truckloads | Integer count per ingredient. Not in template; send the extended model to `solve` as algebraic text | custom model |
 | Several heats sharing one scrap pile | x_{i,h} per heat, sum_h x_{i,h} <= available_i. Not in template | custom model |
 | Analysis uncertainty (scrap varies) | Tighten specs by a safety margin; true chance constraints out of scope: stochastic | data prep |
 

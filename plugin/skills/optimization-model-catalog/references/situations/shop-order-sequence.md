@@ -23,15 +23,15 @@ Looks like but isn't:
 | Promised "must ship by" | `jobs[].deadline` (hard); `elastic: true` shows what slips | template field |
 | Rush order arrives later | new job with `release` = arrival time, high `weight` | template field |
 | Changeover depends on previous part | `setup` {a: {b: time}} (single machine only) | template field |
-| Changeovers on parallel machines / job shop | add circuit per machine as in single-machine card | custom model: per machine m, AddCircuit over its jobs with s_b >= C_a + setup_ab when arc a→b on m; hosted solver cannot do it yet |
+| Changeovers on parallel machines / job shop | add circuit per machine as in single-machine card | custom model: per machine m, AddCircuit over its jobs with s_b >= C_a + setup_ab when arc a→b on m; send the extended model to `solve` as algebraic text |
 | Machine down from t1 to t2 | add a dummy job "DOWN" with duration t2−t1, `release` t1, `deadline` t2, `due` t2, `weight` 0 (`machines`: [that machine] in parallel-machines; one operation on that machine in job-shop) | data prep |
 | Re-plan mid-week | drop finished jobs; reset time 0 = now; in-progress job: remaining duration with `deadline` = remaining duration (forces it first on its machine) | data prep |
 | Order can only run on some machines | `jobs[].machines` (parallel-machines) | template field |
 | Machine speeds differ | `duration` as {machine: time} (parallel-machines) | template field |
-| An operation may use any of several machines (flexible job shop) | optional intervals per alternative machine | custom model: x_om binary, sum_m x_om = 1, optional interval per (o,m) in that machine's NoOverlap; hosted solver cannot do it yet |
-| Operator needed, fewer operators than machines | cumulative over operations | custom model: AddCumulative(intervals, demand 1, capacity = operators); hosted solver cannot do it yet |
+| An operation may use any of several machines (flexible job shop) | optional intervals per alternative machine | custom model: x_om binary, sum_m x_om = 1, optional interval per (o,m) in that machine's NoOverlap; send the extended model to `solve` as algebraic text |
+| Operator needed, fewer operators than machines | cumulative over operations | custom model: AddCumulative(intervals, demand 1, capacity = operators); send the extended model to `solve` as algebraic text |
 | Overtime / shift calendar | treat non-working hours as dummy DOWN jobs, or count only working hours in the time unit | data prep |
-| Early finish penalty (just-in-time) | E_j >= d_j − C_j added to objective | custom model; hosted solver cannot do it yet |
+| Early finish penalty (just-in-time) | E_j >= d_j − C_j added to objective | custom model; send the extended model to `solve` as algebraic text |
 
 ## 4. Data to collect
 - Per order: name, run time (whole units, e.g. hours or minutes), ship date as time from now. MUST ask; never invent.

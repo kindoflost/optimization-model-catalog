@@ -22,7 +22,7 @@ Looks like but isn't:
 | Existing sites to keep | `must_open` | template field |
 | Candidate ruled out (zoning, no lease) | `must_close`, or drop it from the list | template field |
 | Site can only serve customers within X miles | leave far pairs out of `cost` / `distance` (missing = not allowed) | template field |
-| Different sizes per site (small/large lease) | one y per size, at most one size per site | custom model (hosted solver cannot do it yet) |
+| Different sizes per site (small/large lease) | one y per size, at most one size per site | custom model (send the extended model to `solve` as algebraic text) |
 | Throughput limit per site | `capacity` (switch to `capacitated-facility-location`) | template field |
 | Exactly k sites with fixed costs too | add sum y = k to facility-location; or p-median if fixed costs are equal | custom model / switch engine |
 | Budget on opening costs instead of minimising them | sum F_f y_f <= B, minimise serving cost only | custom model |

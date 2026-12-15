@@ -23,7 +23,7 @@ Looks like but isn't:
 | Issuer application rules (counts in a window, one-card-per-family, cooldowns) | the person's own issuer rules, collect them; count limits -> a budget "Applications" with `use` 1; "only one of" -> `mutually_exclusive`; card not eligible now -> `fixed` 0 | template field |
 | Card already opened, bonus in progress | `fixed` 1 | template field |
 | Card B only worth it after card A (transfer partner) | `requires` [["B","A"]] | template field |
-| Spend can shift between windows (flexible timing) | per-card per-window spend variables s_ct, sum_t<=deadline s_ct >= MinSpend_c * x_c, sum_c s_ct <= Spend_t | custom model (hosted solver cannot do it yet) |
+| Spend can shift between windows (flexible timing) | per-card per-window spend variables s_ct, sum_t<=deadline s_ct >= MinSpend_c * x_c, sum_c s_ct <= Spend_t | custom model (send the extended model to `solve` as algebraic text) |
 | Which purchase goes on which card (step 2) | GAP: jobs = purchases, agents = cards, `profit` = rewards earned, `capacity` = available credit | template field |
 | Step 2 must also hit each new card's minimum spend | sum_j amount_j x_cj >= MinSpend_c on chosen cards | custom model |
 | Purchase can be split across cards | continuous x (transportation-like LP) | custom model |

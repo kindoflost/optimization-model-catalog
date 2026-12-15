@@ -25,10 +25,10 @@ Looks like but isn't:
 | Tables of different sizes | `tables[].capacity` | template field |
 | No near-empty tables | `tables[].min` | template field |
 | Rules can't all hold | `elastic: true` → `broken_rules` | template field |
-| Family counted as one unit with size | use `together` on each member; or party size in capacity | data prep (together) / custom model for party sizes: sum_g size_g x_gt <= Cap_t with one x per party; hosted solver cannot do it yet |
-| At least one host / one Spanish speaker per table | sum_{g in hosts} x_gt >= 1 | custom model; hosted solver cannot do it yet |
-| Seat order, neighbours | seat positions x_gst + neighbour pairs | custom model (much harder, CP-SAT); hosted solver cannot do it yet |
-| Distance of table from the stage / dance floor | table-preference score per guest | custom model: add sum c_gt x_gt to the objective; hosted solver cannot do it yet |
+| Family counted as one unit with size | use `together` on each member; or party size in capacity | data prep (together) / custom model for party sizes: sum_g size_g x_gt <= Cap_t with one x per party; send the extended model to `solve` as algebraic text |
+| At least one host / one Spanish speaker per table | sum_{g in hosts} x_gt >= 1 | custom model; send the extended model to `solve` as algebraic text |
+| Seat order, neighbours | seat positions x_gst + neighbour pairs | custom model (much harder, CP-SAT); send the extended model to `solve` as algebraic text |
+| Distance of table from the stage / dance floor | table-preference score per guest | custom model: add sum c_gt x_gt to the objective; send the extended model to `solve` as algebraic text |
 | Plus-ones not yet known | placeholder guest names | data prep |
 | Wheelchair access table | `fixed` to the accessible table | template field |
 

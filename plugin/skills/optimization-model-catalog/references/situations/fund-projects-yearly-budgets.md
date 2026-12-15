@@ -25,7 +25,7 @@ Looks like but isn't:
 | B only if A | `requires` [["B","A"]] | template field |
 | At most one of a group | `mutually_exclusive` [["A","B"]] | template field |
 | Want to see how far over budget a must-do list goes | `elastic: true` (reports `over_budget`) | template field |
-| Exactly one of a group (must pick one) | sum x = 1 over the group | custom model (hosted solver cannot do it yet) |
+| Exactly one of a group (must pick one) | sum x = 1 over the group | custom model (send the extended model to `solve` as algebraic text) |
 | Unspent money carries over to next year | carry variable c_t >= 0: spend_t + c_t = limit_t + c_{t-1} | custom model |
 | Synergy: A and B together worth extra | pair item x_AB <= x_A, x_AB <= x_B with value = the extra | custom model |
 | Minimum share per department / at least k projects | sum over group x >= k | custom model |

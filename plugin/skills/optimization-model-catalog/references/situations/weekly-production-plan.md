@@ -23,7 +23,7 @@ Looks like but isn't:
 | Contract minimum / market maximum | `min` / `max` on each product | template field |
 | Whole units only | `integer_units: true` (MILP, no shadow prices; run once with false to get them) | template field |
 | Made only in batches of N | Redefine the product unit as one batch (profit, usage and min/max per batch) and set `integer_units: true` | data prep |
-| Minimum run "if we make it at all, make at least 50" | Binary z_p: x_p >= L_p z_p, x_p <= U_p z_p. Product-mix template has no binaries; the hosted solver cannot do it yet | custom model |
+| Minimum run "if we make it at all, make at least 50" | Binary z_p: x_p >= L_p z_p, x_p <= U_p z_p. Product-mix template has no binaries; the send the extended model to `solve` as algebraic text | custom model |
 | Fixed setup cost per product made | Same binary z_p with cost F_p z_p in the objective; or `lot-sizing` if over several periods | custom model |
 | Labor paid anyway (salaried crew) | Leave regular wages out of `profit`; profit = price minus materials and other variable costs only | data prep |
 | Material bought by the truckload / price breaks | Quantity discounts are nonlinear; out of scope (piecewise MILP) | out of scope |

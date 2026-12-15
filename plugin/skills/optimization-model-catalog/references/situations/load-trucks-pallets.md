@@ -24,7 +24,7 @@ Looks like but isn't:
 | Order only on certain trucks (reefer, liftgate) | `allowed` {item: [trucks]} (multiple-knapsack) | template field |
 | Everything must ship on given trucks | `assign_all: true` (+ `elastic`) | template field |
 | Pallet may turn 90 degrees | `allow_rotation` (rectangle-packing) | template field |
-| Weight AND volume (or pallet spots) limits | second capacity row per truck: sum_i v_i x_ib <= V_b | custom model (hosted solver cannot do it yet) |
+| Weight AND volume (or pallet spots) limits | second capacity row per truck: sum_i v_i x_ib <= V_b | custom model (send the extended model to `solve` as algebraic text) |
 | Quick weight+volume check | run bin-packing on weight and on volume; the larger count is a lower bound, not a plan | data prep |
 | Trucks of different sizes/costs, cheapest fleet | y per truck type with cost (variable-size bin packing) | custom model |
 | Two items can't share a truck (food and chemicals) | x_ib + x_jb <= 1 | custom model |
