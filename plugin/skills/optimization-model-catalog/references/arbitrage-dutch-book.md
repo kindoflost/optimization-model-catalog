@@ -37,7 +37,7 @@ Money in one currency. Exactly one state happens.
 - Payoff in state s: P_s = sum_j pay[j,s] (buy_j - sell_j).
 - Constraint, each state: P_s - C - g >= 0 (`state[s]`); optional `budget`: C <= budget.
 - Objective: max g, the guaranteed profit.
-- g >= 0 always (do nothing). If max g > 0 there is an arbitrage; if 0, none exists.
+- g >= 0 always (do nothing). If max g above 0 there is an arbitrage; if 0, none exists.
 - Certificate when g = 0: a second LP finds state probabilities q >= 0, sum 1, with E_q[pay_j] <= ask_j + fee_j and >= bid_j - fee_j for every contract (Farkas). These are returned as `implied_probabilities`.
 - Size caps are needed or profit is unbounded (scale), so they are part of the answer.
 
@@ -53,7 +53,7 @@ Money in one currency. Exactly one state happens.
 `tests/arbitrage-dutch-book.json`: states A, B, C; contracts AB 0.55, C 0.32 (cap 200), A 0.30, B 0.30, C2 ask 0.45 / bid 0.40; fee 0.01; cap 100. Optimum 17. SOURCE: hand-checked (100 sets of AB + C cost 0.89 for 1: 11; second 100 C vs selling 100 C2: 0.39 - 0.33 = 0.06 each: 6) and scipy `linprog` matrix form (17.0). Verified that raising prices removes the arbitrage and the template returns objective 0 with implied probabilities (0.31, 0.31, 0.38).
 
 ## 8. Scale
-Measured: 2,000 contracts x 6 states solved in 0.06 s (dev machine). Estimate: tens of thousands of contracts and up to ~200 states are fine; state count (rows) matters more than contracts.
+Measured: 2,000 contracts x 6 states solved in 0.06 s (dev machine). Estimate: tens of thousands of contracts and up to about 200 states are fine; state count (rows) matters more than contracts.
 
 ## 9. Infeasibility
 Normally never infeasible (the empty portfolio works). A negative `budget` (demanding net cash in) can make it infeasible; reported as status infeasible. If a result looks "too good", causes are: states not truly exclusive and exhaustive, a payoff typo, or stale quotes. Elastic is not applicable.

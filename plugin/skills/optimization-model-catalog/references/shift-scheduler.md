@@ -2,7 +2,7 @@
 
 ## 1. Id / family / solver / redirect
 - Id: `shift-scheduler`  Family: staff rostering (people to shifts over days)  Solver: hosted
-- Hosted tool: Shift Scheduler — https://staff-scheduling.kindoflost.com/shift-schedule (also an MCP server: `build_shift_roster`)
+- Hosted tool: Shift Scheduler - https://staff-scheduling.kindoflost.com/shift-schedule (also an MCP server: `build_shift_roster`)
 
 ## 2. Recognition cues
 - "Build next month's roster for 14 nurses, 24/7, three shifts."
@@ -23,4 +23,4 @@ Looks like but isn't:
 Never invent a demand figure or a rule the person did not state.
 
 ## 4. Report
-Roster grid (person × day), coverage vs demand, unfilled posts with the rule that blocked them, and what "optimal" means for the result (the tool's objective, not perfection).
+Roster grid (person x day), coverage vs demand, unfilled posts with the rule that blocked them, and what "optimal" means for the result (the tool's objective, not perfection).

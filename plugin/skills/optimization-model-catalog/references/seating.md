@@ -2,7 +2,7 @@
 
 ## 1. Id / family / solver / redirect
 - Id: `seating`  Family: assignment with pair interactions (MILP)  Solver: HiGHS MILP
-- Hosted-tool redirect: Balanced Group Maker — https://group-maker.kindoflost.com — when the goal is a balanced MIX per group (same share of each category, numbers evened out), not who wants to sit with whom.
+- Hosted-tool redirect: Balanced Group Maker - https://group-maker.kindoflost.com - when the goal is a balanced MIX per group (same share of each category, numbers evened out), not who wants to sit with whom.
 
 ## 2. Recognition cues
 - "Wedding seating chart: couples together, my uncle away from my dad."
@@ -47,10 +47,10 @@ Looks like but isn't:
 - Records: unlisted pairs neutral; only same table counts, not seat order.
 
 ## 7. Test instance
-`tests/seating.json`: 9 guests, tables of 3/3/4, random scores (some negative), Ana+Bea together, Carl/Dan apart. Optimum 16. `tests/seating-identical-tables.json`: 8 guests, 2 identical tables of 4 (exercises the symmetry rule), optimum 16. SOURCE: brute force over all 3^9 = 19,683 and 2^8 = 256 seatings in plain Python, capacities and rules checked. Illustrative scores (seed 30). Also checked by hand: together and apart on the same pair -> infeasible; elastic breaks one rule and reports it.
+`tests/seating.json`: 9 guests, tables of 3/3/4, random scores (some negative), Ana+Bea together, Carl/Dan apart. Optimum 16. `tests/seating-identical-tables.json`: 8 guests, 2 identical tables of 4 (exercises the symmetry rule), optimum 16. SOURCE: brute force over all 3 to the power 9 = 19,683 and 2 to the power 8 = 256 seatings in plain Python, capacities and rules checked. Illustrative scores (seed 30). Also checked by hand: together and apart on the same pair -> infeasible; elastic breaks one rule and reports it.
 
 ## 8. Scale
-Measured on Mario's PC Linux VM, NOT Render (allow a few times longer): 30 guests x 5 tables of 6, 39 scored pairs 5.9 s proven; 40 guests x 5 tables of 8, 93 pairs hit the 60 s limit (good plan, not proven); 60 guests/174 pairs and 100 guests/491 pairs hit the limit. Estimate for the small server: up to ~25-30 guests proven; a full wedding (100-200 guests) gets a good plan, not proven best. Tip: seat couples/families as one guest ("Smith family", size counted by using a table capacity in people — variant below).
+Measured on Mario's PC Linux VM, NOT Render (allow a few times longer): 30 guests x 5 tables of 6, 39 scored pairs 5.9 s proven; 40 guests x 5 tables of 8, 93 pairs hit the 60 s limit (good plan, not proven); 60 guests/174 pairs and 100 guests/491 pairs hit the limit. Estimate for the small server: up to about 25-30 guests proven; a full wedding (100-200 guests) gets a good plan, not proven best. Tip: seat couples/families as one guest ("Smith family", size counted by using a table capacity in people - variant below).
 
 ## 9. Infeasibility
 Causes: together groups too big for any table; apart groups larger than the number of tables; fixed seats contradicting together/apart; more fixed guests than a table holds. Elastic: each broken together/apart rule costs 1000 x largest |score| (recorded); report `broken_rules` ("Carl and Dan had to share T2"). Seat shortage is reported before solving with how many seats are missing.

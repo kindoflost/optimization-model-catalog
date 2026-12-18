@@ -1,5 +1,5 @@
 {"model": "product-mix",
- "source": "Wyndor Glass Co. (Hillier & Lieberman, Introduction to Operations Research; edition and page not checked): max 3D+5W s.t. D<=4, 2W<=12, 3D+2W<=18 gives D=2, W=6, profit 36 (units of $1000). Also checked with scipy.optimize.linprog (36.0).",
+ "source": "Wyndor Glass Co. (Hillier & Lieberman, Introduction to Operations Research; edition and page not checked): max 3D+5W s.t. D<=4, 2W<=12, 3D+2W<=18 gives D=2, W=6, profit 36 (units of 1000 dollars). Also checked with scipy.optimize.linprog (36.0).",
  "data": {"products": [{"name": "Doors", "profit": 3}, {"name": "Windows", "profit": 5}],
           "resources": [{"name": "Plant 1", "available": 4}, {"name": "Plant 2", "available": 12}, {"name": "Plant 3", "available": 18}],
           "usage": {"Plant 1": {"Doors": 1, "Windows": 0}, "Plant 2": {"Doors": 0, "Windows": 2}, "Plant 3": {"Doors": 3, "Windows": 2}}},

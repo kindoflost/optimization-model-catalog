@@ -1,6 +1,6 @@
 {
  "model": "multiple-knapsack",
- "source": "hand-checked by brute force: all 4^9 placements (3 trucks or left out) enumerated in plain Python with capacities and the I1 truck restriction; best value 211. Illustrative numbers, not a textbook case.",
+ "source": "hand-checked by brute force: all 4 to the power 9 placements (3 trucks or left out) enumerated in plain Python with capacities and the I1 truck restriction; best value 211. Illustrative numbers, not a textbook case.",
  "data": {
   "items": [
    {

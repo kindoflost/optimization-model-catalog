@@ -6,7 +6,7 @@
 ## 2. In their words
 - "Kalshi has Team A Yes at 50 cents and a sportsbook has Team B at +115. Is that a lock?"
 - "Polymarket and Kalshi disagree on the election market; can I buy both sides for under a dollar after fees?"
-- "The book limits me to $200 on this line. How much of each do I put on?"
+- "The book limits me to 200 dollars on this line. How much of each do I put on?"
 - "All the Yes prices in this multi-outcome market add up to 0.96; how much can I lock in?"
 - "If the game is postponed the book voids but the exchange may settle differently. Does the arb survive?"
 Looks like but isn't:
@@ -49,9 +49,9 @@ Looks like but isn't:
  "contracts": [
   {"name": "Exchange 1: A-Yes", "ask": 0.50, "fee": 0.01, "pays_in": ["Team A wins"], "max_size": 300},
   {"name": "Exchange 2: B-Yes", "ask": 0.47, "fee": 0.01, "pays_in": ["Team B wins"], "max_size": 300},
-  {"name": "Book Z: B moneyline, $1 stake at 2.15", "ask": 1.0, "fee": 0, "payoff": {"Team B wins": 2.15}, "max_size": 200}]}
+  {"name": "Book Z: B moneyline, 1 dollars stake at 2.15", "ask": 1.0, "fee": 0, "payoff": {"Team B wins": 2.15}, "max_size": 200}]}
 ```
-Runs: status optimal, objective 7.465 (buy 300 A-Yes, stake $139.53 on Book Z; pays 300 either way for 292.53; A-Yes at its size cap).
+Runs: status optimal, objective 7.465 (buy 300 A-Yes, stake 139.53 dollars on Book Z; pays 300 either way for 292.53; A-Yes at its size cap).
 
 Same venues with a third state "Game voided" (Exchange 1 refunds 0.50 per contract, Exchange 2 B-Yes pays 0, Book Z refunds the stake): payoffs `{"Team A wins": 1, "Game voided": 0.50}`, `{"Team B wins": 1, "Game voided": 0}`, `{"Team B wins": 2.15, "Game voided": 1.0}`. Runs: status optimal, objective 0, no arbitrage (the fee is lost on a void), implied probabilities 0.153 / 0.133 / 0.713 returned as proof. The void rules are illustrative, not any venue's real rule.
 
@@ -65,7 +65,7 @@ Same venues with a third state "Game voided" (Exchange 1 refunds 0.50 per contra
 ## 7. Report in their terms
 - Legs: venue, side, contracts or stake, price, fee.
 - Cash out today, payout in every outcome, locked profit in dollars and as % of cash.
-- What limits it: "profit stops at $7.47 because Exchange 1 caps you at 300 contracts."
+- What limits it: "profit stops at 7.47 dollars because Exchange 1 caps you at 300 contracts."
 - If none: "no locked profit at these prices and fees"; show implied probabilities as the proof.
 - What is ignored: execution, account limits, counterparty, legality, tax.
 - Calculation aid, not investment, tax or legal advice.

@@ -1,6 +1,6 @@
 {
  "model": "single-machine-tardiness",
- "source": "hand-checked by brute force: all 7! = 5,040 orders with sequence-dependent setup times (no setup before the first job), min total weighted tardiness 38. Random illustrative numbers (seed 5).",
+ "source": "hand-checked by brute force: all 7 factorial = 5,040 orders with sequence-dependent setup times (no setup before the first job), min total weighted tardiness 38. Random illustrative numbers (seed 5).",
  "data": {
   "jobs": [
    {

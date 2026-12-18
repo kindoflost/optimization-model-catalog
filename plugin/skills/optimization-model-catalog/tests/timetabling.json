@@ -1,6 +1,6 @@
 {
  "model": "timetabling",
- "source": "hand-checked: lower bound ceil(7 exams / 2 rooms) = 4 slots; a 4-slot timetable exists (brute force over all 4^7 = 16384 choices on 4 slots in plain Python: no class/teacher twice per slot, at most 2 exams, sizes fit rooms 40/25 largest-to-largest, MrC not in Mon-AM). So the fewest of the 6 slots = 4. Illustrative school exam data.",
+ "source": "hand-checked: lower bound ceil(7 exams / 2 rooms) = 4 slots; a 4-slot timetable exists (brute force over all 4 to the power 7 = 16384 choices on 4 slots in plain Python: no class/teacher twice per slot, at most 2 exams, sizes fit rooms 40/25 largest-to-largest, MrC not in Mon-AM). So the fewest of the 6 slots = 4. Illustrative school exam data.",
  "data": {
   "slots": [
    "Mon-AM",

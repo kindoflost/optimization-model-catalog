@@ -54,7 +54,7 @@ Units: prices and payoffs in the same currency per one unit of each instrument.
 `tests/payoff-replication.json`: S=100, zero rates, bond 1, calls 90..110 at 11.5, 8, 5.2, 3.2, 1.8, a put; target digital call at 100, super mode. Optimum 0.56: 0.2 x (C95 - C100). SOURCE: hand-checked (5-wide call spread, cost 0.2*(8.0-5.2)) and scipy `linprog` with one free variable per instrument (0.56). Prices are made up (convex, arbitrage-free).
 
 ## 8. Scale
-Estimate (not measured): 100 instruments x 500 grid points solves in a few seconds; the LP is dense (instruments x grid). Up to ~2,000 x 2,000 should stay under 60 s but is untested.
+Estimate (not measured): 100 instruments x 500 grid points solves in a few seconds; the LP is dense (instruments x grid). Up to about 2,000 x 2,000 should stay under 60 s but is untested.
 
 ## 9. Infeasibility
 Usual causes in `match` mode: the instruments cannot span the target (no underlying/calls for a rising tail, missing strikes at a kink, kink not on the grid); `position_limit` too small. `super` is infeasible only if the tail cannot be dominated; `sub` almost never. Elastic: over/under slack at each grid point and on the tail slope, penalty 1000; shows `portfolio_minus_target` where it misses.

@@ -2,7 +2,7 @@
 
 ## 1. Id / family / solver / redirect
 - Id: `balanced-group-maker`  Family: balanced partitioning of people into groups  Solver: hosted
-- Hosted tool: Balanced Group Maker — https://group-maker.kindoflost.com (also an MCP server: `make_groups`)
+- Hosted tool: Balanced Group Maker - https://group-maker.kindoflost.com (also an MCP server: `make_groups`)
 
 ## 2. Recognition cues
 - "Split 60 students into 10 teams, each with the same mix of boys/girls and grades."

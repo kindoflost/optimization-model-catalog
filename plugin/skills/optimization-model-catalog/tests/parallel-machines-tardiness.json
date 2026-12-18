@@ -1,6 +1,6 @@
 {
  "model": "parallel-machines",
- "source": "hand-checked by brute force: all 2^7 splits of 7 jobs over 2 identical machines, each machine's best order by trying all orders, min total weighted tardiness 3. Random illustrative numbers (seed 4).",
+ "source": "hand-checked by brute force: all 2 to the power 7 splits of 7 jobs over 2 identical machines, each machine's best order by trying all orders, min total weighted tardiness 3. Random illustrative numbers (seed 4).",
  "data": {
   "machines": [
    "A",

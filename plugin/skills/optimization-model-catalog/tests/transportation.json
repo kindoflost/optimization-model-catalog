@@ -1,6 +1,6 @@
 {
  "model": "transportation",
- "source": "hand-checked: scipy linprog (HiGHS) gives 355; networkx network_simplex with a zero-cost dummy sink for surplus supply gives 355. Supply 120 > demand 100, route Plant A -> Store 3 forbidden.",
+ "source": "hand-checked: scipy linprog (HiGHS) gives 355; networkx network_simplex with a zero-cost dummy sink for surplus supply gives 355. Supply 120 above demand 100, route Plant A -> Store 3 forbidden.",
  "data": {
   "sources": {
    "Plant A": 50,

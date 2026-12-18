@@ -16,12 +16,9 @@ The plugin declares one remote MCP connector, `kol-lp-solver` (https://optimizat
 
 For routes, 24/7 rosters, balanced groups, Roth planning and DFS lineups, the catalog points to the hosted Kind of Lost tools instead.
 
-## Run the tests
+## Tests
 
-```
-pip install -r requirements.txt
-pytest -q
-```
+The known-answer tests in `tests/` run in the GitHub Action on every push.
 
 ## Status
 

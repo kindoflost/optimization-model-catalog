@@ -1,7 +1,7 @@
 # Class / exam timetabling (MILP)
 
 ## 1. Id / family / solver / redirect
-- Id: `timetabling`  Family: assignment with conflicts (event × slot × room)  Solver: HiGHS MILP
+- Id: `timetabling`  Family: assignment with conflicts (event x slot x room)  Solver: HiGHS MILP
 - Hosted-tool redirect: none (24/7 staff rosters: Shift Scheduler)
 
 ## 2. Recognition cues
@@ -15,7 +15,7 @@ Looks like but isn't:
 - Staff to shifts over days with rest rules: Shift Scheduler (hosted) or `shift-pattern-cover`.
 - Sports fixtures by round: `round-robin`.
 - Tasks with durations and precedences on machines: `job-shop` / `parallel-machines`.
-- University-size (thousands of events, curriculum rules): beyond this template — say so.
+- University-size (thousands of events, curriculum rules): beyond this template - say so.
 
 ## 3. Data schema
 ```json
@@ -30,7 +30,7 @@ Looks like but isn't:
 - `size` required when rooms have capacities. `count` = how many lessons of this event (copies go in different slots).
 - `unavailable`: by group or event name, list of slots.
 - `objective`: `min_slots` (compact exam period), `min_cost` (with `slot_cost` per slot or per event per slot; missing = 0, recorded), `feasible`. Default: min_cost if slot_cost given, else min_slots (recorded, affects answer).
-- No rooms → rooms unlimited (recorded, affects answer).
+- No rooms -> rooms unlimited (recorded, affects answer).
 
 ## 4. Formulation
 - x_esr binary for allowed (event copy, slot, room): slot not blocked, room big enough.
@@ -48,18 +48,18 @@ Looks like but isn't:
 - Records: objective default, rooms unlimited, events with no groups, missing slot costs = 0.
 
 ## 7. Test instance
-- `tests/timetabling.json`: 7 exams, 6 slots, rooms 40/25, three year groups + three teachers, MrC out Mon-AM, min_slots. Optimum **4 slots**. SOURCE: hand-checked — lower bound ceil(7 exams / 2 rooms) = 4, and brute force in plain Python over all 4^7 = 16,384 choices on 4 slots finds a valid timetable.
-- `tests/timetabling-cost.json`: same exams on 4 slots costing 0/1/2/3, min_cost. Optimum **9**. SOURCE: brute force over all 4^7 = 16,384 slot choices in plain Python (room fit checked largest-to-largest).
+- `tests/timetabling.json`: 7 exams, 6 slots, rooms 40/25, three year groups + three teachers, MrC out Mon-AM, min_slots. Optimum **4 slots**. SOURCE: hand-checked - lower bound ceil(7 exams / 2 rooms) = 4, and brute force in plain Python over all 4 to the power 7 = 16,384 choices on 4 slots finds a valid timetable.
+- `tests/timetabling-cost.json`: same exams on 4 slots costing 0/1/2/3, min_cost. Optimum **9**. SOURCE: brute force over all 4 to the power 7 = 16,384 slot choices in plain Python (room fit checked largest-to-largest).
 Illustrative school data.
 
 ## 8. Scale
-Measured on Mario's PC Linux VM, NOT Render: 80 events × 30 slots × 6 rooms: min_slots 2.7 s, feasible 0.9 s; 150 events × 40 slots × 8 rooms: min_slots 15.4 s, feasible 3.1 s (all proven). Expect a few hundred events for a small school; min_slots is the slow objective.
+Measured on Mario's PC Linux VM, NOT Render: 80 events x 30 slots x 6 rooms: min_slots 2.7 s, feasible 0.9 s; 150 events x 40 slots x 8 rooms: min_slots 15.4 s, feasible 3.1 s (all proven). Expect a few hundred events for a small school; min_slots is the slow objective.
 
 ## 9. Infeasibility
-Causes: a class/teacher with more events than free slots, too few rooms in a slot, an exam bigger than every room, unavailability. Rerun with `elastic: true`: the fewest events left out (each costs 1000 × (slots + largest cost)), listed in `unscheduled`. Report which group is overloaded.
+Causes: a class/teacher with more events than free slots, too few rooms in a slot, an exam bigger than every room, unavailability. Rerun with `elastic: true`: the fewest events left out (each costs 1000 x (slots + largest cost)), listed in `unscheduled`. Report which group is overloaded.
 
 ## 10. Report
-- Grid: slot × room with events; per group (class/teacher) their timetable; slots used or cost.
+- Grid: slot x room with events; per group (class/teacher) their timetable; slots used or cost.
 - Name any event left out (elastic) and the group that blocked it.
 - `time_limit`: valid timetable, not proven best.
 

@@ -65,5 +65,5 @@ Runs: status optimal, objective 51 (Ana North + Central 34 h, Ben South + East 3
 - Point out uneven loads if fairness was not modelled.
 
 ## 8. When to switch
-- Scale (engine cards): assignment ~500 x 500 dense on the small server; generalized-assignment ~20 x 100 proven, bigger returns a plan within a fraction of a percent.
+- Scale (engine cards): assignment about 500 x 500 dense on the small server; generalized-assignment about 20 x 100 proven, bigger returns a plan within a fraction of a percent.
 - Shifts over days -> Shift Scheduler; balanced mix -> Balanced Group Maker; drawing territory borders -> custom districting model.

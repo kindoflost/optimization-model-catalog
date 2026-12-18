@@ -38,13 +38,13 @@ Looks like but isn't:
 - Unknown elements in sets ignored with a warning.
 
 ## 7. Test instance
-`tests/set-partitioning.json`: 8 elements, 10 candidate sets. Optimum 16 (r1, r2, r4, r6). SOURCE: hand-checked by brute force over all 2^10 subsets in plain Python. Illustrative numbers.
+`tests/set-partitioning.json`: 8 elements, 10 candidate sets. Optimum 16 (r1, r2, r4, r6). SOURCE: hand-checked by brute force over all 2 to the power 10 subsets in plain Python. Illustrative numbers.
 
 ## 8. Scale
-Measured on Mario's PC (Linux VM), not on the server, random columns of 1–5 elements plus a single-element column per element (so always feasible): 100 elements × 2,100 columns 0.3 s; 200 × 5,200 1.1 s. Real crew/route columns are often longer and harder. Estimate for the server: several thousand columns over a few hundred elements; keep a fallback single-element column (high cost) to avoid infeasibility.
+Measured on Mario's PC (Linux VM), not on the server, random columns of 1-5 elements plus a single-element column per element (so always feasible): 100 elements x 2,100 columns 0.3 s; 200 x 5,200 1.1 s. Real crew/route columns are often longer and harder. Estimate for the server: several thousand columns over a few hundred elements; keep a fallback single-element column (high cost) to avoid infeasibility.
 
 ## 9. Infeasibility
-Causes: an element in no set; columns that always overlap (e.g. every set holding leg 3 also holds leg 4, but leg 4 has another mandatory set). Elastic: reports elements left uncovered or covered twice, penalised at 1000 × largest set cost (recorded). Better fix in practice: add high-cost single-element columns ("deadhead"/"outsource").
+Causes: an element in no set; columns that always overlap (e.g. every set holding leg 3 also holds leg 4, but leg 4 has another mandatory set). Elastic: reports elements left uncovered or covered twice, penalised at 1000 x largest set cost (recorded). Better fix in practice: add high-cost single-element columns ("deadhead"/"outsource").
 
 ## 10. Report
 - Picked sets and total; which elements each covers.

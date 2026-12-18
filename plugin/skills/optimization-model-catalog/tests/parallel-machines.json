@@ -1,6 +1,6 @@
 {
  "model": "parallel-machines",
- "source": "hand-checked by brute force: all 3^9 = 19,683 machine assignments (J4 not allowed on M3), makespan = largest machine load (order on a machine does not change it without release times), min 20. Random illustrative numbers (seed 12).",
+ "source": "hand-checked by brute force: all 3 to the power 9 = 19,683 machine assignments (J4 not allowed on M3), makespan = largest machine load (order on a machine does not change it without release times), min 20. Random illustrative numbers (seed 12).",
  "data": {
   "machines": [
    "M1",

@@ -1,6 +1,6 @@
 {
  "model": "capacitated-facility-location",
- "source": "hand-checked by brute force: all 4^6 = 4096 single-source assignments enumerated, capacity checked, fixed cost paid for every used site, cheapest: 690. Same data as capacitated-facility-location.json with single_sourcing true.",
+ "source": "hand-checked by brute force: all 4 to the power 6 = 4096 single-source assignments enumerated, capacity checked, fixed cost paid for every used site, cheapest: 690. Same data as capacitated-facility-location.json with single_sourcing true.",
  "data": {
   "facilities": [
    {

@@ -38,14 +38,14 @@ Looks like but isn't:
 
 ## 6. Pre-solve checks
 - Error if capacity, size or values missing / non-numeric, names repeat; (assign_all, non-elastic) a job no allowed agent can fit.
-- Warns if total job size > total capacity with assign_all (size per job only).
+- Warns if total job size above total capacity with assign_all (size per job only).
 - Records: missing pairs forbidden; sense and assign_all defaults.
 
 ## 7. Test instance
-`tests/generalized-assignment.json`: 3 brokers (capacity 4/3/3) x 7 cards (size 1-2), one forbidden pair, maximise payout, skipping allowed. Optimum 958 (Card7 skipped). SOURCE: brute force over all 4^7 = 16,384 choices (each card to one broker or skipped), capacity checked. Random illustrative numbers, tradeline-style framing.
+`tests/generalized-assignment.json`: 3 brokers (capacity 4/3/3) x 7 cards (size 1-2), one forbidden pair, maximise payout, skipping allowed. Optimum 958 (Card7 skipped). SOURCE: brute force over all 4 to the power 7 = 16,384 choices (each card to one broker or skipped), capacity checked. Random illustrative numbers, tradeline-style framing.
 
 ## 8. Scale
-Measured on Mario's PC (Linux VM), not Render (allow a few times longer). Random cost 10-50, size 5-25, capacity 80% of average load (tight), 30 s limit, 3 seeds: 20 x 100 1-7 s proven; 20 x 200 2 of 3 hit 30 s with gap 0.2%; 30 x 300 2 of 3 hit 30 s with gap 0.1%. So "hit the limit" here means within ~0.2% of optimal, not a poor plan. Speed-ups tried in 1.4b and rejected: CP-SAT (1 and 4 workers) was worse than HiGHS on every size (e.g. 20 x 200: 2,457 vs 2,426); a regret-greedy + swap warm start gave identical results (HiGHS finds as good quickly). Estimate for the small server: ~20 x 100 proven; bigger ones return a plan within a fraction of a percent.
+Measured on Mario's PC (Linux VM), not Render (allow a few times longer). Random cost 10-50, size 5-25, capacity 80% of average load (tight), 30 s limit, 3 seeds: 20 x 100 1-7 s proven; 20 x 200 2 of 3 hit 30 s with gap 0.2%; 30 x 300 2 of 3 hit 30 s with gap 0.1%. So "hit the limit" here means within about 0.2% of optimal, not a poor plan. Speed-ups tried in 1.4b and rejected: CP-SAT (1 and 4 workers) was worse than HiGHS on every size (e.g. 20 x 200: 2,457 vs 2,426); a regret-greedy + swap warm start gave identical results (HiGHS finds as good quickly). Estimate for the small server: about 20 x 100 proven; bigger ones return a plan within a fraction of a percent.
 
 ## 9. Infeasibility
 Causes (assign_all): total size above total capacity; a big job that fits no allowed agent; forbidden pairs. Elastic: each unplaced job costs 1000 x largest value (recorded); or set assign_all false (no penalty, skips whatever doesn't pay). Report which jobs didn't fit and which agents are full.

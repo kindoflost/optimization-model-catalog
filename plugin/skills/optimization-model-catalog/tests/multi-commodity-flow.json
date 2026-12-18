@@ -1,6 +1,6 @@
 {
  "model": "multi-commodity-flow",
- "source": "hand-checked and cross-checked with scipy.optimize.linprog (separate matrix build). Hand calc: if both commodities used B->D (cost 1) the cost is 8*2+6*1=22 but B->D flow would be 14 > capacity 10; each of the 4 excess units must reroute, K2 via B->C->D (cost 4 vs 1) or K1 via A->C->D (cost 6 vs 2), extra 3 resp. 4 per unit, so reroute 4 units of K2: 22+4*3=34. Shadow price of capacity[B -> D] is -3.",
+ "source": "hand-checked and cross-checked with scipy.optimize.linprog (separate matrix build). Hand calc: if both commodities used B->D (cost 1) the cost is 8*2+6*1=22 but B->D flow would be 14 above capacity 10; each of the 4 excess units must reroute, K2 via B->C->D (cost 4 vs 1) or K1 via A->C->D (cost 6 vs 2), extra 3 resp. 4 per unit, so reroute 4 units of K2: 22+4*3=34. Shadow price of capacity[B -> D] is -3.",
  "data": {
   "arcs": [
    {

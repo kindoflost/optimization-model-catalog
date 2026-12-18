@@ -65,6 +65,6 @@ With NYC -> CHI at 10 instead of 15: infeasible; with `"elastic": true`: optimal
 - If elastic: which demand is short and by how much, and the full links that cause it.
 
 ## 8. When to switch
-- Scale (engine card): variables = arcs x commodities; keep under about 100k for 60 s (840 arcs x 40 commodities ~4 s on a dev machine, expect up to ~10x slower on the server).
+- Scale (engine card): variables = arcs x commodities; keep under about 100k for 60 s (840 arcs x 40 commodities about 4 s on a dev machine, expect up to about 10x slower on the server).
 - Single-path or min-max-utilisation designs -> custom MILP/LP as in section 3.
 - One flow only -> `network-bottleneck`. Delay/queueing behaviour -> simulation (out of scope).

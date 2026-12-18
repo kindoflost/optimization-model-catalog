@@ -71,7 +71,7 @@ Runs: status optimal, objective 524400 (hire 8 in Jan, hold 20 through May, let 
 ## 7. Report in their terms
 - Month table: regular, overtime (and temps), stock at month end, vs demand; or headcount, hires, layoffs.
 - Cost split: regular, overtime, holding, hiring/layoff.
-- Shadow prices (multi-period): cost of one more unit of demand by month, e.g. "one more unit in May costs about $31, because it has to be built in March overtime and stored two months." This example gives Jan 25, Feb 26.5, Mar 28, Apr 29.5, May 31, Jun 28.
+- Shadow prices (multi-period): cost of one more unit of demand by month, e.g. "one more unit in May costs about 31 dollars, because it has to be built in March overtime and stored two months." This example gives Jan 25, Feb 26.5, Mar 28, Apr 29.5, May 31, Jun 28.
 - Headcount version is integer: value changes by re-solving.
 
 ## 8. When to switch

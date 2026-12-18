@@ -1,6 +1,6 @@
 {
  "model": "set-cover",
- "source": "hand-checked by brute force: all 2^8 subsets of the 8 sets enumerated in plain Python, cheapest one covering elements 1..10 = 15 (A, D, E, F). Illustrative numbers.",
+ "source": "hand-checked by brute force: all 2 to the power 8 subsets of the 8 sets enumerated in plain Python, cheapest one covering elements 1..10 = 15 (A, D, E, F). Illustrative numbers.",
  "data": {
   "elements": [
    "1",

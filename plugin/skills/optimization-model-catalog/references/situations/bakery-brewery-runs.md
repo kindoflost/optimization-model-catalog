@@ -23,7 +23,7 @@ Looks like but isn't:
 | Storage cost of finished goods | `holding_cost` | template field |
 | Stock already in the cooler | `initial_inventory` | template field |
 | Some demand may be missed | `elastic: true` (unmet demand penalised, reported) | template field |
-| Shelf life of L periods (FIFO) | I_{p,t} <= sum_{k=t+1}^{t+L} d_{p,k} for each product and period. Not in template; send the extended model to `solve` as algebraic text | custom model |
+| Shelf life of L periods (FIFO) | I_{p,t} <= sum over k from t+1 to t+L of d_{p,k} for each product and period. Not in template; send the extended model to `solve` as algebraic text | custom model |
 | Made only in whole batches (fermenter size B) | x_{p,t} = B_p n_{p,t}, n integer. Not in template | custom model |
 | Minimum run size if made at all | x_{p,t} >= m_p y_{p,t} (y is the template's setup binary). Not in template | custom model |
 | Sold the same day only (bread, shelf life 0) | Each day stands alone: solve days separately (lot-sizing with one period), or `product-mix` per day if changeovers do not matter | data prep |

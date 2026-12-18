@@ -2,7 +2,7 @@
 
 ## 1. Id / family / solver / redirect
 - Id: `fleet-route-optimizer`  Family: vehicle routing (VRP with time windows and capacities)  Solver: hosted (Google OR-Tools guided local search over real road driving times)
-- Hosted tool: Fleet Route Optimizer — https://routing.kindoflost.com (also an MCP server: `optimize_routes`)
+- Hosted tool: Fleet Route Optimizer - https://routing.kindoflost.com (also an MCP server: `optimize_routes`)
 
 ## 2. Recognition cues
 - "Plan my deliveries / service calls for tomorrow with N vans."
@@ -22,7 +22,7 @@ Looks like but isn't:
 - What to minimise if the person says (total time, distance, vehicles used).
 Never invent a capacity or a time window: if the person did not give one, there is none.
 
-## 4. Not handled by the hosted tool — say so
+## 4. Not handled by the hosted tool - say so
 Multiple depots, paired pickups and deliveries, several trips per vehicle in one day, per-stop priorities, live traffic. For these say it is out of the tool's scope; suggest splitting by depot, or a custom model.
 
 ## 5. Report

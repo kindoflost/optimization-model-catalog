@@ -60,7 +60,7 @@ Elastic: each spec row gets a penalised shortfall (min rows) or excess (max rows
 
 ## 10. Report
 - Recipe: kg and % per ingredient; achieved analysis next to each spec; cost per kg and per batch.
-- Binding specs/limits tell what is driving cost. Dual of `min protein` is cost per unit of nutrient-kg; say it per point: "raising the protein minimum by 1 point adds about dual x batch size (here ~$7.08 per 1000 kg batch)". Dual of `batch size` is the marginal cost of one more kg of batch (here ~$0.24/kg).
+- Binding specs/limits tell what is driving cost. Dual of `min protein` is cost per unit of nutrient-kg; say it per point: "raising the protein minimum by 1 point adds about dual x batch size (here about 7.08 dollars per 1000 kg batch)". Dual of `batch size` is the marginal cost of one more kg of batch (here about 0.24 dollars/kg).
 - Ingredients at 0 are not worth buying at today's prices; a price below the break-even would bring them in (needs a re-solve to find).
 
 ## 11. Variants

@@ -11,7 +11,7 @@ Each model in the catalog has a card (redirect cards for hosted tools have no te
 
 1. **Recognize.** If the person describes their situation rather than a textbook model, check the real-life situations table first: its card maps their messy extras (overtime, shelf life, kerf, issuer rules...) to engine fields, data prep, or a custom extension. Then match the person's words to a row in the model index. Open that card and check its "looks like X but isn't" list before committing. If a hosted Kind of Lost tool fits (routes, 24/7 rosters, balanced groups, Roth, DFS), use it instead: it handles messy input and returns ready output.
 2. **Collect data** in the card's schema. Ask for any number that changes the answer (costs, capacities, demand). Never invent one.
-3. **Solve.** Call the `solve` tool of the bundled `kol-lp-solver` connector (https://optimization.kindoflost.com/solver/mcp) with `{"model": {"catalog_id": "<id>", "data": {...}}}` (same data schema as the card); it runs the tested template on Kind of Lost's server and returns `status`, `objective`, `values` (the template's `solution`), `duals`, `binding`, `warnings`, `assumptions` (call `get_model_example` for the exact shape). Before the first call, tell the person their model and data will be sent to that server (privacy: https://optimization.kindoflost.com/privacy). Same output for every template: `status` (`optimal`, `feasible` = good but not proven best, `time_limit` = best found so far, `infeasible`, `unbounded`, `error`), `objective`, `solution`, `binding`, `duals` (LP only; change in the objective per +1 unit of the constraint's right-hand side as written, e.g. one more unit of capacity), `warnings`, `assumptions`. Add `"options": {"sensitivity": true}` (optional `units`, e.g. `"$"`, and `objective_label`) to get `sensitivity`: plain sentences with each shadow price, the right-hand-side range where it holds, and what unused options would have to earn; whole-number models return `[]` plus a note.
+3. **Solve.** Call the `solve` tool of the bundled `kol-lp-solver` connector (https://optimization.kindoflost.com/solver/mcp) with `{"model": {"catalog_id": "<id>", "data": {...}}}` (same data schema as the card); it runs the tested template on Kind of Lost's server and returns `status`, `objective`, `values` (the template's `solution`), `duals`, `binding`, `warnings`, `assumptions` (call `get_model_example` for the exact shape). Before the first call, tell the person their model and data will be sent to that server (privacy: https://optimization.kindoflost.com/privacy). Same output for every template: `status` (`optimal`, `feasible` = good but not proven best, `time_limit` = best found so far, `infeasible`, `unbounded`, `error`), `objective`, `solution`, `binding`, `duals` (LP only; change in the objective per +1 unit of the constraint's right-hand side as written, e.g. one more unit of capacity), `warnings`, `assumptions`. Add `"options": {"sensitivity": true}` (optional `units`, e.g. `"USD"`, and `objective_label`) to get `sensitivity`: plain sentences with each shadow price, the right-hand-side range where it holds, and what unused options would have to earn; whole-number models return `[]` plus a note.
 4. **Check assumptions with the person.** Show every assumption tagged `affects_answer: true`, plus the ones you made yourself turning their words or file into data (units, what "cheapest" means, missing costs), in plain words, and get a yes before calling the result final.
 5. **Report** as the card's "Report" section says: the decision in their terms, the objective, what binds, and what one change would be worth (shadow price).
 
@@ -51,7 +51,7 @@ Formulation check: `"options": {"check": true}` adds `formulation_check` on a so
 | generalized-assignment | Generalized assignment | jobs to agents with capacity; size per job; tradeline cards to brokers | HiGHS MILP | none |
 | single-machine-tardiness | Single-machine sequencing | one machine/oven/person; order jobs so fewest are late; due dates and weights; changeovers depend on previous job; release dates | OR-Tools CP-SAT | none (projects/Gantt: Project Scheduler) |
 | parallel-machines | Parallel-machine scheduling | spread jobs over several machines/lines/crews; finish soonest; some machines faster or not allowed; balance load | OR-Tools CP-SAT | none (staff shifts: Shift Scheduler) |
-| flow-shop | Flow-shop scheduling | every order goes through the same stations in series (cut → weld → paint); order to release; 2-step Johnson | OR-Tools CP-SAT | none |
+| flow-shop | Flow-shop scheduling | every order goes through the same stations in series (cut -> weld -> paint); order to release; 2-step Johnson | OR-Tools CP-SAT | none |
 | job-shop | Job-shop scheduling | each order has its own routing through shared machines; machine shop, lab, repair bays | OR-Tools CP-SAT | none (projects with dependencies: Project Scheduler) |
 | shift-pattern-cover | Shift-pattern cover / days-off scheduling | 5 on 2 off, how many needed per day; which crew patterns; 8-hour shifts covering hourly demand; fewest staff | HiGHS MILP (LP if fractional) | Shift Scheduler (24/7 named rosters) |
 | timetabling | Class / exam timetabling | exams into fewest sessions; rooms with capacity; no class/teacher twice; unavailable slots; slot preferences | HiGHS MILP | none |
@@ -100,23 +100,23 @@ Cards in `references/situations/<id>.md`: the situation in the person's words, e
 | maintenance-windows | vehicle/aircraft maintenance in bays before due limits | parallel-machines, job-shop |
 | delivery routes, vans, stops | see engine redirect card | fleet-route-optimizer |
 | 24/7 named staff rosters | see engine redirect card | shift-scheduler |
-| safety-stock-boundary | safety stock under uncertain demand — out of scope, what to use | boundary |
-| dynamic-pricing-boundary | pricing with elasticity — out of scope, what to use | boundary |
-| queue-sizing-boundary | servers needed for a waiting-time target — out of scope, what to use | boundary |
+| safety-stock-boundary | safety stock under uncertain demand - out of scope, what to use | boundary |
+| dynamic-pricing-boundary | pricing with elasticity - out of scope, what to use | boundary |
+| queue-sizing-boundary | servers needed for a waiting-time target - out of scope, what to use | boundary |
 
 ## Hosted tools (use these instead of a template)
 
 | Problem | Tool |
 |---|---|
-| Delivery or service routes, one depot, time windows, capacities | Fleet Route Optimizer — https://routing.kindoflost.com |
-| 24/7 staff rosters with rest, skill and availability rules | Shift Scheduler — https://staff-scheduling.kindoflost.com/shift-schedule |
-| Split people into balanced groups or teams | Balanced Group Maker — https://group-maker.kindoflost.com |
-| Year-by-year Roth conversions in retirement | Roth Conversion Calculator — https://roth-conversion-calculator.kindoflost.com |
-| Roth vs traditional saving while working | Roth vs Traditional Optimizer — https://roth-vs-traditional-calculator.kindoflost.com |
-| Daily fantasy lineups (MLB, NFL, NHL, NBA) | DFS Lineup Optimizer — https://nhl-lineup-optimizer.kindoflost.com |
-| Projects with task dependencies and limited people/resources (RCPSP, resource leveling, Gantt) | Project Scheduler — https://gantt.kindoflost.com |
+| Delivery or service routes, one depot, time windows, capacities | Fleet Route Optimizer - https://routing.kindoflost.com |
+| 24/7 staff rosters with rest, skill and availability rules | Shift Scheduler - https://staff-scheduling.kindoflost.com/shift-schedule |
+| Split people into balanced groups or teams | Balanced Group Maker - https://group-maker.kindoflost.com |
+| Year-by-year Roth conversions in retirement | Roth Conversion Calculator - https://roth-conversion-calculator.kindoflost.com |
+| Roth vs traditional saving while working | Roth vs Traditional Optimizer - https://roth-vs-traditional-calculator.kindoflost.com |
+| Daily fantasy lineups (MLB, NFL, NHL, NBA) | DFS Lineup Optimizer - https://nhl-lineup-optimizer.kindoflost.com |
+| Projects with task dependencies and limited people/resources (RCPSP, resource leveling, Gantt) | Project Scheduler - https://gantt.kindoflost.com |
 
-## Out of scope — say so, don't force an LP
+## Out of scope - say so, don't force an LP
 
 - **Nonlinear**: price with demand elasticity, EOQ, diminishing returns on ad spend. Suggest a nonlinear solver or a piecewise-linear approximation, and say it is an approximation.
 - **Stochastic**: newsvendor, safety stock, uncertain demand. Suggest scenario-based or simulation methods.

@@ -5,7 +5,7 @@
 - Hosted-tool redirect: none (scheduling the chosen projects with task dependencies and people: Project Scheduler https://gantt.kindoflost.com)
 
 ## 2. In their words
-- "We have $500k this year and $400k next year; which capital projects do we approve?"
+- "We have 500k dollars this year and 400k dollars next year; which capital projects do we approve?"
 - "Phase 2 only makes sense if we do phase 1."
 - "We'll buy one forklift, A or B, not both."
 - "The roof is non-negotiable; what else fits?"
@@ -42,7 +42,7 @@ Looks like but isn't:
 
 ## 5. Mapping to the engine input
 - Year -> entry in `budgets`; project -> item {name, value, use {year: spend}}; rules -> `fixed`, `requires`, `mutually_exclusive`.
-Example ($k):
+Example (thousand dollars):
 ```json
 {"budgets":[{"name":"2027","limit":500},{"name":"2028","limit":400}],
  "items":[{"name":"New roof","value":300,"use":{"2027":250,"2028":0}},
@@ -63,10 +63,10 @@ Runs: status optimal, objective 870 (roof, ERP 1 and 2, Forklift A; 2027 used 48
 
 ## 7. Report in their terms
 - Approved list, total value, spend vs budget each year.
-- Binding budgets (`binding`) limit the choice; value more budget by re-solving at +10% ("another $50k in 2027 adds $X NPV").
+- Binding budgets (`binding`) limit the choice; value more budget by re-solving at +10% ("another 50k dollars in 2027 adds X dollars NPV").
 - Near-misses: projects cut by a rule rather than money (here Forklift B lost to A on the either/or rule, Solar on money).
 - No shadow prices (MILP): what-ifs come from re-solves.
 
 ## 8. When to switch
-- Scale (knapsack card): a few hundred items with up to ~5 budgets within 60 s on the small server; real project lists (tens) are instant.
+- Scale (knapsack card): a few hundred items with up to about 5 budgets within 60 s on the small server; real project lists (tens) are instant.
 - Timing and crews matter -> Project Scheduler. Fractional funding -> `product-mix`. Risk/portfolio variance -> out of scope (nonlinear/stochastic).

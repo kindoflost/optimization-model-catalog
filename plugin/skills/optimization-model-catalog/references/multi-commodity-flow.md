@@ -49,7 +49,7 @@ Looks like but isn't:
 `tests/multi-commodity-flow.json`: nodes A-D, 5 arcs (cap 10), K1 A->D demand 8, K2 B->D demand 6. Optimum 34. SOURCE: hand-checked (all-cheap routing costs 22 but needs 14 on B->D, cap 10; 4 units of K2 reroute B->C->D at +3 each: 22+12=34) and scipy `linprog` with a separately built matrix (34.0). Shadow price of capacity[B -> D] = -3.
 
 ## 8. Scale
-Measured: 840 arcs x 40 commodities (about 34k variables, 15x15 grid) solved in about 4 s on a dev machine (not the 0.5 CPU server; expect up to ~10x slower). Estimate: variables = arcs x commodities; keep that under about 100k for 60 s. Memory is fine at this size.
+Measured: 840 arcs x 40 commodities (about 34k variables, 15x15 grid) solved in about 4 s on a dev machine (not the 0.5 CPU server; expect up to about 10x slower). Estimate: variables = arcs x commodities; keep that under about 100k for 60 s. Memory is fine at this size.
 
 ## 9. Infeasibility
 Usual causes: a cut (a set of arcs) whose total capacity is below the demand that must cross it; no path for some commodity; capacity shared so that each commodity fits alone but not together. Elastic: adds `unmet[k]` at penalty (default 10 x (1 + sum of max arc costs), larger than any path cost); the result reports `unmet_demand` per commodity and the status is optimal.

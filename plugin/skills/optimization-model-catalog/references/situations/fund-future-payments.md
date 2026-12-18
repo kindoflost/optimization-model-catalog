@@ -4,11 +4,11 @@
 - Id: `fund-future-payments`  Engines: `cash-flow-matching`  Hosted-tool redirect: none (retirement withdrawals with taxes: Roth Conversion Calculator https://roth-conversion-calculator.kindoflost.com)
 
 ## 2. In their words
-- "Four years of tuition, about $30k a year rising. What bonds do I buy today so the money is there each fall?"
+- "Four years of tuition, about 30k dollars a year rising. What bonds do I buy today so the money is there each fall?"
 - "Build a Treasury ladder that pays our pension checks for the next 10 years."
 - "The settlement pays out on fixed dates; what is the cheapest way to pre-fund it?"
 - "I don't want to sell anything early; just hold to maturity and pay the bills."
-- "Can I buy whole $1,000 bonds only?"
+- "Can I buy whole 1,000 dollars bonds only?"
 Looks like but isn't:
 - Retirement spending plan with taxes and Roth conversions: Roth Conversion Calculator (hosted).
 - Picking bonds for best return or least risk: out of scope: nonlinear (mean-variance).
@@ -52,7 +52,7 @@ Looks like but isn't:
   {"name": "T-4y 4%",   "price": 978, "coupon_rate": 0.04,  "maturity": 4, "face": 1000}],
  "reinvest_rate": 0.02, "initial_cash": 0, "integer_units": true}
 ```
-Runs: status optimal, objective 111015 (40 x 1y zero, 15 x 2y, 29 x 3y, 30 x 4y; surplus 12665 carried after year 1). Same data with `integer_units: false`: status optimal, objective 110642.90, duals (today's cost of $1 due) 0.962, 0.928, 0.883, 0.834 for years 1-4. Prices are illustrative, not market data.
+Runs: status optimal, objective 111015 (40 x 1y zero, 15 x 2y, 29 x 3y, 30 x 4y; surplus 12665 carried after year 1). Same data with `integer_units: false`: status optimal, objective 110642.90, duals (today's cost of 1 dollars due) 0.962, 0.928, 0.883, 0.834 for years 1-4. Prices are illustrative, not market data.
 
 ## 6. Check back with the person
 - Exact payment dates and amounts, and how much they rise each year (your assumption)?
@@ -64,7 +64,7 @@ Runs: status optimal, objective 111015 (40 x 1y zero, 15 x 2y, 29 x 3y, 30 x 4y;
 ## 7. Report in their terms
 - Shopping list: bond, how many, face amount, cost; total to invest today.
 - Year-by-year table: money coming in vs payment, surplus carried.
-- From the fractional run: "each extra $1,000 due in year 4 costs about $834 today."
+- From the fractional run: "each extra 1,000 dollars due in year 4 costs about 834 dollars today."
 - What is ignored: early sale, default, taxes unless entered, reinvestment beyond the stated rate.
 - Calculation aid, not investment, tax or legal advice.
 

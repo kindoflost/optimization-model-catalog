@@ -13,7 +13,7 @@ Looks like but isn't:
 - Least-cost mix to a spec: `blending`.
 
 ## 3. Why this is not a linear/integer model
-- Revenue = price × demand(price): price times a quantity that depends on price is nonlinear (quadratic for a linear demand curve).
+- Revenue = price x demand(price): price times a quantity that depends on price is nonlinear (quadratic for a linear demand curve).
 - Elasticity estimates are uncertain and arrivals are random (booking curves), so the decision depends on probabilities over time.
 
 ## 4. What to use instead

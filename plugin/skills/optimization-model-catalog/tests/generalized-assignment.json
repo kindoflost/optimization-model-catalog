@@ -1,6 +1,6 @@
 {
  "model": "generalized-assignment",
- "source": "hand-checked by brute force: all 4^7 = 16384 ways (each card to one of 3 brokers or skipped) enumerated, capacities checked, max total payout 958. Random illustrative numbers (seed 9), tradeline-style framing.",
+ "source": "hand-checked by brute force: all 4 to the power 7 = 16384 ways (each card to one of 3 brokers or skipped) enumerated, capacities checked, max total payout 958. Random illustrative numbers (seed 9), tradeline-style framing.",
  "data": {
   "agents": [
    {

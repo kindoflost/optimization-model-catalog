@@ -1,6 +1,6 @@
 {
  "model": "knapsack",
- "source": "hand-checked by brute force: all 2^10 selections enumerated in plain Python, rules and both yearly budgets checked, best value 95 with A, C, G, I, J. Illustrative numbers, not a textbook case.",
+ "source": "hand-checked by brute force: all 2 to the power 10 selections enumerated in plain Python, rules and both yearly budgets checked, best value 95 with A, C, G, I, J. Illustrative numbers, not a textbook case.",
  "data": {
   "budgets": [
    {

@@ -56,7 +56,7 @@ Elastic: each capacity row gets a penalised overrun `over[r]`. The report lists 
 
 ## 10. Report
 - Plan: units of each product made; products at 0 are "not worth making at today's profits".
-- Binding resources are the bottlenecks. Shadow price (dual) of `capacity[r]` = profit gained per extra unit of r: "one more hour at Plant 2 is worth $1.5 (in the units of your profit), up to the point where the mix changes." Resources with price 0 have slack: say so.
+- Binding resources are the bottlenecks. Shadow price (dual) of `capacity[r]` = profit gained per extra unit of r: "one more hour at Plant 2 is worth 1.5 dollars (in the units of your profit), up to the point where the mix changes." Resources with price 0 have slack: say so.
 - Do not quote a shadow price as valid for large changes; recommend re-solving.
 
 ## 11. Variants

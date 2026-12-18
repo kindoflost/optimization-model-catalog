@@ -6,7 +6,7 @@
 
 ## 2. Recognition cues
 - "Which projects should we fund with this year's budget?"
-- "We have $X per year for 3 years; each project needs money in several years."
+- "We have X dollars per year for 3 years; each project needs money in several years."
 - "Pick the best set of items that fits in the bag / truck / weight limit."
 - "Project C only makes sense if we also do A; we can do at most one of D, E, G."
 - "Maximize total NPV / return / score under a budget."
@@ -49,17 +49,17 @@ Several budgets (e.g. per year) instead of `capacity`:
 - Records: zero use where not given; all-or-nothing, at most once, values add up.
 
 ## 7. Test instance
-`tests/knapsack.json`: 10 projects, two yearly budgets (45, 35), C requires A, at most one of D/E/G. Optimum 95 (A, C, G, I, J). SOURCE: hand-checked by brute force over all 2^10 selections in plain Python. Illustrative numbers.
+`tests/knapsack.json`: 10 projects, two yearly budgets (45, 35), C requires A, at most one of D/E/G. Optimum 95 (A, C, G, I, J). SOURCE: hand-checked by brute force over all 2 to the power 10 selections in plain Python. Illustrative numbers.
 
 ## 8. Scale
-Measured on Mario's PC (Linux VM), not on the 0.5 CPU server: 200 items x 1 budget 0.1 s; 2,000 items x 3 budgets 5.4 s; 500 items x 5 budgets 23 s (random data; more budgets make it harder). Estimate for the small server: a few hundred items with up to ~5 budgets within 60 s; real project lists (tens of items) are instant.
+Measured on Mario's PC (Linux VM), not on the 0.5 CPU server: 200 items x 1 budget 0.1 s; 2,000 items x 3 budgets 5.4 s; 500 items x 5 budgets 23 s (random data; more budgets make it harder). Estimate for the small server: a few hundred items with up to about 5 budgets within 60 s; real project lists (tens of items) are instant.
 
 ## 9. Infeasibility
 Only possible through rules: fixed "must take" items that together exceed a budget, or `requires`/`fixed`/`mutually_exclusive` that contradict each other (must take D and E, but at most one of them). Elastic: budgets may be exceeded at a penalty (default 1000 x largest value, recorded); report `over_budget`. Contradictory rules stay infeasible: name them.
 
 ## 10. Report
 - The chosen list and total value; budget used and left per budget/year.
-- Binding budgets = the ones that limit the choice. No shadow prices (MILP): to value more budget, re-solve with the limit +10% and report the value change ("another $10k in Year 2 adds $8k NPV").
+- Binding budgets = the ones that limit the choice. No shadow prices (MILP): to value more budget, re-solve with the limit +10% and report the value change ("another 10k dollars in Year 2 adds 8k dollars NPV").
 - Mention near-misses: items left out because of a rule, not money.
 - If `time_limit`, give the best value found and the bound.
 

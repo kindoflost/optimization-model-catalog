@@ -1,6 +1,6 @@
 {
  "model": "graph-coloring",
- "source": "Grotzsch graph (Mycielski graph of the 5-cycle, 11 nodes, 20 edges): known chromatic number 4 with no triangle, so the clique bound (2) is weak. Checked independently by brute force in plain Python: no proper 3-coloring among all 3^10 colorings (node A fixed), a proper 4-coloring exists. Node names illustrative (exams).",
+ "source": "Grotzsch graph (Mycielski graph of the 5-cycle, 11 nodes, 20 edges): known chromatic number 4 with no triangle, so the clique bound (2) is weak. Checked independently by brute force in plain Python: no proper 3-coloring among all 3 to the power 10 colorings (node A fixed), a proper 4-coloring exists. Node names illustrative (exams).",
  "data": {
   "nodes": [
    "A",

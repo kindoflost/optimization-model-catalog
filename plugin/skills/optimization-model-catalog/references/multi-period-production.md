@@ -56,7 +56,7 @@ Elastic: each period's balance gets penalised unmet demand and the final-stock r
 
 ## 10. Report
 - Table by period: regular, overtime, end stock, backorders, vs demand; total cost split into regular/overtime/holding/backorder (compute from solution).
-- Shadow price of `balance[t]` = cost of one more unit of demand in t: "one more unit needed in Q3 costs $16, because it has to come from Q3 overtime."
+- Shadow price of `balance[t]` = cost of one more unit of demand in t: "one more unit needed in Q3 costs 16 dollars, because it has to come from Q3 overtime."
 - Shadow price of `final inventory` = cost of one more unit of ending stock.
 - Binding names show where capacity is exhausted; say "overtime in Q3 is maxed out".
 

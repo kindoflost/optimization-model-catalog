@@ -30,7 +30,7 @@
 `templates/transportation.py`, `solve(data)`. Handles unbalanced problems without a dummy node; forbidden routes are simply left out. Strings like "40" are accepted.
 
 ## 6. Pre-solve checks
-Errors (status "error", names the item): missing/non-numeric/negative supply or demand; missing cost for any allowed pair. Warnings: total supply < demand; forbidden route naming an unknown place; negative costs. Assumption recorded when supply > demand (surplus stays unused).
+Errors (status "error", names the item): missing/non-numeric/negative supply or demand; missing cost for any allowed pair. Warnings: total supply < demand; forbidden route naming an unknown place; negative costs. Assumption recorded when supply above demand (surplus stays unused).
 
 ## 7. Test instance
 `tests/transportation.json`: 3 plants (50/40/30), 4 stores (25/30/20/25), supply 120 vs demand 100, Plant A -> Store 3 forbidden. Optimum 355. SOURCE: hand-checked with scipy linprog and networkx network_simplex (zero-cost dummy sink for surplus); both give 355.
@@ -42,7 +42,7 @@ Measured on a dev box, not on the 0.5 CPU server: 120x120 (14,400 routes) 4 s; 2
 Causes: total supply below total demand; forbidden routes leave a destination with no (or too little) reachable supply. Elastic (`elastic: true`): demand constraints get a shortfall slack penalised at 1000 x the largest cost (override with options.penalty). Output lists `unmet_demand`; supply is never relaxed.
 
 ## 10. Report
-Show a plain table "ship N from A to X", total cost, and unused supply per source. Duals: `demand[X]` is the cost of delivering one more unit to X (e.g. "one more unit at Store 2 costs $3"). `supply[A]` dual is the saving from one extra unit at A (0 when A has leftover). Binding supply rows mean that source is fully used.
+Show a plain table "ship N from A to X", total cost, and unused supply per source. Duals: `demand[X]` is the cost of delivering one more unit to X (e.g. "one more unit at Store 2 costs 3 dollars"). `supply[A]` dual is the saving from one extra unit at A (0 when A has leftover). Binding supply rows mean that source is fully used.
 
 ## 11. Variants
 - Facility opening costs: MILP location model.

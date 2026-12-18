@@ -1,7 +1,7 @@
 # Wedding / event seating: couples together, feuds apart, kids table
 
 ## 1. Id / engines / redirect
-- Id: `event-seating`  Engines: `seating`  Hosted-tool redirect: Balanced Group Maker — https://group-maker.kindoflost.com (when each table should get the same MIX of categories, not who likes whom)
+- Id: `event-seating`  Engines: `seating`  Hosted-tool redirect: Balanced Group Maker - https://group-maker.kindoflost.com (when each table should get the same MIX of categories, not who likes whom)
 
 ## 2. In their words
 - "Wedding seating chart, 10 tables of 8; couples must sit together."
@@ -24,7 +24,7 @@ Looks like but isn't:
 | Kids table, head table, VIPs | `fixed` {guest: table} | template field |
 | Tables of different sizes | `tables[].capacity` | template field |
 | No near-empty tables | `tables[].min` | template field |
-| Rules can't all hold | `elastic: true` → `broken_rules` | template field |
+| Rules can't all hold | `elastic: true` -> `broken_rules` | template field |
 | Family counted as one unit with size | use `together` on each member; or party size in capacity | data prep (together) / custom model for party sizes: sum_g size_g x_gt <= Cap_t with one x per party; send the extended model to `solve` as algebraic text |
 | At least one host / one Spanish speaker per table | sum_{g in hosts} x_gt >= 1 | custom model; send the extended model to `solve` as algebraic text |
 | Seat order, neighbours | seat positions x_gst + neighbour pairs | custom model (much harder, CP-SAT); send the extended model to `solve` as algebraic text |
@@ -39,7 +39,7 @@ Looks like but isn't:
 - Nice-to-have pairs with a score on their own scale (e.g. +5 very close, -2 awkward). Ask; scores change the answer.
 
 ## 5. Mapping to the engine input
-Guests → `guests`; tables → `tables`; couples → `together`; feuds → `apart`; kids → `fixed` to the kids table; wishes → `affinity`. Example:
+Guests -> `guests`; tables -> `tables`; couples -> `together`; feuds -> `apart`; kids -> `fixed` to the kids table; wishes -> `affinity`. Example:
 ```json
 {"guests": ["Ana","Ben","Carla","Dario","Uncle-Tito","Dad","Mia-kid","Leo-kid","Sofi-kid","Grandma"],
  "tables": [{"name": "T1", "capacity": 4}, {"name": "T2", "capacity": 3}, {"name": "Kids", "capacity": 3}],
@@ -48,7 +48,7 @@ Guests → `guests`; tables → `tables`; couples → `together`; feuds → `apa
  "fixed": {"Mia-kid": "Kids", "Leo-kid": "Kids", "Sofi-kid": "Kids"},
  "affinity": [["Grandma","Dad",5], ["Ana","Carla",3], ["Uncle-Tito","Ben",2], ["Grandma","Uncle-Tito",-2]]}
 ```
-Runs: status optimal, objective 7 (T1 Carla, Dario, Dad, Grandma; T2 Ana, Ben, Uncle-Tito; Ana–Carla wish missed; all tables full).
+Runs: status optimal, objective 7 (T1 Carla, Dario, Dad, Grandma; T2 Ana, Ben, Uncle-Tito; Ana-Carla wish missed; all tables full).
 
 ## 6. Check back with the person
 - Which "apart" are absolute and which are just awkward (soft negative score)?
@@ -63,4 +63,4 @@ Runs: status optimal, objective 7 (T1 Carla, Dario, Dad, Grandma; T2 Ana, Ben, U
 
 ## 8. When to switch
 - Engine card scale: "30 guests x 5 tables of 6, 39 scored pairs 5.9 s proven"; "40 guests x 5 tables of 8, 93 pairs hit the 60 s limit"; "a full wedding (100-200 guests) gets a good plan, not proven best". The card suggests seating families as one guest, but the template counts each guest as one seat, so party sizes need the custom model above.
-- Balanced mix per table → Balanced Group Maker. Seat order around the table → custom CP-SAT model.
+- Balanced mix per table -> Balanced Group Maker. Seat order around the table -> custom CP-SAT model.

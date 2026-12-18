@@ -63,6 +63,6 @@ Runs: status optimal, objective 222 (open South only: fixed 100, serving 122).
 - Capacitated: utilisation per site; full sites are where extra space pays.
 
 ## 8. When to switch
-- Scale (engine cards): facility-location ~100 sites x 500 customers within 60 s; capacitated 50 x 200 split proven, 100 x 500 near-optimal `time_limit` plan; p-median up to ~300 points proven within 60 s.
+- Scale (engine cards): facility-location about 100 sites x 500 customers within 60 s; capacitated 50 x 200 split proven, 100 x 500 near-optimal `time_limit` plan; p-median up to about 300 points proven within 60 s.
 - Coverage standard instead of cost -> `emergency-coverage`.
 - Multi-echelon or multi-product network design -> custom model.

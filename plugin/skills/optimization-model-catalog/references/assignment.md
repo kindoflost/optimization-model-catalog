@@ -44,7 +44,7 @@ Looks like but isn't:
 `tests/assignment.json`: 6 workers x 5 tasks, 4 forbidden pairs, minimise. Optimum 46. SOURCE: scipy.optimize.linear_sum_assignment (Hungarian-type, independent of HiGHS) with forbidden pairs priced at 1e6. Random illustrative numbers.
 
 ## 8. Scale
-Measured on Mario's PC (Linux VM), not Render (allow a few times longer): 200 x 200 0.7 s; 500 x 500 4.8 s (dense). Estimate for the small server: ~500 x 500 dense comfortably; sparse (many forbidden pairs) goes larger.
+Measured on Mario's PC (Linux VM), not Render (allow a few times longer): 200 x 200 0.7 s; 500 x 500 4.8 s (dense). Estimate for the small server: about 500 x 500 dense comfortably; sparse (many forbidden pairs) goes larger.
 
 ## 9. Infeasibility
 Causes: forbidden pairs leave someone on the must-assign side with no option, or Hall's condition fails (e.g. 3 tasks that only the same 2 workers can do). Elastic: leaving a required worker/task unassigned costs 1000 x largest value (recorded); report who is left out.
@@ -55,7 +55,7 @@ Causes: forbidden pairs leave someone on the must-assign side with no option, or
 - Ties: other equally good matchings may exist; say so if asked to explain a choice.
 
 ## 11. Variants
-- Capacities (a worker takes several tasks): `generalized-assignment` or transportation with supply > 1.
+- Capacities (a worker takes several tasks): `generalized-assignment` or transportation with supply above 1.
 - Bottleneck assignment (minimise the worst pair): add z >= c_wt x_wt, MILP.
 - Preferences / ranks (stable matching): different problem, say so.
 - Fairness across groups: extra constraints, MILP.

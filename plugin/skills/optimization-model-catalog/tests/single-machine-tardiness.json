@@ -1,6 +1,6 @@
 {
  "model": "single-machine-tardiness",
- "source": "hand-checked by brute force: all 8! = 40,320 job orders, each scheduled as early as release times allow (optimal for a fixed order with a regular objective), min total weighted tardiness 110. Random illustrative numbers (seed 31).",
+ "source": "hand-checked by brute force: all 8 factorial = 40,320 job orders, each scheduled as early as release times allow (optimal for a fixed order with a regular objective), min total weighted tardiness 110. Random illustrative numbers (seed 31).",
  "data": {
   "jobs": [
    {

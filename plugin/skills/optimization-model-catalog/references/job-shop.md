@@ -5,7 +5,7 @@
 - Hosted-tool redirect: none (projects with precedence networks and resource levelling: Kind of Lost project scheduler)
 
 ## 2. Recognition cues
-- "Machine shop: each order has its own routing (lathe → mill → grind, or mill → drill); when does each step run?"
+- "Machine shop: each order has its own routing (lathe -> mill -> grind, or mill -> drill); when does each step run?"
 - "Shared equipment, each job needs it in a different sequence; finish everything soonest / fewest late orders."
 - "Repair shop / lab: samples go through different instruments in different orders."
 - Maintenance work orders that each need several crews/bays in sequence (situation card `situations/maintenance-windows.md`).
@@ -40,15 +40,15 @@ Looks like but isn't:
 - Records: objective default, weight 1, release 0, elastic penalty.
 
 ## 7. Test instance
-- `tests/job-shop.json`: 4 jobs × 3 machines, min makespan 27. SOURCE: brute force over all 6^3 = 216 machine-order combinations, cyclic ones dropped, earliest-start schedule by longest path.
-- `tests/job-shop-ft06.json`: Fisher & Thompson ft06 (6 × 6), published optimum 55 (Muth & Thompson 1963). Data typed from memory of the OR-Library file (download was blocked); CP-SAT proves 55, matching the published value.
+- `tests/job-shop.json`: 4 jobs x 3 machines, min makespan 27. SOURCE: brute force over all 6 to the power 3 = 216 machine-order combinations, cyclic ones dropped, earliest-start schedule by longest path.
+- `tests/job-shop-ft06.json`: Fisher & Thompson ft06 (6 x 6), published optimum 55 (Muth & Thompson 1963). Data typed from memory of the OR-Library file (download was blocked); CP-SAT proves 55, matching the published value.
 Illustrative / textbook numbers.
 
 ## 8. Scale
-Mario's PC Linux VM (4 cores, 8 workers), NOT Render, makespan, random routes, times 1–99: 6×6 <0.1 s, 10×10 0.6 s, 20×10 5.4 s (proven); 15×15 hit 30 s (good schedule, not proven). On the 0.5 CPU server expect proven answers to ~10×10, good-not-proven up to a few hundred operations.
+Mario's PC Linux VM (4 cores, 8 workers), NOT Render, makespan, random routes, times 1-99: 6x6 <0.1 s, 10x10 0.6 s, 20x10 5.4 s (proven); 15x15 hit 30 s (good schedule, not proven). On the 0.5 CPU server expect proven answers to about 10x10, good-not-proven up to a few hundred operations.
 
 ## 9. Infeasibility
-Only hard deadlines (with releases) can cause it. Elastic: `"elastic": true` (each unit past a deadline costs 1000 × largest weight, recorded); `jobs[].over_deadline` shows which slip.
+Only hard deadlines (with releases) can cause it. Elastic: `"elastic": true` (each unit past a deadline costs 1000 x largest weight, recorded); `jobs[].over_deadline` shows which slip.
 
 ## 10. Report
 - Gantt-style table per machine, makespan or lateness totals, late jobs, machine utilisation.

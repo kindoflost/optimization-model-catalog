@@ -68,6 +68,6 @@ Transportation only (Dallas 90, Memphis 70 as `sources`, same 4 customers and co
 - Transportation duals: `demand[X]` = cost of one more unit to customer X.
 
 ## 8. When to switch
-- Scale (engine cards): transportation about 100x100 routes within 60 s; facility-location ~100 sites x 500 customers; CFL 50 x 200 split proven, 100 x 500 gives a near-optimal `time_limit` plan, single sourcing beyond ~50 x 200 rarely proven. Aggregate customers to 3-digit zips above that.
+- Scale (engine cards): transportation about 100x100 routes within 60 s; facility-location about 100 sites x 500 customers; CFL 50 x 200 split proven, 100 x 500 gives a near-optimal `time_limit` plan, single sourcing beyond about 50 x 200 rarely proven. Aggregate customers to 3-digit zips above that.
 - Plant -> DC -> store layers or many products -> custom model or `min-cost-flow`.
 - Choosing among new candidate sites -> `where-to-open-sites`.

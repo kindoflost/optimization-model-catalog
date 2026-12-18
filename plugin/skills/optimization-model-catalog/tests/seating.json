@@ -1,6 +1,6 @@
 {
  "model": "seating",
- "source": "hand-checked by brute force: all 3^9 = 19,683 ways to put 9 guests at 3 tables enumerated in plain Python, capacities and the together/apart rules checked, max total affinity 16. Random illustrative scores (seed 30).",
+ "source": "hand-checked by brute force: all 3 to the power 9 = 19,683 ways to put 9 guests at 3 tables enumerated in plain Python, capacities and the together/apart rules checked, max total affinity 16. Random illustrative scores (seed 30).",
  "data": {
   "guests": [
    "Ana",

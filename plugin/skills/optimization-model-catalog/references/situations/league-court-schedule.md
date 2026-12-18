@@ -1,7 +1,7 @@
 # Rec league / pádel / club: who plays whom each week with few courts
 
 ## 1. Id / engines / redirect
-- Id: `league-court-schedule`  Engines: `round-robin`  Hosted-tool redirect: none (splitting players into balanced teams first: Balanced Group Maker — https://group-maker.kindoflost.com)
+- Id: `league-court-schedule`  Engines: `round-robin`  Hosted-tool redirect: none (splitting players into balanced teams first: Balanced Group Maker - https://group-maker.kindoflost.com)
 
 ## 2. In their words
 - "Five pádel pairs, two courts on Thursday nights; everyone plays everyone; how many weeks?"
@@ -41,7 +41,7 @@ Looks like but isn't:
 - Single or double round robin; home/away matters? Ask.
 
 ## 5. Mapping to the engine input
-Teams → `teams`; courts → `courts`; weeks → `rounds`; absences → `unavailable` (round numbers from 1). Example (5 pádel pairs, 2 courts, 8 weeks):
+Teams -> `teams`; courts -> `courts`; weeks -> `rounds`; absences -> `unavailable` (round numbers from 1). Example (5 pádel pairs, 2 courts, 8 weeks):
 ```json
 {"teams": ["Ana-Bea","Caro-Dani","Eli-Fede","Gabi-Hugo","Ines-Juan"],
  "courts": 2, "rounds": 8,
@@ -63,5 +63,5 @@ Runs: status optimal, objective 6 rounds (lower bound 5; absences cost one week;
 
 ## 8. When to switch
 - Engine card scale: "24/8 10.5 s; 30/15 10.4 s. Fine for any club league."
-- Swiss / partial schedules (k opponents), knockout, live result-based pairing → out of scope today (Swiss planned for a later session).
-- Balanced teams from individual players → Balanced Group Maker first.
+- Swiss / partial schedules (k opponents), knockout, live result-based pairing -> out of scope today (Swiss planned for a later session).
+- Balanced teams from individual players -> Balanced Group Maker first.

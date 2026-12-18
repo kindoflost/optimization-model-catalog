@@ -1,6 +1,6 @@
 {
  "model": "tsp",
- "source": "hand-checked by brute force: all 7! = 5,040 orders of the 7 stops after Shop enumerated in plain Python on the asymmetric matrix, shortest closed tour 149. Random illustrative distances (seed 37).",
+ "source": "hand-checked by brute force: all 7 factorial = 5,040 orders of the 7 stops after Shop enumerated in plain Python on the asymmetric matrix, shortest closed tour 149. Random illustrative distances (seed 37).",
  "data": {
   "nodes": [
    "Shop",

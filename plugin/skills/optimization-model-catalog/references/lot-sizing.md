@@ -46,10 +46,10 @@ Looks like but isn't:
 - Records: setup_time/initial_inventory/unit_cost defaults; no backorders; ending stock free.
 
 ## 7. Test instance
-`tests/lot-sizing.json`: 2 products x 4 quarters, capacity 80, setup costs 100/60, setup times 5/3, unit times 1/1.5, holding 1/2. Optimum 603.6666667. SOURCE: hand-checked by brute force: all 2^8 setup patterns enumerated, each fixed-setup LP solved with scipy.optimize.linprog, cheapest taken. Illustrative numbers, not from a textbook.
+`tests/lot-sizing.json`: 2 products x 4 quarters, capacity 80, setup costs 100/60, setup times 5/3, unit times 1/1.5, holding 1/2. Optimum 603.6666667. SOURCE: hand-checked by brute force: all 2 to the power 8 setup patterns enumerated, each fixed-setup LP solved with scipy.optimize.linprog, cheapest taken. Illustrative numbers, not from a textbook.
 
 ## 8. Scale
-Measured here (not the 0.5 CPU server, so allow a few times longer): 10 products x 12 periods 0.3 s; 30 x 12 1.1 s; 10 x 24 4.6 s (capacity at ~70% utilisation, random data). Estimate for the small server: up to roughly 20 products x 24 periods within 60 s; tighter capacity or heavy setup times can be much harder and may hit the time limit with a gap.
+Measured here (not the 0.5 CPU server, so allow a few times longer): 10 products x 12 periods 0.3 s; 30 x 12 1.1 s; 10 x 24 4.6 s (capacity at about 70% utilisation, random data). Estimate for the small server: up to roughly 20 products x 24 periods within 60 s; tighter capacity or heavy setup times can be much harder and may hit the time limit with a gap.
 
 ## 9. Infeasibility
 Causes: total work (processing + at least one setup per product) exceeds capacity before the demand date; a setup time larger than the period capacity; demand falling in a period earlier than any production could happen (no initial stock, no backorders).

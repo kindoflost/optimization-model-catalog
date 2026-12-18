@@ -25,24 +25,24 @@ Looks like but isn't:
 | Event unavailable (gym only Tue) | `unavailable` {event: [slots]} | template field |
 | Mornings preferred | `slot_cost` per slot, or per event per slot; `objective` `min_cost` | template field |
 | Compact exam period | `objective` `min_slots` | template field |
-| Doesn't all fit | `elastic: true` → `unscheduled` | template field |
+| Doesn't all fit | `elastic: true` -> `unscheduled` | template field |
 | Science must be in the lab | if the lab is the only room big enough, size does it; otherwise forbid other rooms | custom model: x_esr = 0 for r not in allowed rooms of e; send the extended model to `solve` as algebraic text |
 | Not the same subject twice a day | copies per day <= 1 | custom model: sum_{copies k, s in day, r} x_ksr <= 1; send the extended model to `solve` as algebraic text |
 | Max lessons per day per class | sum over that day's slots <= k | custom model; send the extended model to `solve` as algebraic text |
 | Double periods | pair variables on slots s and s+1 | custom model; send the extended model to `solve` as algebraic text |
 | Teacher gaps | penalty on idle periods | custom model (harder MILP); send the extended model to `solve` as algebraic text |
 | Exams: no student two in a row | penalty on adjacent slots | custom model; send the extended model to `solve` as algebraic text |
-| Students choose electives | each student's set → events sharing that student clash (group per student or per option block) | data prep |
+| Students choose electives | each student's set -> events sharing that student clash (group per student or per option block) | data prep |
 
 ## 4. Data to collect
-- Slots (days × periods), rooms with capacity. Ask.
+- Slots (days x periods), rooms with capacity. Ask.
 - Every event: who attends (class, teacher), size, lessons per week. MUST ask; never invent.
 - Unavailable slots per teacher/class/event. Ask.
 - Preferences as costs, or "just fit it". Ask.
 - For exams: which students take which exams (clash list).
 
 ## 5. Mapping to the engine input
-Lesson types → `events` with `groups` = [class, teacher], `count` = lessons/week; rooms → `rooms`; availability → `unavailable`; preferences → `slot_cost`. Example (3 days × 2 periods, period 2 costs 1):
+Lesson types -> `events` with `groups` = [class, teacher], `count` = lessons/week; rooms -> `rooms`; availability -> `unavailable`; preferences -> `slot_cost`. Example (3 days x 2 periods, period 2 costs 1):
 ```json
 {"slots": ["Mon-1","Mon-2","Tue-1","Tue-2","Wed-1","Wed-2"],
  "rooms": [{"name": "Room-A", "capacity": 30}, {"name": "Room-B", "capacity": 22}],
@@ -66,11 +66,11 @@ Runs: status optimal, objective 5 (five lessons land in a period-2 slot; Y8 uses
 - Any lessons that must be in a particular room or not twice a day (those need the custom model)?
 
 ## 7. Report in their terms
-- Grid day × period × room; per-class and per-teacher timetables; slots used or preference cost.
+- Grid day x period x room; per-class and per-teacher timetables; slots used or preference cost.
 - Binding: full rooms and fully booked groups (here Y8 every slot) show where one more slot or room would help; re-solve to quote it (no duals, MILP).
 - Elastic: name lessons left out and the overloaded group.
 
 ## 8. When to switch
-- Engine card scale: "80 events × 30 slots × 6 rooms: min_slots 2.7 s"; "150 events × 40 slots × 8 rooms: min_slots 15.4 s"; "a few hundred events for a small school".
-- graph-coloring: "~50–100 nodes proven".
-- Only clashes → `graph-coloring`. Whole university, curriculum rules → out of scope (dedicated timetabling software or decomposition).
+- Engine card scale: "80 events x 30 slots x 6 rooms: min_slots 2.7 s"; "150 events x 40 slots x 8 rooms: min_slots 15.4 s"; "a few hundred events for a small school".
+- graph-coloring: "about 50-100 nodes proven".
+- Only clashes -> `graph-coloring`. Whole university, curriculum rules -> out of scope (dedicated timetabling software or decomposition).

@@ -41,17 +41,17 @@ Looks like but isn't:
 - Negative costs warned.
 
 ## 7. Test instance
-`tests/set-cover.json`: 10 elements, 8 sets. Optimum 15 (A, D, E, F). SOURCE: hand-checked by brute force over all 2^8 subsets in plain Python. Illustrative numbers.
+`tests/set-cover.json`: 10 elements, 8 sets. Optimum 15 (A, D, E, F). SOURCE: hand-checked by brute force over all 2 to the power 8 subsets in plain Python. Illustrative numbers.
 
 ## 8. Scale
-Measured on Mario's PC (Linux VM inside the Claude desktop app), not on the 0.5 CPU server, random sets of 3–15 elements, costs 1–20: 100 elements × 500 sets 0.1 s; 200 × 1,000 10 s; 300 × 1,500 10 s; 500 × 3,000 hit 60 s with a gap. Random instances are the hard case; real ones with structure (sites near each other) usually solve faster. Estimate for the server: a few hundred elements and ~1,000 sets.
+Measured on Mario's PC (Linux VM inside the Claude desktop app), not on the 0.5 CPU server, random sets of 3-15 elements, costs 1-20: 100 elements x 500 sets 0.1 s; 200 x 1,000 10 s; 300 x 1,500 10 s; 500 x 3,000 hit 60 s with a gap. Random instances are the hard case; real ones with structure (sites near each other) usually solve faster. Estimate for the server: a few hundred elements and about 1,000 sets.
 
 ## 9. Infeasibility
-Causes: an element no set covers (or fewer sets than `required_times`); an element name spelled differently in different sets. Elastic: uncovered amount per element, penalised at 1000 × largest set cost (recorded); report lists what stays uncovered.
+Causes: an element no set covers (or fewer sets than `required_times`); an element name spelled differently in different sets. Elastic: uncovered amount per element, penalised at 1000 x largest set cost (recorded); report lists what stays uncovered.
 
 ## 10. Report
 - The picked sets and total cost; elements covered more than needed (slack you pay for).
-- Elements that force a particular set (covered by only one set) — those sets are unavoidable.
+- Elements that force a particular set (covered by only one set) - those sets are unavoidable.
 - No shadow prices (MILP); to value dropping a requirement, re-solve without it and report the saving.
 
 ## 11. Variants

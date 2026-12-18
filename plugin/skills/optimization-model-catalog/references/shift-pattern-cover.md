@@ -2,7 +2,7 @@
 
 ## 1. Id / family / solver / redirect
 - Id: `shift-pattern-cover`  Family: covering with integer counts (tour / days-off scheduling)  Solver: HiGHS MILP (LP if fractional people allowed)
-- Hosted-tool redirect: **24/7 rosters with names, rest rules, skills and availability → Shift Scheduler — https://staff-scheduling.kindoflost.com/shift-schedule**. This card only answers "how many people on each pattern", not who works when.
+- Hosted-tool redirect: **24/7 rosters with names, rest rules, skills and availability -> Shift Scheduler - https://staff-scheduling.kindoflost.com/shift-schedule**. This card only answers "how many people on each pattern", not who works when.
 
 ## 2. Recognition cues
 - "Each worker does 5 days on, 2 off; how many do I need to cover each day?" (post office / days-off problem).
@@ -12,7 +12,7 @@
 - Situation card `situations/small-team-days-off.md`: days-off patterns for a small team.
 Looks like but isn't:
 - Named people, preferences, rest between shifts, skills, 24/7 rotation by person: Shift Scheduler (hosted).
-- Demand is random arrivals and you need staff for a waiting-time target: queueing (Erlang C) first — out of scope — then feed the staff numbers here.
+- Demand is random arrivals and you need staff for a waiting-time target: queueing (Erlang C) first - out of scope - then feed the staff numbers here.
 - Hire/fire headcount month by month: `workforce-planning`.
 - Each requirement covered by a set with a fixed cost, 0/1 choice: `set-cover`.
 
@@ -25,8 +25,8 @@ Looks like but isn't:
  "max_people": null, "integer": true, "elastic": false, "options": {"time_limit": 30}}
 ```
 - `periods` (or `days`) and `demand` per period are required.
-- Either `patterns` (any shapes, with cost — all or none; none = count people, recorded) or `days_on` (generates "N consecutive periods on, rest off" from every start). Periods can be hours: `days_on: 8` over 24/168 hourly periods = 8-hour shifts.
-- `cyclic` (generated patterns) default true = block may wrap Sun→Mon, same pattern every cycle (recorded, affects answer).
+- Either `patterns` (any shapes, with cost - all or none; none = count people, recorded) or `days_on` (generates "N consecutive periods on, rest off" from every start). Periods can be hours: `days_on: 8` over 24/168 hourly periods = 8-hour shifts.
+- `cyclic` (generated patterns) default true = block may wrap Sun->Mon, same pattern every cycle (recorded, affects answer).
 - `integer` default true (recorded). `max_people` optional headcount cap.
 
 ## 4. Formulation
@@ -45,7 +45,7 @@ Looks like but isn't:
 - Records: cyclic default, cost-per-person default, integer default.
 
 ## 7. Test instance
-`tests/shift-pattern-cover.json`: classic post-office problem — demand Mon..Sun 17, 13, 15, 19, 14, 16, 11; 5 consecutive days on, 2 off, cyclic. Optimum **23 people** (LP relaxation 22.33). SOURCE: Winston's OR textbook example (edition/page not checked), re-checked independently with scipy.optimize.milp built separately from the 7x7 circulant matrix. Illustrative.
+`tests/shift-pattern-cover.json`: classic post-office problem - demand Mon..Sun 17, 13, 15, 19, 14, 16, 11; 5 consecutive days on, 2 off, cyclic. Optimum **23 people** (LP relaxation 22.33). SOURCE: Winston's OR textbook example (edition/page not checked), re-checked independently with scipy.optimize.milp built separately from the 7x7 circulant matrix. Illustrative.
 
 ## 8. Scale
 Measured on Mario's PC Linux VM, NOT Render: 7 days 0.02 s; 28 periods 0.02 s; 168 hourly periods with 8-hour shifts 0.09 s; 336 periods 0.23 s (all proven optimal). Pattern-count driven; thousands of hand-written patterns still fine. Not a limit in practice.
@@ -54,8 +54,8 @@ Measured on Mario's PC Linux VM, NOT Render: 7 days 0.02 s; 28 periods 0.02 s; 1
 Only: a period with demand that no pattern covers, or `max_people` too low. Elastic (`elastic: true`) reports how many people short in which periods. Tell the person which days can't be covered and by how much.
 
 ## 10. Report
-- People per pattern ("7 start Monday, 4 start Tuesday…"), total, on-duty vs needed per period, surplus days.
-- With `integer: false`, quote duals: "one more person needed on Thursday costs 1/3 of a person" — and say whole-people answer is the integer one.
+- People per pattern ("7 start Monday, 4 start Tuesday..."), total, on-duty vs needed per period, surplus days.
+- With `integer: false`, quote duals: "one more person needed on Thursday costs 1/3 of a person" - and say whole-people answer is the integer one.
 - Say this sizes the team; to put names on it, use the Shift Scheduler.
 
 ## 11. Variants

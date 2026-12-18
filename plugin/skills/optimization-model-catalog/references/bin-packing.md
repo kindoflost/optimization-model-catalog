@@ -1,7 +1,7 @@
 # Bin packing, 1-D (MILP)
 
 ## 1. Id / family / solver / redirect
-- Id: `bin-packing`  Family: packing  Solver: first-fit-decreasing → column generation (HiGHS LP + knapsack DP pricing) → HiGHS MILP check only if needed
+- Id: `bin-packing`  Family: packing  Solver: first-fit-decreasing -> column generation (HiGHS LP + knapsack DP pricing) -> HiGHS MILP check only if needed
 - Hosted-tool redirect: none
 
 ## 2. Recognition cues
@@ -29,7 +29,7 @@ Looks like but isn't:
 Three steps, stopping as soon as the answer is proven:
 1. First-fit-decreasing (FFD). LB = max(ceil(total size / capacity), number of items bigger than half a bin). If FFD = LB, done.
 2. Column generation: items grouped by size; master LP "cover each size's count with bin patterns, fewest bins"; new patterns from a bounded-knapsack dynamic program on the duals (sizes with up to 4 decimals are scaled to whole numbers; otherwise a HiGHS knapsack MILP). Stops early when the Farley bound (LP / best pattern value) rounds up to the same number. Integer master on the generated patterns; if it equals ceil(LP), proven optimal (this is almost always the case: ceil(LP) is the bin-packing optimum on nearly all practical instances).
-3. Only if step 2 is not proven: the assignment MILP below, warm-started from the best packing, with LB raised to ceil(LP). Skipped when bins x items > 30,000 (best packing returned, not proven).
+3. Only if step 2 is not proven: the assignment MILP below, warm-started from the best packing, with LB raised to ceil(LP). Skipped when bins x items above 30,000 (best packing returned, not proven).
 Assignment MILP:
 - Variables: y_b binary (bin b used), x_ib integer 0..min(q_i, floor(C/s_i)) copies of item i in bin b.
 - Objective: minimise sum_b y_b.
@@ -46,10 +46,10 @@ Assignment MILP:
 - Records: size is the only dimension (no shape, weight or stacking rules).
 
 ## 7. Test instance
-`tests/bin-packing.json`: 12 items (sizes 17–57), capacity 100. Optimum 5 bins (= ceil(494/100)); first-fit-decreasing needs 6, so the column-generation path is tested. SOURCE: exact subset dynamic program in plain Python. Random illustrative sizes.
+`tests/bin-packing.json`: 12 items (sizes 17-57), capacity 100. Optimum 5 bins (= ceil(494/100)); first-fit-decreasing needs 6, so the column-generation path is tested. SOURCE: exact subset dynamic program in plain Python. Random illustrative sizes.
 
 ## 8. Scale
-Measured on Mario's PC (Linux VM), not on Render (0.5 CPU, expect a few times slower). Random sizes 20–80, capacity 100, all proven optimal: 40/60/200 items 0.06–0.13 s (before the Dec 14 speed-up: 30 s time limit, not proven); 1,000 items 0.3 s. Sizes with 2 decimals: 200 items ~1 s, 500 items 4–7 s. Sizes with many decimals (not on a 4-decimal grid) fall back to MILP pricing: 50 items hit 30 s at 19 bins vs bound 18 (same as before). Round sizes to the precision that matters (e.g. 0.01 kg) to keep the fast path.
+Measured on Mario's PC (Linux VM), not on Render (0.5 CPU, expect a few times slower). Random sizes 20-80, capacity 100, all proven optimal: 40/60/200 items 0.06-0.13 s (before the Dec 14 speed-up: 30 s time limit, not proven); 1,000 items 0.3 s. Sizes with 2 decimals: 200 items about 1 s, 500 items 4-7 s. Sizes with many decimals (not on a 4-decimal grid) fall back to MILP pricing: 50 items hit 30 s at 19 bins vs bound 18 (same as before). Round sizes to the precision that matters (e.g. 0.01 kg) to keep the fast path.
 
 ## 9. Infeasibility
 Only an item larger than a bin. Say which, and offer: split it, bigger bins, or leave it out. No elastic mode (with enough bins everything else always fits).

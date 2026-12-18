@@ -1,6 +1,6 @@
 {
  "model": "set-partitioning",
- "source": "hand-checked by brute force: all 2^10 subsets enumerated in plain Python, keeping those whose elements are exactly 1..8 once each; cheapest = 16 (r1, r2, r4, r6). Illustrative numbers.",
+ "source": "hand-checked by brute force: all 2 to the power 10 subsets enumerated in plain Python, keeping those whose elements are exactly 1..8 once each; cheapest = 16 (r1, r2, r4, r6). Illustrative numbers.",
  "data": {
   "elements": [
    "1",

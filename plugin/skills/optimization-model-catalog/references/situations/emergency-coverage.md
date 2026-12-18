@@ -66,6 +66,6 @@ Runs: status optimal, objective 230 calls covered of 245 (93.9%); open Station 1
 - State the standard and that coverage is all-or-nothing at the threshold.
 
 ## 8. When to switch
-- Scale (engine cards): maximal-covering ~1,000 points x 200 sites on the server; set-cover a few hundred elements and ~1,000 sets. Aggregate zones to stay there.
+- Scale (engine cards): maximal-covering about 1,000 points x 200 sites on the server; set-cover a few hundred elements and about 1,000 sets. Aggregate zones to stay there.
 - Busy-unit or random-demand questions -> queueing/simulation (out of scope).
 - Average travel matters more than a threshold -> `p-median`.

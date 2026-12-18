@@ -70,5 +70,5 @@ Runs: status optimal, objective 15 (12 pallets + 1 crate, floor 100% used; 2 pal
 - What-if: one more truck, or a bigger trailer, by re-solving.
 
 ## 8. When to switch
-- Scale (engine cards): bin-packing 1,000 items 0.3 s (round sizes to keep the fast path); multiple-knapsack proven to ~30 items, bigger gives a plan within 0.1-0.8% of the bound; rectangle-packing proving beyond ~10-15 items (strip) is not realistic, container 20 items often proven.
+- Scale (engine cards): bin-packing 1,000 items 0.3 s (round sizes to keep the fast path); multiple-knapsack proven to about 30 items, bigger gives a plan within 0.1-0.8% of the bound; rectangle-packing proving beyond about 10-15 items (strip) is not realistic, container 20 items often proven.
 - Stops and routes -> Fleet Route Optimizer. 3-D stacking -> out of scope.

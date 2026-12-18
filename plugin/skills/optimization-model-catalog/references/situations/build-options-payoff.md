@@ -4,7 +4,7 @@
 - Id: `build-options-payoff`  Engines: `payoff-replication`  Hosted-tool redirect: none
 
 ## 2. In their words
-- "I want something that pays $10 if the stock ends between 95 and 105, nothing otherwise. Cheapest way with listed calls?"
+- "I want something that pays 10 dollars if the stock ends between 95 and 105, nothing otherwise. Cheapest way with listed calls?"
 - "Replicate this structured note's payoff from the option chain and tell me what it's really worth."
 - "Cheapest way to be covered at least this much at every price at expiry."
 - "Can I build a digital with vanillas, and what does it cost with the spread?"
@@ -56,7 +56,7 @@ Looks like but isn't:
  "target": [0, 0, 0, 10, 10, 10, 0, 0, 0],
  "mode": "super", "tail_slope": 0, "position_limit": 50}
 ```
-Runs: status optimal, objective 5.0 per share: long 2 C90, short 2 C95, short 2 C105, long 2 C110 (pays 10 from 95 to 105, 0 at 90 and 110). With 100-share contracts, a $1,000 payout (10 x 100) is 2 contracts per leg and costs 5.0 x 100 = $500. Prices are illustrative.
+Runs: status optimal, objective 5.0 per share: long 2 C90, short 2 C95, short 2 C105, long 2 C110 (pays 10 from 95 to 105, 0 at 90 and 110). With 100-share contracts, a 1,000 dollars payout (10 x 100) is 2 contracts per leg and costs 5.0 x 100 = 500 dollars. Prices are illustrative.
 
 ## 6. Check back with the person
 - Exactly this payoff, or at least this (cheapest cover)?
@@ -68,7 +68,7 @@ Runs: status optimal, objective 5.0 per share: long 2 C90, short 2 C95, short 2 
 ## 7. Report in their terms
 - Legs: buy/sell, strike, contracts; cost per share and per contract set.
 - Payoff check table at each grid price vs target.
-- Duals: price today of one extra $1 of payoff if the stock ends at a given level (e.g. 0.18 at 95 and at 105 in this run).
+- Duals: price today of one extra 1 dollars of payoff if the stock ends at a given level (e.g. 0.18 at 95 and at 105 in this run).
 - In super mode: "an upper bound on value at the grid points, under these quotes."
 - What is ignored: margin, financing, dividends, early exercise, execution.
 - Calculation aid, not investment, tax or legal advice.

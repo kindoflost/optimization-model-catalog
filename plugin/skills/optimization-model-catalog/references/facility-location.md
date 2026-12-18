@@ -31,7 +31,7 @@ Looks like but isn't:
 - Variables: y_f binary (open), x_fc in [0,1] (share of c served by f).
 - Objective: minimise sum_f F_f y_f + sum_fc d_c c_fc x_fc.
 - serve[c]: sum_f x_fc = 1.
-- link[f -> c]: x_fc <= y_f (strong form; much tighter than sum_c x_fc <= |C| y_f).
+- link[f -> c]: x_fc <= y_f (strong form; much tighter than sum_c x_fc <= (number of customers) y_f).
 - must_open / must_close fix y. Uncapacitated, so each customer goes whole to its cheapest open site.
 - Elastic: serve[c] gets unserved_c in [0,1], cost penalty x d_c.
 
@@ -47,14 +47,14 @@ Looks like but isn't:
 `tests/facility-location.json`: 5 sites x 8 customers, 2 forbidden pairs. Optimum 407 (North + West open). SOURCE: brute force over all 31 open-site subsets, each customer to its cheapest open allowed site. Random illustrative numbers.
 
 ## 8. Scale
-Measured on Mario's PC (Linux VM), not the 0.5 CPU Render server, so allow a few times longer: 50 x 200 0.7 s; 100 x 500 4.3 s; 100 x 1,000 12 s (random points, Manhattan costs). Estimate for the small server: up to ~100 sites x 500 customers within 60 s.
+Measured on Mario's PC (Linux VM), not the 0.5 CPU Render server, so allow a few times longer: 50 x 200 0.7 s; 100 x 500 4.3 s; 100 x 1,000 12 s (random points, Manhattan costs). Estimate for the small server: up to about 100 sites x 500 customers within 60 s.
 
 ## 9. Infeasibility
 Causes: a customer with no allowed site (all its pairs missing, or only must_close sites can reach it); conflicting must_open/must_close. Elastic: leaving a customer unserved costs 1000 x largest fixed/serving cost (recorded); report lists who is unserved.
 
 ## 10. Report
 - Which sites open, which customers each serves, fixed vs serving cost.
-- Value of a site: re-solve with it forced open/closed (`must_open`/`must_close`) and quote the cost difference ("closing West costs $X more per year").
+- Value of a site: re-solve with it forced open/closed (`must_open`/`must_close`) and quote the cost difference ("closing West costs X dollars more per year").
 - If several sites tie for a customer, say any of them is fine.
 - If status is `time_limit`, say the plan is good but not proven best.
 

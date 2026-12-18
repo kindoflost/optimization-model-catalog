@@ -1,7 +1,7 @@
 # Maintenance windows for vehicles or aircraft: bays, crews, due limits, flights
 
 ## 1. Id / engines / redirect
-- Id: `maintenance-windows`  Engines: `parallel-machines` (one visit per vehicle, any free bay), `job-shop` (work order passes through several bays/crews in order) (+ time-indexed custom model for crews and calendars)  Hosted-tool redirect: none (multi-task projects with crews: Project Scheduler — https://gantt.kindoflost.com)
+- Id: `maintenance-windows`  Engines: `parallel-machines` (one visit per vehicle, any free bay), `job-shop` (work order passes through several bays/crews in order) (+ time-indexed custom model for crews and calendars)  Hosted-tool redirect: none (multi-task projects with crews: Project Scheduler - https://gantt.kindoflost.com)
 
 ## 2. In their words
 - "Five planes are coming due for 100-hour inspections; we have two hangar bays; when does each go in?"
@@ -11,7 +11,7 @@
 - "Inspection first, then repairs, then a test run with a different crew."
 Looks like but isn't:
 - How often to do maintenance (intervals, failure risk): out of scope (reliability / replacement models, simulation).
-- Routing technicians to field sites: Fleet Route Optimizer — https://routing.kindoflost.com.
+- Routing technicians to field sites: Fleet Route Optimizer - https://routing.kindoflost.com.
 - Assigning mechanics to shifts with rest rules: Shift Scheduler.
 - Big overhaul with many dependent tasks: Project Scheduler (hosted).
 
@@ -23,11 +23,11 @@ Looks like but isn't:
 | Vehicle not back until | `release` | template field |
 | Must be back for a booked flight/run | `deadline` (hard) | template field |
 | Planned return date (soft) | `due` + `weight` (how costly a day late is) | template field |
-| Due in flight hours / km, not dates | convert: date = now + remaining hours ÷ planned hours per day (person's utilisation, collect it) | data prep |
+| Due in flight hours / km, not dates | convert: date = now + remaining hours / planned hours per day (person's utilisation, collect it) | data prep |
 | Legal/OEM limit can't be exceeded | `deadline`; `elastic: true` only to show the gap, never as a plan | template field |
 | Only some bays can do the job | `jobs[].machines` | template field |
 | Bay blocked some days | dummy job, `machines` [that bay], `release` start, `deadline` end, `weight` 0 | data prep |
-| Several steps in order (inspect → repair → test) | `job-shop` `operations` | template field |
+| Several steps in order (inspect -> repair -> test) | `job-shop` `operations` | template field |
 | Crew limit across bays (2 crews, 3 bays) | cumulative resource | custom model: CP-SAT AddCumulative(intervals, crew_j, Crews), or time-indexed sum_{j active at t} crew_j <= Crews_t; send the extended model to `solve` as algebraic text |
 | Aircraft away on flights in several gaps | allowed windows per vehicle | custom model: time-indexed x_jt (start j at t) only for t with [t, t+p_j) inside a free window; send the extended model to `solve` as algebraic text |
 | Shop closed nights/weekends | count only working shifts in the time unit, or dummy jobs on every bay | data prep |
@@ -39,11 +39,11 @@ Looks like but isn't:
 - When each is free (release) and when it must be back (deadline from the flight/run schedule). MUST ask.
 - Due limits in hours/km plus planned utilisation per day. Ask.
 - Bays, which jobs each bay can do, blocked periods. Ask.
-- Crews per shift and crew needed per job (if crews are the limit → custom model).
+- Crews per shift and crew needed per job (if crews are the limit -> custom model).
 - Cost of a late return (weights). Ask.
 
 ## 5. Mapping to the engine input
-Bays → `machines`; each visit → `jobs` {duration, release, due, deadline, weight, machines}; booked bay time → dummy job. Example (`parallel-machines`, time unit = 8-h shift, Bay 2 booked shifts 0–2, engine swap only in Bay 1):
+Bays -> `machines`; each visit -> `jobs` {duration, release, due, deadline, weight, machines}; booked bay time -> dummy job. Example (`parallel-machines`, time unit = 8-h shift, Bay 2 booked shifts 0-2, engine swap only in Bay 1):
 ```json
 {"machines": ["Bay-1", "Bay-2"],
  "jobs": [
@@ -61,15 +61,15 @@ Runs: status optimal, objective 22 (Bay 1: N104, N103, N105; Bay 2: booked, N101
 ## 6. Check back with the person
 - Are deadlines true limits (flight booked, legal limit) and dues just targets?
 - Planned hours per day used to turn hour limits into dates?
-- Are crews or bays the real bottleneck? (Crews → custom model.)
+- Are crews or bays the real bottleneck? (Crews -> custom model.)
 - Can work be split across visits or done overnight?
 
 ## 7. Report in their terms
 - Bay calendar (date/shift in, out) per aircraft/vehicle; late returns vs planned and weighted total.
 - `binding` deadlines = aircraft returned exactly on time for their flight: any slip cancels a flight.
 - What-if: a third bay, one more crew, moving one flight; re-solve and quote the change (no shadow prices, CP).
-- Infeasible → rerun elastic to show which deadline and by how much; then the person must move a flight or add capacity.
+- Infeasible -> rerun elastic to show which deadline and by how much; then the person must move a flight or add capacity.
 
 ## 8. When to switch
-- Engine card scale: parallel-machines "60×5 6.4 s (proven)", "100×10 hit 30 s"; job-shop "10×10 0.6 s", "15×15 hit 30 s". Tardiness objectives are harder.
-- Crew limits, multiple availability windows → custom CP-SAT / time-indexed model. Many dependent tasks per overhaul → Project Scheduler. Maintenance intervals under failure risk → out of scope (reliability models, simulation).
+- Engine card scale: parallel-machines "60x5 6.4 s (proven)", "100x10 hit 30 s"; job-shop "10x10 0.6 s", "15x15 hit 30 s". Tardiness objectives are harder.
+- Crew limits, multiple availability windows -> custom CP-SAT / time-indexed model. Many dependent tasks per overhaul -> Project Scheduler. Maintenance intervals under failure risk -> out of scope (reliability models, simulation).

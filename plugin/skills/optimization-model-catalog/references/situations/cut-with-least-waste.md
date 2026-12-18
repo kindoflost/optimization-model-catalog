@@ -54,12 +54,12 @@ Note: with this prep, `waste_per_bar` (6003 minus pieces and one kerf per piece)
 - Do offcuts on the rack get used first?
 
 ## 7. Report in their terms
-- Bars to buy and the cutting plan: "cut 12 bars as 1450+1450+1450+980+620 …", scrap in mm and %.
+- Bars to buy and the cutting plan: "cut 12 bars as 1450+1450+1450+980+620 ...", scrap in mm and %.
 - Proven best when bars = `lp_bound`; if status `feasible`, say "at most N bars above best".
 - Number of distinct patterns (saw setups).
 - `piece_value_in_bars`: what each piece really costs in stock ("a 1450 piece uses about a quarter bar").
 
 ## 8. When to switch
-- Scale (cutting-stock card): up to ~30 piece types with demand in the hundreds within 60 s on the small server; 60 types ran 30 s, 2 bars above the bound.
+- Scale (cutting-stock card): up to about 30 piece types with demand in the hundreds within 60 s on the small server; 60 types ran 30 s, 2 bars above the bound.
 - Two-dimensional cutting -> `rectangle-packing` (one sheet, no guillotine rule) or out of scope.
 - Several stock lengths or offcut stock -> custom model from section 3.

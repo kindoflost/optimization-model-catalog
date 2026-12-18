@@ -1,6 +1,6 @@
 {
  "model": "tsp",
- "source": "hand-checked by brute force: all 6! = 720 one-way orders from Shop ending at G enumerated, shortest path 154. Same matrix as tsp.json.",
+ "source": "hand-checked by brute force: all 6 factorial = 720 one-way orders from Shop ending at G enumerated, shortest path 154. Same matrix as tsp.json.",
  "data": {
   "nodes": [
    "Shop",

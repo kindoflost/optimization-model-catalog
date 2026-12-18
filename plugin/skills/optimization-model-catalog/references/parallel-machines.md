@@ -37,19 +37,19 @@ Looks like but isn't:
 
 ## 6. Pre-solve checks
 - Error: missing/invalid durations, unknown machine names in `machines` or `duration`, a job with no machine it can run on, repeated names, due missing when the objective needs it.
-- Warns: over 600 job×machine pairs (may not prove optimal).
+- Warns: over 600 jobxmachine pairs (may not prove optimal).
 - Records: forbidden pairs, objective default, weight 1, release 0, elastic penalty.
 
 ## 7. Test instance
-- `tests/parallel-machines.json`: 9 jobs × 3 unrelated machines (J4 not allowed on M3), min makespan 20. SOURCE: brute force over all 3^9 = 19,683 assignments (makespan = largest load).
-- `tests/parallel-machines-tardiness.json`: 7 jobs, 2 identical machines, min weighted tardiness 3. SOURCE: brute force over all 2^7 splits × every order on each machine.
+- `tests/parallel-machines.json`: 9 jobs x 3 unrelated machines (J4 not allowed on M3), min makespan 20. SOURCE: brute force over all 3 to the power 9 = 19,683 assignments (makespan = largest load).
+- `tests/parallel-machines-tardiness.json`: 7 jobs, 2 identical machines, min weighted tardiness 3. SOURCE: brute force over all 2 to the power 7 splits x every order on each machine.
 Illustrative numbers.
 
 ## 8. Scale
-Mario's PC Linux VM (4 cores, 8 workers), NOT Render, makespan: unrelated 30×3 0.7 s, 60×5 6.4 s (proven); 100×10 hit 30 s (good schedule, not proven); identical 50×5 1.7 s. Tardiness objectives are harder (see `single-machine-tardiness`). On the 0.5 CPU server expect proven answers to ~50 jobs × 5 machines for makespan.
+Mario's PC Linux VM (4 cores, 8 workers), NOT Render, makespan: unrelated 30x3 0.7 s, 60x5 6.4 s (proven); 100x10 hit 30 s (good schedule, not proven); identical 50x5 1.7 s. Tardiness objectives are harder (see `single-machine-tardiness`). On the 0.5 CPU server expect proven answers to about 50 jobs x 5 machines for makespan.
 
 ## 9. Infeasibility
-Only hard deadlines (plus releases/eligibility) can cause it. Elastic: `"elastic": true`, each unit past a deadline costs 1000 × largest weight (recorded); `jobs[].over_deadline` shows which slip. A job no machine can run is an input error, not infeasibility.
+Only hard deadlines (plus releases/eligibility) can cause it. Elastic: `"elastic": true`, each unit past a deadline costs 1000 x largest weight (recorded); `jobs[].over_deadline` shows which slip. A job no machine can run is an input error, not infeasibility.
 
 ## 10. Report
 - Per machine: job list with times, busy time vs finish; the makespan or lateness totals; late jobs.

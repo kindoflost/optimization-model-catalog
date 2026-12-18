@@ -1,7 +1,7 @@
 {
   "name": "kol-optimization-model-catalog",
   "displayName": "KOL Optimization Model Catalog",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "A catalog of tested linear and integer optimization models (production, blending, networks, packing, location, scheduling, finance) with recognition cues, data schemas and known-answer examples, solved on a hosted HiGHS/CP-SAT solver, so an AI can spot the model behind a real problem, solve it and explain the result.",
   "author": {
     "name": "Kind of Lost",

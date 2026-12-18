@@ -23,7 +23,7 @@ Looks like but isn't:
  "distance": {"S1": {"P1": 1.4}},
  "covers": null, "budget": null, "exactly_p": false, "options": {"time_limit": 30}}
 ```
-- Give either `distance` (site → point, any unit: km, minutes) + `max_distance`, or `covers` {site: [points]}.
+- Give either `distance` (site -> point, any unit: km, minutes) + `max_distance`, or `covers` {site: [points]}.
 - `p` (max sites) or `budget` with `cost` on every site. `open: true` forces a site (existing station).
 - Missing distance for a pair = not covered (recorded).
 
@@ -35,7 +35,7 @@ Looks like but isn't:
 - keep_open[j]: x_j = 1 for existing sites.
 
 ## 5. Template
-`templates/maximal_covering.py`, `solve(data)`. Solution: `open_sites`, `covered_points`, `uncovered_points`, `covered_demand`, `total_demand`, `coverage_pct`. `binding` shows `open_sites`/`budget` if the limit is used up. Speed (1.4b, Dec 14): points reached by exactly the same sites are merged into one weighted row (exact; 2,000 random points → 1,384 rows, real aggregated data usually merges more), and a greedy plan is given to HiGHS as a start.
+`templates/maximal_covering.py`, `solve(data)`. Solution: `open_sites`, `covered_points`, `uncovered_points`, `covered_demand`, `total_demand`, `coverage_pct`. `binding` shows `open_sites`/`budget` if the limit is used up. Speed (1.4b, Dec 14): points reached by exactly the same sites are merged into one weighted row (exact; 2,000 random points -> 1,384 rows, real aggregated data usually merges more), and a greedy plan is given to HiGHS as a start.
 
 ## 6. Pre-solve checks
 - Error if demand missing for a point, no p/budget, no distance/covers, non-numbers, p not a whole number, repeated names.
@@ -46,7 +46,7 @@ Looks like but isn't:
 `tests/maximal-covering.json`: 12 points (total demand 250), 6 sites on a grid, Euclidean distance, radius 3, p = 2. Optimum 150 (tie S4+S6 / S5+S6). SOURCE: hand-checked by brute force over all 15 site pairs in plain Python. Illustrative numbers.
 
 ## 8. Scale
-Measured on Mario's PC (Linux VM), not on the server, random points on a 100×100 square, radius 12: 500 points × 100 sites (p 10) 0.3 s; 1,000 × 200 (p 15) 1.1 s; 2,000 × 300 (p 10) 1.1–1.5 s; 2,000 × 300 (p 20) 26–46 s proven optimal (was 28–44 s and one of 3 seeds hit 60 s), Dec 14, machine shared with other jobs. Estimate for the server: ~1,000 points × 200 sites. Aggregate points (census blocks, zip codes) to stay there.
+Measured on Mario's PC (Linux VM), not on the server, random points on a 100x100 square, radius 12: 500 points x 100 sites (p 10) 0.3 s; 1,000 x 200 (p 15) 1.1 s; 2,000 x 300 (p 10) 1.1-1.5 s; 2,000 x 300 (p 20) 26-46 s proven optimal (was 28-44 s and one of 3 seeds hit 60 s), Dec 14, machine shared with other jobs. Estimate for the server: about 1,000 points x 200 sites. Aggregate points (census blocks, zip codes) to stay there.
 
 ## 9. Infeasibility
 Only from forced-open sites beyond p or over budget. Otherwise always feasible (coverage can be zero). Report points out of reach of every site separately: no choice of sites helps them.

@@ -1,6 +1,6 @@
 {
  "model": "bin-packing",
- "source": "hand-checked: exact subset dynamic program over all 2^12 orderings-states in plain Python gives 5 bins (= ceil(total 494/100)); first-fit-decreasing needs 6, so the MILP path is exercised. Random illustrative sizes, not a textbook case.",
+ "source": "hand-checked: exact subset dynamic program over all 2 to the power 12 orderings-states in plain Python gives 5 bins (= ceil(total 494/100)); first-fit-decreasing needs 6, so the MILP path is exercised. Random illustrative sizes, not a textbook case.",
  "data": {
   "bin_capacity": 100,
   "items": [

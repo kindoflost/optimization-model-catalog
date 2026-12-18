@@ -42,7 +42,7 @@ Measured on a dev box: 2,000 nodes / 10,000 arcs 7.5 s. Estimate for the 0.5 CPU
 Causes: supply and demand do not balance; capacities too small to carry the demand; no path from a supplier to a customer; direction of arcs wrong. Elastic: slack on every `balance[n]` (both directions) penalised at 1000 x max cost x number of nodes; `solution.unbalanced` shows which nodes are short (negative) or left over (positive). Capacities are never relaxed. Unbounded status = negative-cost loop with no capacity.
 
 ## 10. Report
-Show flow per arc with its cost, the total, and which arcs are full. Duals: `balance[n]` is the price of one more unit at node n ("moving one more unit into D1 costs $5 more"); `capacity[u -> v]` dual (negative in a min problem) is the saving per extra unit of that lane ("widening lane P -> H by one unit saves $1").
+Show flow per arc with its cost, the total, and which arcs are full. Duals: `balance[n]` is the price of one more unit at node n ("moving one more unit into D1 costs 5 dollars more"); `capacity[u -> v]` dual (negative in a min problem) is the saving per extra unit of that lane ("widening lane P -> H by one unit saves 1 dollars").
 
 ## 11. Variants
 - Lower bounds on arcs: add lb to the variable.

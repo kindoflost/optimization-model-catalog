@@ -55,7 +55,7 @@ Estimate: LP of 500 bonds x 40 periods solved in about 0.02 s (measured, dev mac
 Usual causes: no bond pays early enough for an early liability; `max_units` caps too small; all bonds mature after the liability date. Elastic: `uncovered[t]` slack on `liability[t]` at penalty 100 per currency unit (above any cost per unit); the result lists `uncovered_liability` by period.
 
 ## 10. Report
-Show a table: bond, units to buy (and face amount), cost; total cost today; period-by-period inflows vs liabilities, with surplus carried. Say: "Each extra 1,000 you must pay in period 2 costs about 853 more today" (dual x 1000). If cost per unit of liability in period t is above 1/(1+market rate)^t, say matching is expensive there.
+Show a table: bond, units to buy (and face amount), cost; total cost today; period-by-period inflows vs liabilities, with surplus carried. Say: "Each extra 1,000 you must pay in period 2 costs about 853 more today" (dual x 1000). If cost per unit of liability in period t is above 1/(1+market rate) to the power t, say matching is expensive there.
 
 ## 11. Variants
 - Whole bonds only: `integer_units: true`.

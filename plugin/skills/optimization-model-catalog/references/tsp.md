@@ -2,7 +2,7 @@
 
 ## 1. Id / family / solver / redirect
 - Id: `tsp`  Family: sequencing / tours (MILP)  Solver: HiGHS MILP (Miller-Tucker-Zemlin)
-- Hosted-tool redirect: Fleet Route Optimizer — https://routing.kindoflost.com — for real road trips: addresses, several vehicles, capacities, time windows, real driving times. This card is for an abstract list of points with a given distance/time/cost table.
+- Hosted-tool redirect: Fleet Route Optimizer - https://routing.kindoflost.com - for real road trips: addresses, several vehicles, capacities, time windows, real driving times. This card is for an abstract list of points with a given distance/time/cost table.
 
 ## 2. Recognition cues
 - "Best order to visit these 10 places and come back."
@@ -45,10 +45,10 @@ Looks like but isn't:
 - Records: one-way legs mirrored; missing legs forbidden; start = first node; closed tour default.
 
 ## 7. Test instance
-`tests/tsp.json`: 8 nodes, asymmetric random matrix, closed tour from Shop, optimum 149. `tests/tsp-open-path.json`: same matrix, one-way Shop -> ... -> G, optimum 154. SOURCE: brute force over all 7! = 5,040 and 6! = 720 orders in plain Python. Illustrative distances (seed 37).
+`tests/tsp.json`: 8 nodes, asymmetric random matrix, closed tour from Shop, optimum 149. `tests/tsp-open-path.json`: same matrix, one-way Shop -> ... -> G, optimum 154. SOURCE: brute force over all 7 factorial = 5,040 and 6 factorial = 720 orders in plain Python. Illustrative distances (seed 37).
 
 ## 8. Scale
-Measured on Mario's PC Linux VM, NOT Render: random Euclidean-like tables, 15 nodes 1.3 s, 25 nodes 9.6 s, 40 nodes 12.7 s (all proven). Estimate for the small server: ~25-30 nodes proven within 60 s; beyond that MTZ is the wrong tool (use the routing tool or a dedicated TSP heuristic).
+Measured on Mario's PC Linux VM, NOT Render: random Euclidean-like tables, 15 nodes 1.3 s, 25 nodes 9.6 s, 40 nodes 12.7 s (all proven). Estimate for the small server: about 25-30 nodes proven within 60 s; beyond that MTZ is the wrong tool (use the routing tool or a dedicated TSP heuristic).
 
 ## 9. Infeasibility
 Causes: forbidden (missing) legs leave no way to chain all nodes; `end` equal to `start` with a one-way path. Elastic: missing legs allowed at 1000 x longest leg each (recorded); report `missing_legs_used` ("needs a direct leg B->F that isn't in your table").

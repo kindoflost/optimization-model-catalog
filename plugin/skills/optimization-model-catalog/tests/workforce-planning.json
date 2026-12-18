@@ -1,5 +1,5 @@
 {"model": "workforce-planning",
- "source": "hand-checked by brute force: enumerated every integer headcount plan 0..15 workers over 5 periods (16^5 plans); for each plan overtime is forced (max(0, demand - hours*workers), must fit the per-worker overtime limit) and cost = wages + hire + fire + overtime; cheapest is 136000 with headcount 7,8,10,7,6. Illustrative numbers, not a textbook case.",
+ "source": "hand-checked by brute force: enumerated every integer headcount plan 0..15 workers over 5 periods (16 to the power 5 plans); for each plan overtime is forced (max(0, demand - hours*workers), must fit the per-worker overtime limit) and cost = wages + hire + fire + overtime; cheapest is 136000 with headcount 7,8,10,7,6. Illustrative numbers, not a textbook case.",
  "data": {"periods": ["M1", "M2", "M3", "M4", "M5"], "demand_hours": [1000, 1400, 1800, 1200, 900],
   "hours_per_worker": 160, "regular_wage": 3000, "overtime_wage": 25, "max_overtime_hours": 20,
   "hire_cost": 2000, "fire_cost": 1500, "initial_workers": 7},

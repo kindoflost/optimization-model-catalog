@@ -1,6 +1,6 @@
 {
  "model": "seating",
- "source": "hand-checked by brute force: all 2^8 = 256 ways to put 8 guests at 2 identical tables of 4 enumerated, max total affinity 16. Exercises the identical-table symmetry rule. Random illustrative scores (seed 30).",
+ "source": "hand-checked by brute force: all 2 to the power 8 = 256 ways to put 8 guests at 2 identical tables of 4 enumerated, max total affinity 16. Exercises the identical-table symmetry rule. Random illustrative scores (seed 30).",
  "data": {
   "guests": [
    "Ana",

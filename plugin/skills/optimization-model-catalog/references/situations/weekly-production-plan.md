@@ -68,7 +68,7 @@ Runs: status optimal, objective 2602 (4 table batches, 7 chair batches, 4 overti
 ## 7. Report in their terms
 - Build list: "4 batches of tables, 7 of chairs, no shelves; use 4 overtime hours."
 - Profit for the week and what binds ("assembly and saw are full; oak has 80 board-feet spare").
-- From the fractional run: "one more assembly hour is worth about $11; overtime at $12 does not pay unless whole batches force it."
+- From the fractional run: "one more assembly hour is worth about 11 dollars; overtime at 12 dollars does not pay unless whole batches force it."
 - Products at zero: "shelves don't earn enough per assembly hour at today's prices."
 
 ## 8. When to switch

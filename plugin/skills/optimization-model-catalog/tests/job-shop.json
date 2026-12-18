@@ -1,6 +1,6 @@
 {
  "model": "job-shop",
- "source": "hand-checked by brute force: every combination of job orders on the 3 machines (6^3 = 216), cyclic ones dropped, earliest-start schedule by longest path, min makespan 27. Random illustrative numbers (seed 8).",
+ "source": "hand-checked by brute force: every combination of job orders on the 3 machines (6 to the power 3 = 216), cyclic ones dropped, earliest-start schedule by longest path, min makespan 27. Random illustrative numbers (seed 8).",
  "data": {
   "jobs": [
    {

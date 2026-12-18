@@ -18,10 +18,10 @@ Looks like but isn't:
 - A fixed-number LP plans for one demand path; it cannot say how likely a stock-out is.
 
 ## 4. What to use instead
-- Safety stock = z × σ of demand over lead time (z from the person's service-level target; σ combines demand and lead-time variability). Reorder point = mean lead-time demand + safety stock.
+- Safety stock = z x sigma of demand over lead time (z from the person's service-level target; sigma combines demand and lead-time variability). Reorder point = mean lead-time demand + safety stock.
 - (s, S) or (R, S) review policies; base-stock level for one-for-one replenishment.
 - EOQ for order size (square-root formula), or EOQ with quantity discounts.
-- Newsvendor critical ratio (underage ÷ (underage + overage)) for one-shot buys.
+- Newsvendor critical ratio (underage / (underage + overage)) for one-shot buys.
 - Simulation of the policy against demand history when lead times or demand are irregular.
 - Scenario-based stochastic programming (several demand scenarios with probabilities) when decisions interact; an approximation, say so.
 

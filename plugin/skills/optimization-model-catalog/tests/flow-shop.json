@@ -1,6 +1,6 @@
 {
  "model": "flow-shop",
- "source": "hand-checked by brute force: all 7! = 5,040 job orders on 3 machines, completion recursion f[k] = max(f[k], f[k-1]) + p, min makespan 55 (for 3 machines a permutation schedule is optimal for makespan, so this is also the best overall; template with permutation false also returns 55). Random illustrative numbers (seed 21).",
+ "source": "hand-checked by brute force: all 7 factorial = 5,040 job orders on 3 machines, completion recursion f[k] = max(f[k], f[k-1]) + p, min makespan 55 (for 3 machines a permutation schedule is optimal for makespan, so this is also the best overall; template with permutation false also returns 55). Random illustrative numbers (seed 21).",
  "data": {
   "machines": [
    "Cut",

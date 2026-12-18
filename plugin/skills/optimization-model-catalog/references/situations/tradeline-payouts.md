@@ -7,7 +7,7 @@
 ## 2. In their words
 - "I have 3 cards with 2 AU slots each; which broker gets which slot this cycle for the most payout?"
 - "Broker Y pays more for my Amex but only takes 2 slots a month."
-- "Broker X won't take cards under 2 years old or under $10k limit."
+- "Broker X won't take cards under 2 years old or under 10k dollars limit."
 - "Some slots are left; is it worth filling them at a low rate?"
 - "Plan the next 3 cycles."
 Looks like but isn't:
@@ -62,7 +62,7 @@ Runs: status optimal, objective 730 (Amex both slots to Y, Citi both + BofA to X
 - Say the payouts and broker rules are the person's own numbers.
 
 ## 8. When to switch
-- Scale (engine card): ~20 agents x 100 jobs proven on the small server; bigger gives a plan within a fraction of a percent. Real inventories are far smaller.
+- Scale (engine card): about 20 agents x 100 jobs proven on the small server; bigger gives a plan within a fraction of a percent. Real inventories are far smaller.
 - Multi-cycle with shared caps or per-card broker caps -> custom model from section 3.
 - Which new cards to open -> `card-churning-spend`.
 
