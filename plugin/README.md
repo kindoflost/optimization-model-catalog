@@ -10,7 +10,7 @@ Every model has:
 
 ## Hosted solver and what it sends
 
-The plugin declares one remote MCP connector, `kol-lp-solver` (https://gantt.kindoflost.com/solver/mcp), run by Kind of Lost. Every solve goes through it: the model and the data you give it are sent to that server over HTTPS, solved with HiGHS or OR-Tools CP-SAT, and the result is sent back. Nothing else is sent. Free, no sign-up. Privacy policy: https://gantt.kindoflost.com/privacy. Terms: https://gantt.kindoflost.com/terms.
+The plugin declares one remote MCP connector, `kol-lp-solver` (https://optimization.kindoflost.com/solver/mcp), run by Kind of Lost. Every solve goes through it: the model and the data you give it are sent to that server over HTTPS, solved with HiGHS or OR-Tools CP-SAT, and the result is sent back. Nothing else is sent. Free, no sign-up. Privacy policy: https://optimization.kindoflost.com/privacy. Terms: https://optimization.kindoflost.com/terms.
 
 For routes, 24/7 rosters, balanced groups, Roth planning and DFS lineups, the catalog points to the hosted Kind of Lost tools instead.
 
