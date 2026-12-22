@@ -9,6 +9,7 @@
 - "Cheapest way to be covered at least this much at every price at expiry."
 - "Can I build a digital with vanillas, and what does it cost with the spread?"
 - "What's the price range for this payoff given today's bids and asks?"
+- "Here's the chain I copied from my broker. Cheapest collar between 95 and 110?"
 Looks like but isn't:
 - "Which options should I buy because I think it will go up": advice, out of scope.
 - Free money across quotes: `arbitrage-dutch-book` / situation `betting-market-arbitrage`.
@@ -23,10 +24,13 @@ Looks like but isn't:
 | Price range for the payoff | Run `super` and `sub`; the two objectives bracket it | template field |
 | Behaviour above the highest price | `tail_slope` | template field |
 | Cap on contracts per leg | `position_limit` (same cap for every instrument) | template field |
+| Pasted option chain | `chain` text (call/put, strike, bid, ask per line) + `spot` + `bond_price` | template field |
+| Collar or other corner shape | `target` `{type: collar, floor, cap}` or `{type: piecewise, points}`; grid built automatically | template field |
 | Custom payoff shape | `target` as a list, one value per `grid` point (ascending; include 0 and every strike) | template field |
 | Contract multiplier (one contract = 100 shares) | Work per share: quote prices per share and divide the result by the multiplier for contract counts | data prep |
-| Whole contracts only | Integer n_i with long_i - short_i = n_i / multiplier; not in template, send the extended model to `solve` as algebraic text | custom model |
-| Use at most k legs | Binary b_i, long_i + short_i <= M b_i, sum b_i <= k; not in template | custom model |
+| Contracts for a position size | `size` (shares) + `multiplier` (default 100): `solution.trade`, `solution.total_cost` | template field |
+| Whole contracts only | `whole_contracts: true` with `size` | template field |
+| Use at most k legs | `max_legs` (bond not counted) | template field |
 | Commissions per contract | Add the commission to ask and subtract from bid before entry | data prep |
 | Digital jump between grid points | Add grid points on both sides of the jump | data prep |
 | Dividends, early exercise of American options, margin | Ignored by the model; out of scope (pricing model needed) | out of scope |
@@ -34,7 +38,7 @@ Looks like but isn't:
 
 ## 4. Data to collect
 - Target payoff at expiry: shape and amounts, or a table by stock price **must ask**.
-- Option chain for that expiry: strikes, bids, asks (and stock, bond/cash price) **must ask; never quote market prices from memory**.
+- Option chain for that expiry: strikes, bids, asks (and stock, bond/cash price) **must ask; never quote market prices from memory**. The person can paste it as copied from their broker into `chain`.
 - Exactly / at least / at most; size limits; commission per contract; contract multiplier.
 - Whether whole contracts are required.
 
@@ -75,7 +79,6 @@ Runs: status optimal, objective 5.0 per share: long 2 C90, short 2 C95, short 2 
 
 ## 8. When to switch
 - Payoff-replication card scale is an estimate, not measured: 100 instruments x 500 grid points in a few seconds; up to about 2,000 x 2,000 under 60 s but untested.
-- Whole contracts or leg limits: custom model above.
 - Several expiries, paths, dynamic hedging: out of scope.
 - Arbitrage in the quotes themselves: `arbitrage-dutch-book`.
 

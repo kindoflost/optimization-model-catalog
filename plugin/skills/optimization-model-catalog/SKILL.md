@@ -34,7 +34,7 @@ Formulation check: `"options": {"check": true}` adds `formulation_check` on a so
 | shortest-path | Shortest path (one pair) | cheapest or fastest way from A to B on a network | HiGHS LP | Fleet Route Optimizer (road trips with stops) |
 | multi-commodity-flow | Multi-commodity network flow | several products share link capacity, each with own origin and destination | HiGHS LP | none |
 | cash-flow-matching | Bond dedication / cash-flow matching | cheapest bonds that pay known bills on their due dates; bond ladder | HiGHS LP (MILP whole bonds) | none |
-| payoff-replication | Static payoff replication | cheapest calls, puts, stock and bond that match a payoff at expiry | HiGHS LP | none |
+| payoff-replication | Static payoff replication | cheapest calls, puts, stock and bond that match a payoff at expiry, from a pasted option chain | HiGHS LP / MILP | none |
 | arbitrage-dutch-book | Arbitrage / Dutch book finder | guaranteed profit across odds or prediction-market prices | HiGHS LP | none |
 | knapsack | 0-1 knapsack / capital budgeting | which projects to fund; budget per year; pick items under a weight limit; requires / at most one of | HiGHS MILP | none |
 | multiple-knapsack | Multiple knapsack | several trucks/budgets/machines with limits; which item goes where; what to leave behind | HiGHS MILP | none (routes: Fleet Route Optimizer) |

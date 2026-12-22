@@ -1,0 +1,22 @@
+{
+ "model": "payoff-replication",
+ "source": "Illustrative 91-day chain, spot 100, made up from Black-Scholes (4 percent rate, mild skew) with bid/ask rounded to 0.05; not market data. Same collar, sub mode (lower bound): sell stock at 100, P95 at bid 2.50, buy back C110 at ask 1.30 = 101.20 per share. With super (101.50) it brackets the collar's value under these quotes.",
+ "data": {
+  "chain": "Type,Strike,Bid,Ask\nC,80,20.75,21.65\nP,80,0.30,0.45\nC,85,16.25,17.00\nP,85,0.70,0.85\nC,90,12.05,12.60\nP,90,1.35,1.50\nC,95,8.30,8.70\nP,95,2.50,2.65\nC,100,5.15,5.40\nP,100,4.15,4.40\nC,105,2.75,2.90\nP,105,6.60,6.95\nC,110,1.15,1.30\nP,110,9.90,10.35\nC,115,0.30,0.45\nP,115,13.95,14.55\nC,120,0.00,0.15\nP,120,18.50,19.30",
+  "spot": 100,
+  "bond_price": 0.9901,
+  "target": {
+   "type": "collar",
+   "floor": 95,
+   "cap": 110
+  },
+  "mode": "sub",
+  "size": 100,
+  "multiplier": 100
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 101.2,
+  "tol": 1e-06
+ }
+}

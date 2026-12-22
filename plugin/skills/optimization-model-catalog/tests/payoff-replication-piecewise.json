@@ -1,0 +1,101 @@
+{
+ "model": "payoff-replication",
+ "source": "Situation build-options-payoff example with the target given as piecewise corners instead of a list and the grid built automatically: pays 10 from 95 to 105, 0 below 90 and above 110. Hand check: 2 x (C90 - C95 - C105 + C110) at ask/bid = 2 x (12.1 - 8.3 - 3.2 + 1.9) = 5.0 per share, same as the list version.",
+ "data": {
+  "instruments": [
+   {
+    "name": "Bond",
+    "type": "bond",
+    "price": 1.0,
+    "face": 1
+   },
+   {
+    "name": "Stock",
+    "type": "underlying",
+    "price": 100
+   },
+   {
+    "name": "C85",
+    "type": "call",
+    "strike": 85,
+    "bid": 16.1,
+    "ask": 16.3
+   },
+   {
+    "name": "C90",
+    "type": "call",
+    "strike": 90,
+    "bid": 11.9,
+    "ask": 12.1
+   },
+   {
+    "name": "C95",
+    "type": "call",
+    "strike": 95,
+    "bid": 8.3,
+    "ask": 8.5
+   },
+   {
+    "name": "C100",
+    "type": "call",
+    "strike": 100,
+    "bid": 5.4,
+    "ask": 5.6
+   },
+   {
+    "name": "C105",
+    "type": "call",
+    "strike": 105,
+    "bid": 3.2,
+    "ask": 3.4
+   },
+   {
+    "name": "C110",
+    "type": "call",
+    "strike": 110,
+    "bid": 1.7,
+    "ask": 1.9
+   },
+   {
+    "name": "C115",
+    "type": "call",
+    "strike": 115,
+    "bid": 0.8,
+    "ask": 1.0
+   }
+  ],
+  "target": {
+   "type": "piecewise",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     90,
+     0
+    ],
+    [
+     95,
+     10
+    ],
+    [
+     105,
+     10
+    ],
+    [
+     110,
+     0
+    ]
+   ]
+  },
+  "mode": "super",
+  "tail_slope": 0,
+  "position_limit": 50
+ },
+ "expected": {
+  "status": "optimal",
+  "objective": 5.0,
+  "tol": 1e-06
+ }
+}
